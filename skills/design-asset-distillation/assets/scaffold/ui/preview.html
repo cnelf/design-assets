@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{TITLE}} Design System — Preview</title>
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="elements.css" />
+    <style>
+      body { padding: 32px; }
+      .preview { display: flex; flex-direction: column; gap: 24px; max-width: 960px; margin: 0 auto; }
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+      .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+      .swatch__chip { height: 44px; border-radius: 10px 10px 0 0; }
+      .swatch__meta { padding: 8px 10px; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <main class="preview">
+      <header>
+        <h1>{{TITLE}} Design System</h1>
+        <p>{{STYLE}}</p>
+        <button class="{{PREFIX}}-btn {{PREFIX}}-btn--ghost" id="dark-toggle" type="button">切换深色</button>
+      </header>
+      <section>
+        <h2>语义色</h2>
+        <div class="swatches">
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-bg)"></div><div class="swatch__meta">--color-bg</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-surface)"></div><div class="swatch__meta">--color-surface</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-primary)"></div><div class="swatch__meta">--color-primary</div></div>
+          <div class="swatch"><div class="swatch__chip" style="background: var(--color-accent)"></div><div class="swatch__meta">--color-accent</div></div>
+        </div>
+      </section>
+      <section>
+        <h2>元素</h2>
+        <div class="row">
+          <button class="{{PREFIX}}-btn {{PREFIX}}-btn--primary" type="button">主操作</button>
+          <button class="{{PREFIX}}-btn {{PREFIX}}-btn--ghost" type="button">次操作</button>
+          <button class="{{PREFIX}}-btn {{PREFIX}}-btn--danger" type="button">危险操作</button>
+          <span class="{{PREFIX}}-tag">标签</span>
+        </div>
+        <div class="{{PREFIX}}-panel">
+          <label for="preview-input">示例输入</label>
+          <input class="{{PREFIX}}-input" id="preview-input" placeholder="输入内容" />
+        </div>
+      </section>
+    </main>
+    <script>
+      document.getElementById('dark-toggle').addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark')
+      })
+    </script>
+  </body>
+</html>

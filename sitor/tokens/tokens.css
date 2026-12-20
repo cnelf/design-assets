@@ -1,0 +1,330 @@
+/* ==========================================================================
+   Design Tokens
+   --------------------------------------------------------------------------
+   Layer 1: primitives + semantic tokens (light on :root, dark on .dark)
+   Layer 2: component-scoped tokens (--ds-*, --paper-*, --sr-*)
+   Layer 3: reading system tokens (7 reader themes, highlight inks, typography)
+
+   Usage:
+     <html class="dark">                         app light / dark
+     <div data-reader-theme="night">             reader theme (7 choices)
+     <div data-reader-theme="slate" class="sr-dark"> (sr-dark is optional helper)
+   ========================================================================== */
+
+:root {
+  /* ---------- Brand / semantic colors (light) ---------- */
+  --color-primary: #44403c;
+  --color-primary-hover: #292524;
+  --color-primary-soft: #eceae7;
+  --color-accent: #d4a574;
+  --color-accent-hover: #b8906a;
+  --color-accent-foreground: #2c2118;
+  --color-accent-soft: #fdf6ee;
+  --color-success: #10b981;
+  --color-success-soft: #ecfdf5;
+  --color-error: #ef4444;
+  --color-error-hover: #dc2626;
+  --color-error-soft: #fef2f2;
+
+  /* Status pairs for content states */
+  --color-fresh: #b3462a;
+  --color-fresh-strong: #8a3420;
+  --color-fresh-soft: #fbece4;
+  --color-updated: #4a7c6f;
+  --color-updated-strong: #3a6359;
+  --color-updated-soft: #e8f5f0;
+
+  /* ---------- Surfaces & text (light) ---------- */
+  --color-bg: #f5f5f0;
+  --color-surface: #ffffff;
+  --color-text: #1c1917;
+  --color-text-secondary: #57534e;
+  --color-text-muted: #a8a29e;
+  --color-border: #e7e5e4;
+  --color-border-hover: #d6d3d1;
+
+  /* ---------- Reading / content surfaces ---------- */
+  --color-code-bg: #1e1e2e;
+  --color-reasoning: #a8a29e;
+  --color-reader-bg: #fbf8f1;
+  --color-reader-sunken: #f3efe6;
+  --color-reader-code: #f8f5ee;
+  --color-reader-raised: #faf8f3;
+  --color-gradient-start: #44403c;
+  --color-gradient-end: #78716c;
+
+  /* ---------- Elevation ---------- */
+  --shadow-sm: 0 1px 4px #0000000a;
+  --shadow-md: 0 2px 12px #00000014;
+  --shadow-lg: 0 8px 24px #0000001f;
+
+  /* ---------- Spacing scale ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ---------- Radii ---------- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 18px;
+  --radius-full: 50%;
+
+  /* ---------- Typography ---------- */
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-serif-cjk: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --font-display: var(--font-serif);
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", monospace;
+
+  /* ---------- Motion ---------- */
+  --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.15s;
+  --duration-base: 0.25s;
+
+  /* ---------- Learning-space shell ---------- */
+  --ds-accent-ink: #8a5f34;
+  --ds-font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --ds-font-num: var(--font-serif);
+  --ds-board: #fbfaf6;
+  --ds-board-dot: #e4e1da;
+  --ds-rail-width: 90px;
+  --ds-content-max: 1180px;
+  --ds-review-width: 300px;
+  --ds-mastered-ink: #3f6e62;
+  --ds-text-muted: #706a64;
+  --ds-nav-hover: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  --ds-nav-selected: color-mix(in srgb, var(--color-accent) 26%, transparent);
+  --ds-nav-selected-hover: color-mix(in srgb, var(--color-accent) 33%, transparent);
+  --ds-nav-selected-ring: color-mix(in srgb, var(--color-accent) 42%, transparent);
+
+  /* ---------- Review paper card ---------- */
+  --paper-top: #fffdf9;
+  --paper-bottom: #f9f4ec;
+  --paper-edge: #785a3c17;
+  --paper-ink-soft: #785a3c12;
+  --paper-shadow: 0 1px 2px #5c40240d, 0 4px 14px -6px #7856321a;
+
+  /* ---------- Reader: default theme (paper) ---------- */
+  --sr-background: #f5f5f0;
+  --sr-surface: #efefe9;
+  --sr-border: #e0dfd8;
+  --sr-text: #332f2b;
+  --sr-text-muted: #716b66;
+  --sr-accent: #a98462;
+  --sr-accent-soft: rgba(169, 132, 98, 0.16);
+  --sr-selection: rgba(169, 132, 98, 0.26);
+  --sr-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+
+  /* ---------- Reading typography defaults ---------- */
+  --reader-font-size: 18px;
+  --reader-line-height: 1.75;
+  --reader-page-padding-x: 32px;
+  --reader-page-padding-y: 40px;
+  --reader-max-width: 680px;
+  --reader-text-indent: 2em;
+  --reader-paragraph-spacing: 0em;
+
+  /* ---------- Highlight colors ---------- */
+  --hl-yellow: #d4a574;
+  --hl-green: #7a9e7e;
+  --hl-blue: #7a92b2;
+  --hl-pink: #c48894;
+  --hl-line-yellow: rgba(169, 132, 98, 0.85);
+  --hl-line-green: rgba(96, 132, 100, 0.82);
+  --hl-line-blue: rgba(94, 120, 156, 0.82);
+  --hl-line-pink: rgba(172, 108, 122, 0.82);
+  --hl-marker-opacity-yellow: 0.38;
+  --hl-marker-opacity-green: 0.34;
+  --hl-marker-opacity-blue: 0.34;
+  --hl-marker-opacity-pink: 0.34;
+
+  /* ---------- Cover palette ---------- */
+  --ds-cover-0-bg: #efe4d6;
+  --ds-cover-0-ink: #8a5f34;
+  --ds-cover-1-bg: #e3ece8;
+  --ds-cover-1-ink: #3a6359;
+  --ds-cover-2-bg: #e6e4ec;
+  --ds-cover-2-ink: #4f4a66;
+  --ds-cover-3-bg: #f0e2dc;
+  --ds-cover-3-ink: #8a3420;
+  --ds-cover-4-bg: #e4e8ee;
+  --ds-cover-4-ink: #3e4a5c;
+  --ds-cover-5-bg: #ece9df;
+  --ds-cover-5-ink: #5c5536;
+
+}
+
+/* Dark application theme */
+.dark {
+  --color-primary: #d6d3d1;
+  --color-primary-hover: #e7e5e4;
+  --color-primary-soft: #d6d3d11f;
+  --color-accent: #e0b88a;
+  --color-accent-hover: #e0b88a;
+  --color-accent-foreground: #2c2118;
+  --color-accent-soft: #d4a57426;
+  --color-success: #34d399;
+  --color-success-soft: #34d3991f;
+  --color-error: #f87171;
+  --color-error-hover: #ef4444;
+  --color-error-soft: #f871711f;
+
+  --color-fresh: #d06f52;
+  --color-fresh-strong: #e89e83;
+  --color-fresh-soft: #d06f5224;
+  --color-updated: #6baf9e;
+  --color-updated-strong: #8fd0c0;
+  --color-updated-soft: #6baf9e24;
+
+  --color-bg: #0c0a09;
+  --color-surface: #1c1917;
+  --color-text: #f5f5f4;
+  --color-text-secondary: #a8a29e;
+  --color-text-muted: #78716c;
+  --color-border: #292524;
+  --color-border-hover: #44403c;
+
+  --color-code-bg: #1e1e2e;
+  --color-reasoning: #78716c;
+  --color-reader-bg: #141210;
+  --color-reader-sunken: #171513;
+  --color-reader-code: #11100e;
+  --color-reader-raised: #191714;
+  --color-gradient-start: #d6d3d1;
+  --color-gradient-end: #a8a29e;
+
+  --shadow-sm: 0 1px 4px #0000004d;
+  --shadow-md: 0 2px 12px #0006;
+  --shadow-lg: 0 8px 24px #00000080;
+
+  --ds-accent-ink: #e0b88a;
+  --ds-mastered-ink: #8fd0c0;
+  --ds-text-muted: #a39c95;
+  --ds-board: #161311;
+  --ds-board-dot: #2a2522;
+  --ds-nav-hover: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  --ds-nav-selected: color-mix(in srgb, var(--color-accent) 20%, transparent);
+  --ds-nav-selected-hover: color-mix(in srgb, var(--color-accent) 26%, transparent);
+  --ds-nav-selected-ring: color-mix(in srgb, var(--color-accent) 34%, transparent);
+
+  --ds-cover-0-bg: #3a2e22;
+  --ds-cover-0-ink: #e0b88a;
+  --ds-cover-1-bg: #22332e;
+  --ds-cover-1-ink: #8fd0c0;
+  --ds-cover-2-bg: #2c2a36;
+  --ds-cover-2-ink: #c3bedc;
+  --ds-cover-3-bg: #3a2620;
+  --ds-cover-3-ink: #e89e83;
+  --ds-cover-4-bg: #252c36;
+  --ds-cover-4-ink: #aebbd0;
+  --ds-cover-5-bg: #333022;
+  --ds-cover-5-ink: #d6cc9a;
+
+  --paper-top: #2b2825;
+  --paper-bottom: #25221f;
+  --paper-edge: #ffecd612;
+  --paper-ink-soft: #ffecd60d;
+  --paper-shadow: 0 1px 2px #00000047, 0 4px 14px -6px #00000052;
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   Reader themes — apply data-reader-theme on any ancestor
+   ========================================================================== */
+
+[data-reader-theme="paper"] {
+  --sr-background: #f5f5f0;
+  --sr-surface: #efefe9;
+  --sr-border: #e0dfd8;
+  --sr-text: #332f2b;
+  --sr-text-muted: #716b66;
+  --sr-accent: #a98462;
+  --sr-accent-soft: rgba(169, 132, 98, 0.16);
+  --sr-selection: rgba(169, 132, 98, 0.26);
+  --sr-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+}
+
+[data-reader-theme="cream"] {
+  --sr-background: #f3eada;
+  --sr-surface: #ede2ce;
+  --sr-border: #dfd1b8;
+  --sr-text: #3b332a;
+  --sr-text-muted: #716251;
+  --sr-accent: #a9793f;
+  --sr-accent-soft: rgba(169, 121, 63, 0.14);
+  --sr-selection: rgba(169, 121, 63, 0.24);
+  --sr-shadow: 0 8px 24px rgba(59, 51, 42, 0.14);
+}
+
+[data-reader-theme="linen"] {
+  --sr-background: #f2f1ee;
+  --sr-surface: #eae9e5;
+  --sr-border: #dad8d3;
+  --sr-text: #2e2d2b;
+  --sr-text-muted: #6b6965;
+  --sr-accent: #8c7a62;
+  --sr-accent-soft: rgba(140, 122, 98, 0.15);
+  --sr-selection: rgba(140, 122, 98, 0.24);
+  --sr-shadow: 0 8px 24px rgba(46, 45, 43, 0.12);
+}
+
+[data-reader-theme="moss"] {
+  --sr-background: #e3ede3;
+  --sr-surface: #dce7dc;
+  --sr-border: #c6d6c6;
+  --sr-text: #2f3a30;
+  --sr-text-muted: #5a675b;
+  --sr-accent: #5f7f5f;
+  --sr-accent-soft: rgba(95, 127, 95, 0.15);
+  --sr-selection: rgba(95, 127, 95, 0.24);
+  --sr-shadow: 0 8px 24px rgba(47, 58, 48, 0.14);
+}
+
+[data-reader-theme="slate"] {
+  --sr-background: #2b2e33;
+  --sr-surface: #33373d;
+  --sr-border: #434850;
+  --sr-text: #dce0e6;
+  --sr-text-muted: #98a0ab;
+  --sr-accent: #c9b18a;
+  --sr-accent-soft: rgba(201, 177, 138, 0.16);
+  --sr-selection: rgba(201, 177, 138, 0.26);
+  --sr-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+[data-reader-theme="night"] {
+  --sr-background: #1c1917;
+  --sr-surface: #232020;
+  --sr-border: #332e2b;
+  --sr-text: #e7e5e4;
+  --sr-text-muted: #a8a29e;
+  --sr-accent: #e0b88a;
+  --sr-accent-soft: rgba(224, 184, 138, 0.16);
+  --sr-selection: rgba(224, 184, 138, 0.28);
+  --sr-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+[data-reader-theme="black"] {
+  --sr-background: #000000;
+  --sr-surface: #0d0d0d;
+  --sr-border: #242424;
+  --sr-text: #d6d3d1;
+  --sr-text-muted: #8a8480;
+  --sr-accent: #e0b88a;
+  --sr-accent-soft: rgba(224, 184, 138, 0.14);
+  --sr-selection: rgba(224, 184, 138, 0.24);
+  --sr-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+/* Helper for dark reader themes: dims embedded PDF pages */
+.sr-dark {
+  color-scheme: dark;
+}

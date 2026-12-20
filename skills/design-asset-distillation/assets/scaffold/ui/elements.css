@@ -1,0 +1,85 @@
+/* {{TITLE}} reusable elements. Replace the starter set with the distilled components. */
+.{{PREFIX}}-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--duration-fast), border-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.{{PREFIX}}-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.{{PREFIX}}-btn:disabled {
+  opacity: 0.55;
+  transform: none;
+}
+
+.{{PREFIX}}-btn--primary {
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.{{PREFIX}}-btn--primary:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.{{PREFIX}}-btn--ghost {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.{{PREFIX}}-btn--danger {
+  color: #fff;
+  background: var(--color-error);
+}
+
+.{{PREFIX}}-panel {
+  padding: 16px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.{{PREFIX}}-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.{{PREFIX}}-input:focus {
+  border-color: var(--color-accent);
+}
+
+.{{PREFIX}}-input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.{{PREFIX}}-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  background: var(--color-primary-soft);
+}
+
+.{{PREFIX}}-icon {
+  display: inline-block;
+  flex: none;
+  vertical-align: middle;
+}

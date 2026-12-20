@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Asset Distillation"
+  short_description: "Distill reusable design systems from live sites or code"
+  default_prompt: "Use $design-asset-distillation to turn this site or frontend into a reusable design system with tokens, CSS elements, React components, icons, and a preview."
