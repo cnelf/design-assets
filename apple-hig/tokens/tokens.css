@@ -1,0 +1,465 @@
+/* ==========================================================================
+   Apple HIG — Reusable Web Design Tokens
+   --------------------------------------------------------------------------
+   Usage:
+     <html>                 light appearance
+     <html class="dark">    dark appearance
+
+   These tokens are a Web reference mapping of Apple Human Interface Guidelines
+   patterns. They are not an official Apple Web token package. System fonts are
+   referenced through local font stacks and are never embedded or downloaded.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* iOS system colors — light */
+  --hig-system-blue: #007aff;
+  --hig-system-green: #34c759;
+  --hig-system-indigo: #5856d6;
+  --hig-system-orange: #ff9500;
+  --hig-system-pink: #ff2d55;
+  --hig-system-purple: #af52de;
+  --hig-system-red: #ff3b30;
+  --hig-system-teal: #30b0c7;
+  --hig-system-yellow: #ffcc00;
+  --hig-system-gray: #8e8e93;
+  --hig-system-gray-2: #aeaeb2;
+  --hig-system-gray-3: #c7c7cc;
+  --hig-system-gray-4: #d1d1d6;
+  --hig-system-gray-5: #e5e5ea;
+  --hig-system-gray-6: #f2f2f7;
+
+  /* iOS hierarchical labels reference */
+  --hig-label: #000000;
+  --hig-label-secondary: rgba(60, 60, 67, 0.6);
+  --hig-label-tertiary: rgba(60, 60, 67, 0.3);
+  --hig-label-quaternary: rgba(60, 60, 67, 0.18);
+
+  /* iOS fills and separators */
+  --hig-fill-primary: rgba(120, 120, 128, 0.2);
+  --hig-fill-secondary: rgba(120, 120, 128, 0.16);
+  --hig-fill-tertiary: rgba(118, 118, 128, 0.12);
+  --hig-fill-quaternary: rgba(116, 116, 128, 0.08);
+  --hig-separator: rgba(60, 60, 67, 0.29);
+  --hig-separator-opaque: #c6c6c8;
+
+  /* Backgrounds and grouped surfaces */
+  --hig-background-primary: #ffffff;
+  --hig-background-secondary: #f2f2f7;
+  --hig-background-tertiary: #ffffff;
+  --hig-grouped-primary: #f2f2f7;
+  --hig-grouped-secondary: #ffffff;
+  --hig-grouped-tertiary: #f2f2f7;
+
+  /* Material and Liquid Glass Web mappings */
+  --hig-material-ultrathin: rgba(255, 255, 255, 0.44);
+  --hig-material-thin: rgba(255, 255, 255, 0.58);
+  --hig-material-regular: rgba(255, 255, 255, 0.72);
+  --hig-material-thick: rgba(255, 255, 255, 0.86);
+  --hig-material-blur-ultrathin: 20px;
+  --hig-material-blur-thin: 24px;
+  --hig-material-blur-regular: 30px;
+  --hig-material-blur-thick: 36px;
+  --hig-glass-regular: rgba(255, 255, 255, 0.62);
+  --hig-glass-regular-border: rgba(255, 255, 255, 0.68);
+  --hig-glass-regular-highlight: rgba(255, 255, 255, 0.74);
+  --hig-glass-clear: rgba(255, 255, 255, 0.24);
+  --hig-glass-clear-border: rgba(255, 255, 255, 0.4);
+  --hig-glass-clear-darken: rgba(0, 0, 0, 0.35);
+  --hig-material-saturate: 180%;
+
+  /* Vibrancy aliases */
+  --hig-vibrancy-label: var(--hig-label);
+  --hig-vibrancy-secondary: var(--hig-label-secondary);
+  --hig-vibrancy-tertiary: var(--hig-label-tertiary);
+  --hig-vibrancy-quaternary: var(--hig-label-quaternary);
+
+  /* Semantic aliases consumed by reusable elements */
+  --color-bg: var(--hig-grouped-primary);
+  --color-surface: var(--hig-grouped-secondary);
+  --color-surface-alt: var(--hig-background-secondary);
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: var(--hig-background-secondary);
+  --color-surface-inverse: #1c1c1e;
+  --color-overlay: rgba(0, 0, 0, 0.38);
+
+  --color-text: #000000;
+  --color-text-secondary: #636366;
+  --color-text-muted: #8e8e93;
+  --color-text-subtle: #8e8e93;
+  --color-text-disabled: rgba(60, 60, 67, 0.3);
+  --color-text-inverse: #ffffff;
+  --color-text-on-accent: #ffffff;
+
+  --color-border: var(--hig-separator-opaque);
+  --color-border-subtle: var(--hig-separator);
+  --color-border-hover: #aeaeb2;
+  --color-border-strong: #8e8e93;
+  --color-border-selected: var(--hig-system-blue);
+  --color-border-disabled: rgba(60, 60, 67, 0.16);
+
+  --color-primary: var(--hig-system-blue);
+  --color-primary-hover: #006fe6;
+  --color-primary-pressed: #005cc2;
+  --color-primary-selected: #0062cc;
+  --color-primary-soft: rgba(0, 122, 255, 0.12);
+  --color-primary-soft-hover: rgba(0, 122, 255, 0.18);
+  --color-primary-foreground: var(--hig-system-blue);
+  --color-primary-on: #ffffff;
+
+  --color-accent: var(--hig-system-indigo);
+  --color-accent-hover: #4a48c8;
+  --color-accent-soft: rgba(88, 86, 214, 0.12);
+  --color-accent-foreground: #ffffff;
+
+  --color-success: var(--hig-system-green);
+  --color-success-hover: #2db64f;
+  --color-success-foreground: #248a3d;
+  --color-success-soft: rgba(52, 199, 89, 0.14);
+  --color-success-border: rgba(52, 199, 89, 0.42);
+  --color-warning: var(--hig-system-orange);
+  --color-warning-hover: #f08a00;
+  --color-warning-foreground: #c93400;
+  --color-warning-soft: rgba(255, 149, 0, 0.14);
+  --color-warning-border: rgba(255, 149, 0, 0.44);
+  --color-error: var(--hig-system-red);
+  --color-error-hover: #f23025;
+  --color-error-foreground: #d70015;
+  --color-error-soft: rgba(255, 59, 48, 0.13);
+  --color-error-border: rgba(255, 59, 48, 0.4);
+  --color-info: var(--hig-system-blue);
+  --color-info-soft: rgba(0, 122, 255, 0.12);
+
+  --color-focus: var(--hig-system-blue);
+  --color-focus-inner: #ffffff;
+  --color-focus-brand: var(--hig-system-blue);
+  --color-selection: rgba(0, 122, 255, 0.22);
+
+  --ds-state-hover: rgba(0, 0, 0, 0.04);
+  --ds-state-pressed: rgba(0, 0, 0, 0.08);
+  --ds-state-selected: rgba(0, 122, 255, 0.12);
+  --ds-ripple: rgba(0, 0, 0, 0.08);
+
+  /* Typography */
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", "Noto Sans SC", "PingFang SC", Arial, sans-serif;
+  --font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Helvetica Neue", "Noto Sans SC", "PingFang SC", Arial, sans-serif;
+  --font-serif:
+    "New York", ui-serif, Georgia, "Songti SC", serif;
+  --font-numeric:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* iOS text styles — Large */
+  --text-ios-large-title: 34px;
+  --leading-ios-large-title: 41px;
+  --text-ios-title-1: 28px;
+  --leading-ios-title-1: 34px;
+  --text-ios-title-2: 22px;
+  --leading-ios-title-2: 28px;
+  --text-ios-title-3: 20px;
+  --leading-ios-title-3: 25px;
+  --text-ios-headline: 17px;
+  --leading-ios-headline: 22px;
+  --text-ios-body: 17px;
+  --leading-ios-body: 22px;
+  --text-ios-callout: 16px;
+  --leading-ios-callout: 21px;
+  --text-ios-subheadline: 15px;
+  --leading-ios-subheadline: 20px;
+  --text-ios-footnote: 13px;
+  --leading-ios-footnote: 18px;
+  --text-ios-caption-1: 12px;
+  --leading-ios-caption-1: 16px;
+  --text-ios-caption-2: 11px;
+  --leading-ios-caption-2: 13px;
+
+  /* macOS text styles */
+  --text-mac-large-title: 26px;
+  --leading-mac-large-title: 32px;
+  --text-mac-title-1: 22px;
+  --leading-mac-title-1: 26px;
+  --text-mac-title-2: 17px;
+  --leading-mac-title-2: 22px;
+  --text-mac-title-3: 15px;
+  --leading-mac-title-3: 20px;
+  --text-mac-headline: 13px;
+  --leading-mac-headline: 16px;
+  --text-mac-body: 13px;
+  --leading-mac-body: 16px;
+  --text-mac-callout: 12px;
+  --leading-mac-callout: 15px;
+  --text-mac-subheadline: 11px;
+  --leading-mac-subheadline: 14px;
+  --text-mac-footnote: 10px;
+  --leading-mac-footnote: 13px;
+  --text-mac-caption-1: 10px;
+  --leading-mac-caption-1: 13px;
+  --text-mac-caption-2: 10px;
+  --leading-mac-caption-2: 13px;
+
+  /* Generic Web scale, anchored on iOS Subheadline / macOS Title 3 */
+  --text-xs: var(--text-ios-caption-2);
+  --text-sm: var(--text-ios-footnote);
+  --text-base: var(--text-ios-subheadline);
+  --text-md: var(--text-ios-body);
+  --text-lg: var(--text-ios-title-3);
+  --text-xl: var(--text-ios-title-2);
+  --text-2xl: var(--text-ios-title-1);
+  --text-3xl: var(--text-ios-large-title);
+  --text-4xl: 44px;
+  --text-5xl: 56px;
+
+  --leading-xs: var(--leading-ios-caption-2);
+  --leading-sm: var(--leading-ios-footnote);
+  --leading-base: var(--leading-ios-subheadline);
+  --leading-md: var(--leading-ios-body);
+  --leading-lg: var(--leading-ios-title-3);
+  --leading-xl: var(--leading-ios-title-2);
+  --leading-2xl: var(--leading-ios-title-1);
+  --leading-3xl: var(--leading-ios-large-title);
+  --leading-4xl: 52px;
+  --leading-5xl: 64px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing — 4pt grid */
+  --space-0: 0;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+
+  /* Shape */
+  --hig-radius-small: 6px;
+  --hig-radius-medium: 10px;
+  --hig-radius-large: 12px;
+  --hig-radius-xlarge: 20px;
+  --hig-radius-continuous: 26px;
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: var(--hig-radius-small);
+  --radius-md: var(--hig-radius-medium);
+  --radius-lg: var(--hig-radius-large);
+  --radius-xl: var(--hig-radius-xlarge);
+  --radius-2xl: var(--hig-radius-continuous);
+  --radius-3xl: 32px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --hig-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --hig-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --hig-shadow-3: 0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
+  --hig-shadow-4: 0 20px 48px rgba(0, 0, 0, 0.18), 0 4px 12px rgba(0, 0, 0, 0.08);
+  --shadow-sm: var(--hig-shadow-1);
+  --shadow-md: var(--hig-shadow-2);
+  --shadow-lg: var(--hig-shadow-3);
+  --shadow-xl: var(--hig-shadow-4);
+
+  /* Motion */
+  --hig-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --hig-ease-decelerate: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --hig-ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --hig-ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --ds-ease: var(--hig-ease-standard);
+  --ds-ease-out: var(--hig-ease-decelerate);
+  --ds-ease-in: var(--hig-ease-accelerate);
+
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-gentle: 250ms;
+  --duration-slow: 300ms;
+  --duration-slower: 350ms;
+  --duration-slowest: 400ms;
+  --duration-continuous: 500ms;
+
+  /* Component geometry and interaction tokens */
+  --hig-control-mini: 28px;
+  --hig-control-small: 32px;
+  --hig-control-regular: 44px;
+  --hig-control-large: 52px;
+  --hig-control-extra-large: 64px;
+  --hig-touch-target: 44px;
+  --ds-control-height: var(--hig-control-regular);
+  --ds-control-padding-x: 18px;
+  --ds-row-height: 44px;
+  --ds-hit-target: var(--hig-touch-target);
+  --ds-focus-width: 4px;
+  --ds-border-width: 1px;
+  --ds-outline-offset: 2px;
+  --ds-dialog-width: 360px;
+  --ds-dialog-wide: 640px;
+  --ds-sidebar-width: 248px;
+  --ds-toolbar-height: 52px;
+  --hig-modal-width: 360px;
+  --hig-modal-wide: 640px;
+  --hig-confirm-width: 300px;
+  --hig-sidebar-width: 248px;
+  --hig-toolbar-height: 52px;
+  --hig-segmented-height: 32px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* iOS system colors — dark */
+  --hig-system-blue: #0a84ff;
+  --hig-system-green: #30d158;
+  --hig-system-indigo: #5e5ce6;
+  --hig-system-orange: #ff9f0a;
+  --hig-system-pink: #ff375f;
+  --hig-system-purple: #bf5af2;
+  --hig-system-red: #ff453a;
+  --hig-system-teal: #40cbe0;
+  --hig-system-yellow: #ffd60a;
+  --hig-system-gray: #8e8e93;
+  --hig-system-gray-2: #636366;
+  --hig-system-gray-3: #48484a;
+  --hig-system-gray-4: #3a3a3c;
+  --hig-system-gray-5: #2c2c2e;
+  --hig-system-gray-6: #1c1c1e;
+
+  --hig-label: #ffffff;
+  --hig-label-secondary: rgba(235, 235, 245, 0.6);
+  --hig-label-tertiary: rgba(235, 235, 245, 0.3);
+  --hig-label-quaternary: rgba(235, 235, 245, 0.18);
+
+  --hig-fill-primary: rgba(120, 120, 128, 0.36);
+  --hig-fill-secondary: rgba(120, 120, 128, 0.32);
+  --hig-fill-tertiary: rgba(118, 118, 128, 0.24);
+  --hig-fill-quaternary: rgba(116, 116, 128, 0.18);
+  --hig-separator: rgba(84, 84, 88, 0.6);
+  --hig-separator-opaque: #38383a;
+
+  --hig-background-primary: #000000;
+  --hig-background-secondary: #1c1c1e;
+  --hig-background-tertiary: #2c2c2e;
+  --hig-grouped-primary: #000000;
+  --hig-grouped-secondary: #1c1c1e;
+  --hig-grouped-tertiary: #2c2c2e;
+
+  --hig-material-ultrathin: rgba(28, 28, 30, 0.44);
+  --hig-material-thin: rgba(28, 28, 30, 0.58);
+  --hig-material-regular: rgba(28, 28, 30, 0.72);
+  --hig-material-thick: rgba(28, 28, 30, 0.86);
+  --hig-glass-regular: rgba(28, 28, 30, 0.62);
+  --hig-glass-regular-border: rgba(255, 255, 255, 0.18);
+  --hig-glass-regular-highlight: rgba(255, 255, 255, 0.22);
+  --hig-glass-clear: rgba(28, 28, 30, 0.28);
+  --hig-glass-clear-border: rgba(255, 255, 255, 0.24);
+  --hig-glass-clear-darken: rgba(0, 0, 0, 0.45);
+
+  --hig-vibrancy-label: var(--hig-label);
+  --hig-vibrancy-secondary: var(--hig-label-secondary);
+  --hig-vibrancy-tertiary: var(--hig-label-tertiary);
+  --hig-vibrancy-quaternary: var(--hig-label-quaternary);
+
+  --color-bg: var(--hig-grouped-primary);
+  --color-surface: var(--hig-grouped-secondary);
+  --color-surface-alt: var(--hig-background-tertiary);
+  --color-surface-raised: #2c2c2e;
+  --color-surface-sunken: #000000;
+  --color-surface-inverse: #f2f2f7;
+  --color-overlay: rgba(0, 0, 0, 0.58);
+
+  --color-text: #ffffff;
+  --color-text-secondary: #aeaeb2;
+  --color-text-muted: #8e8e93;
+  --color-text-subtle: #8e8e93;
+  --color-text-disabled: rgba(235, 235, 245, 0.3);
+  --color-text-inverse: #000000;
+  --color-text-on-accent: #ffffff;
+
+  --color-border: var(--hig-separator-opaque);
+  --color-border-subtle: var(--hig-separator);
+  --color-border-hover: #636366;
+  --color-border-strong: #8e8e93;
+  --color-border-selected: var(--hig-system-blue);
+  --color-border-disabled: rgba(235, 235, 245, 0.16);
+
+  --color-primary: var(--hig-system-blue);
+  --color-primary-hover: #409cff;
+  --color-primary-pressed: #0071e3;
+  --color-primary-selected: #409cff;
+  --color-primary-soft: rgba(10, 132, 255, 0.22);
+  --color-primary-soft-hover: rgba(10, 132, 255, 0.3);
+  --color-primary-foreground: var(--hig-system-blue);
+  --color-primary-on: #ffffff;
+
+  --color-accent: var(--hig-system-indigo);
+  --color-accent-hover: #7472ee;
+  --color-accent-soft: rgba(94, 92, 230, 0.24);
+  --color-accent-foreground: #ffffff;
+
+  --color-success: var(--hig-system-green);
+  --color-success-hover: #41d868;
+  --color-success-foreground: var(--hig-system-green);
+  --color-success-soft: rgba(48, 209, 88, 0.2);
+  --color-success-border: rgba(48, 209, 88, 0.42);
+  --color-warning: var(--hig-system-orange);
+  --color-warning-hover: #ffad33;
+  --color-warning-foreground: var(--hig-system-orange);
+  --color-warning-soft: rgba(255, 159, 10, 0.2);
+  --color-warning-border: rgba(255, 159, 10, 0.42);
+  --color-error: var(--hig-system-red);
+  --color-error-hover: #ff6961;
+  --color-error-foreground: #ff6961;
+  --color-error-soft: rgba(255, 69, 58, 0.2);
+  --color-error-border: rgba(255, 69, 58, 0.42);
+  --color-info: var(--hig-system-blue);
+  --color-info-soft: rgba(10, 132, 255, 0.22);
+
+  --color-focus: var(--hig-system-blue);
+  --color-focus-inner: #000000;
+  --color-focus-brand: var(--hig-system-blue);
+  --color-selection: rgba(10, 132, 255, 0.35);
+
+  --ds-state-hover: rgba(255, 255, 255, 0.06);
+  --ds-state-pressed: rgba(255, 255, 255, 0.1);
+  --ds-state-selected: rgba(10, 132, 255, 0.2);
+  --ds-ripple: rgba(255, 255, 255, 0.1);
+
+  --hig-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.42);
+  --hig-shadow-2: 0 2px 8px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --hig-shadow-3: 0 8px 24px rgba(0, 0, 0, 0.48), 0 2px 6px rgba(0, 0, 0, 0.3);
+  --hig-shadow-4: 0 20px 48px rgba(0, 0, 0, 0.58), 0 4px 12px rgba(0, 0, 0, 0.36);
+  --shadow-sm: var(--hig-shadow-1);
+  --shadow-md: var(--hig-shadow-2);
+  --shadow-lg: var(--hig-shadow-3);
+  --shadow-xl: var(--hig-shadow-4);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #636366;
+    --color-border-subtle: #8e8e93;
+    --ds-focus-width: 5px;
+  }
+
+  .dark {
+    --color-border: #c7c7cc;
+    --color-border-subtle: #aeaeb2;
+  }
+}

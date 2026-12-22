@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apple HIG Design System — Preview</title>
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="elements.css" />
+    <style>
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      body { padding-bottom: 64px; }
+      .demo-shell { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 36px; }
+      .demo-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--color-border-subtle); }
+      .demo-kicker { margin-bottom: 6px; color: var(--color-primary); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+      .demo-title { font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -.02em; }
+      .demo-sub { max-width: 680px; margin-top: 8px; color: var(--color-text-secondary); font-size: 15px; line-height: 20px; }
+      .demo-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+      .demo-main { display: flex; flex-direction: column; gap: 40px; }
+      .demo-section { display: flex; flex-direction: column; gap: 14px; }
+      .demo-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .demo-section__head h2 { font-size: 20px; line-height: 25px; letter-spacing: -.01em; }
+      .demo-section__head span { color: var(--color-text-muted); font-size: 12px; line-height: 16px; }
+      .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .demo-stack { display: flex; flex-direction: column; gap: 16px; }
+      .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+      .demo-swatch { overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-surface); }
+      .demo-swatch__chip { height: 44px; border-bottom: 1px solid var(--color-border-subtle); }
+      .demo-swatch__meta { padding: 8px 10px; color: var(--color-text-muted); font-size: 11px; line-height: 15px; }
+      .demo-swatch__meta strong { display: block; color: var(--color-text); font-size: 12px; }
+      .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+      .demo-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .demo-app { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 430px; overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-xl); background: var(--color-surface); box-shadow: var(--hig-shadow-2); }
+      .demo-app .hig-sidebar { width: auto; min-height: 100%; }
+      .demo-app-main { display: flex; flex-direction: column; min-width: 0; background: var(--color-bg); }
+      .demo-app-body { display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+      .demo-app-heading { font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -.02em; }
+      .demo-avatar-cell { display: inline-flex; align-items: center; gap: 9px; }
+      .demo-material-stage { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; padding: 24px; overflow: hidden; border-radius: var(--radius-xl); background: linear-gradient(135deg, #ffd166 0%, #fb7185 38%, #60a5fa 72%, #34d399 100%); }
+      html.dark .demo-material-stage { background: linear-gradient(135deg, #714f16 0%, #792c43 38%, #1e4d89 72%, #145235 100%); }
+      .demo-material-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 112px; padding: 14px; border-radius: var(--radius-lg); color: #111111; }
+      .demo-material-card strong { display: block; font-size: 15px; line-height: 20px; }
+      .demo-material-card span { font-size: 12px; line-height: 16px; opacity: .78; }
+      .demo-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+      .demo-icon { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 8px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; line-height: 15px; }
+      .demo-icon img { flex: 0 0 auto; width: 18px; height: 18px; }
+      html.dark .demo-icon img { filter: invert(0.88) sepia(0.06) saturate(0.5) hue-rotate(180deg); }
+      .demo-icon span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .demo-toast-static .hig-toaster { position: static; }
+      .demo-note { color: var(--color-text-muted); font-size: 12px; line-height: 16px; }
+      .demo-code { padding: 2px 6px; border-radius: var(--radius-xs); background: var(--hig-fill-tertiary); font-family: var(--font-mono); font-size: 12px; }
+      .demo-menu-host { min-height: 190px; padding-bottom: 140px; }
+      .demo-modal-host { display: flex; gap: 8px; flex-wrap: wrap; }
+      .demo-tooltip-host { display: flex; align-items: center; padding-top: 42px; }
+      @media (max-width: 760px) {
+        .demo-shell { padding: 20px 16px 64px; }
+        .demo-form-grid { grid-template-columns: 1fr; }
+        .demo-app { grid-template-columns: 1fr; }
+        .demo-app .hig-sidebar { width: 100%; padding: 8px; overflow-x: auto; border-inline-end: 0; border-bottom: 1px solid var(--color-border-subtle); }
+        .demo-app .hig-sidebar__header, .demo-app .hig-sidebar__footer { display: none; }
+        .demo-app .hig-sidebar__nav { flex-direction: row; gap: 8px; }
+        .demo-app .hig-sidebar__group { flex-direction: row; gap: 4px; }
+        .demo-app .hig-sidebar__section { display: none; }
+        .demo-app .hig-sidebar__item { width: auto; white-space: nowrap; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-shell">
+      <header class="demo-header">
+        <div>
+          <div class="demo-kicker">Apple HIG · Web Reference Mapping</div>
+          <h1 class="demo-title">清晰层级、平台材质与触控优先</h1>
+          <p class="demo-sub">System Colors、四级 label、iOS/macOS 字号层级、44px 命中区与材质降级。包含 tokens、通用元素、28 个 React 组件和 107 个图标。</p>
+        </div>
+        <div class="demo-toolbar">
+          <button class="hig-btn hig-btn--secondary hig-btn--sm" id="dark-toggle" type="button" aria-pressed="false">切换深色</button>
+        </div>
+      </header>
+
+      <main class="demo-main">
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>系统色与层级 System colors</h2>
+            <span>light / dark · Web reference</span>
+          </div>
+          <div class="demo-swatches">
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-system-blue)"></div><div class="demo-swatch__meta"><strong>systemBlue</strong>--hig-system-blue</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-system-green)"></div><div class="demo-swatch__meta"><strong>systemGreen</strong>--hig-system-green</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-system-orange)"></div><div class="demo-swatch__meta"><strong>systemOrange</strong>--hig-system-orange</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-system-red)"></div><div class="demo-swatch__meta"><strong>systemRed</strong>--hig-system-red</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-system-purple)"></div><div class="demo-swatch__meta"><strong>systemPurple</strong>--hig-system-purple</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-system-indigo)"></div><div class="demo-swatch__meta"><strong>systemIndigo</strong>--hig-system-indigo</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-bg)"></div><div class="demo-swatch__meta"><strong>grouped bg</strong>--color-bg</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-surface)"></div><div class="demo-swatch__meta"><strong>surface</strong>--color-surface</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-fill-tertiary)"></div><div class="demo-swatch__meta"><strong>fill tertiary</strong>--hig-fill-tertiary</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-label-secondary)"></div><div class="demo-swatch__meta"><strong>label secondary</strong>--hig-label-secondary</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--hig-separator-opaque)"></div><div class="demo-swatch__meta"><strong>separator</strong>--hig-separator-opaque</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-error-soft)"></div><div class="demo-swatch__meta"><strong>error soft</strong>--color-error-soft</div></div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>按钮、Chip 与标签 Actions</h2>
+            <span>Button · IconButton · Chip · Tag</span>
+          </div>
+          <div class="demo-row">
+            <button class="hig-btn hig-btn--primary" type="button">
+              <svg class="hig-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+              主要操作
+            </button>
+            <button class="hig-btn hig-btn--secondary" type="button">次要操作</button>
+            <button class="hig-btn hig-btn--plain" type="button">Plain</button>
+            <button class="hig-btn hig-btn--destructive" type="button">删除</button>
+            <button class="hig-btn hig-btn--primary" type="button" disabled>禁用</button>
+          </div>
+          <div class="demo-row">
+            <button class="hig-btn hig-btn--primary hig-btn--sm" type="button">小尺寸</button>
+            <button class="hig-btn hig-btn--primary hig-btn--lg" type="button">大尺寸</button>
+            <button class="hig-icon-btn" type="button" aria-label="搜索" title="搜索">
+              <svg class="hig-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+            </button>
+            <button class="hig-icon-btn hig-icon-btn--lg" type="button" aria-label="添加" title="添加">
+              <svg class="hig-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+            </button>
+            <button class="hig-icon-btn" type="button" aria-label="更多" title="更多" aria-expanded="true">
+              <svg class="hig-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+            </button>
+          </div>
+          <div class="demo-row">
+            <button class="hig-chip" type="button" aria-pressed="true">已选择</button>
+            <button class="hig-chip" type="button" aria-pressed="false">进行中</button>
+            <button class="hig-chip" type="button" aria-pressed="false">已归档</button>
+            <button class="hig-chip" type="button" disabled>不可用</button>
+          </div>
+          <div class="demo-row">
+            <span class="hig-tag hig-tag--neutral">默认</span>
+            <span class="hig-tag hig-tag--accent">强调</span>
+            <span class="hig-tag hig-tag--success">已完成</span>
+            <span class="hig-tag hig-tag--warning">需关注</span>
+            <span class="hig-tag hig-tag--danger">失败</span>
+            <span class="hig-tag hig-tag--info">同步中</span>
+            <a class="hig-link" href="#icons">文字链接</a>
+            <span class="hig-hint">辅助说明文字</span>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>表单 Forms</h2>
+            <span>Field · Input · Select · Textarea · SearchField</span>
+          </div>
+          <div class="demo-form-grid">
+            <div class="hig-field">
+              <label class="hig-field__label" for="demo-name">项目名称 <small>可选</small></label>
+              <input class="hig-input" id="demo-name" placeholder="输入项目名称" />
+              <p class="hig-field__hint">显示在列表与搜索结果中</p>
+            </div>
+            <div class="hig-field">
+              <label class="hig-field__label" for="demo-email">通知邮箱</label>
+              <input class="hig-input" id="demo-email" value="invalid-email" aria-invalid="true" aria-describedby="demo-email-error" />
+              <p class="hig-field__error" id="demo-email-error" role="alert">请输入有效的邮箱地址</p>
+            </div>
+            <div class="hig-field">
+              <label class="hig-field__label" for="demo-role">外观角色</label>
+              <span class="hig-select-wrap">
+                <select class="hig-select" id="demo-role">
+                  <option>自动</option>
+                  <option>浅色</option>
+                  <option>深色</option>
+                </select>
+                <svg class="hig-icon hig-select__chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </div>
+            <div class="hig-field">
+              <label class="hig-field__label" for="demo-note">备注</label>
+              <textarea class="hig-textarea" id="demo-note" placeholder="补充说明…"></textarea>
+            </div>
+            <div class="hig-field">
+              <label class="hig-field__label" for="demo-search">搜索</label>
+              <div class="hig-search">
+                <svg class="hig-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                <input id="demo-search" type="search" placeholder="搜索设置…" aria-label="搜索设置" />
+              </div>
+            </div>
+            <div class="hig-field">
+              <span class="hig-field__label">开关与复选</span>
+              <div class="demo-row">
+                <button class="hig-switch" id="demo-switch" role="switch" aria-checked="true" aria-label="启用同步" type="button"></button>
+                <label class="hig-checkbox">
+                  <input class="hig-checkbox__input" type="checkbox" checked />
+                  <span class="hig-checkbox__box" aria-hidden="true">
+                    <svg class="hig-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  </span>
+                  <span class="hig-checkbox__label">记住此选择</span>
+                </label>
+              </div>
+              <p class="hig-field__hint">触控设备自动提升到 44px 命中目标</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>Sidebar、Toolbar 与分段控制 App shell</h2>
+            <span>Sidebar · Toolbar · SegmentedControl · Tabs · Table</span>
+          </div>
+          <div class="demo-app">
+            <aside class="hig-sidebar">
+              <div class="hig-sidebar__header">
+                <span class="hig-avatar hig-avatar--sm">HG</span>
+                设计资产
+              </div>
+              <nav class="hig-sidebar__nav" aria-label="示例侧栏">
+                <div class="hig-sidebar__group">
+                  <div class="hig-sidebar__section">工作区</div>
+                  <button class="hig-sidebar__item" type="button" aria-current="page">
+                    <span class="hig-sidebar__icon">
+                      <svg class="hig-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .7-1.52l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                    </span>
+                    <span class="hig-sidebar__label">概览</span>
+                  </button>
+                  <button class="hig-sidebar__item" type="button">
+                    <span class="hig-sidebar__icon">
+                      <svg class="hig-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><path d="M14 2v6h6" /></svg>
+                    </span>
+                    <span class="hig-sidebar__label">文档</span>
+                    <span class="hig-sidebar__badge">3</span>
+                  </button>
+                  <button class="hig-sidebar__item" type="button">
+                    <span class="hig-sidebar__icon">
+                      <svg class="hig-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                    </span>
+                    <span class="hig-sidebar__label">搜索</span>
+                  </button>
+                </div>
+                <div class="hig-sidebar__group">
+                  <div class="hig-sidebar__section">资料库</div>
+                  <button class="hig-sidebar__item" type="button">
+                    <span class="hig-sidebar__icon">
+                      <svg class="hig-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg>
+                    </span>
+                    <span class="hig-sidebar__label">组件</span>
+                  </button>
+                  <button class="hig-sidebar__item" type="button">
+                    <span class="hig-sidebar__icon">
+                      <svg class="hig-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42z" /><circle cx="7" cy="7" r="1.5" /></svg>
+                    </span>
+                    <span class="hig-sidebar__label">图标</span>
+                  </button>
+                  <button class="hig-sidebar__item" type="button" disabled>
+                    <span class="hig-sidebar__icon">
+                      <svg class="hig-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>
+                    </span>
+                    <span class="hig-sidebar__label">草稿</span>
+                  </button>
+                </div>
+              </nav>
+              <div class="hig-sidebar__footer">
+                <span class="hig-avatar hig-avatar--sm">LS</span>
+                <div>
+                  <strong style="display: block; font-size: 13px">本地工作区</strong>
+                  <span class="hig-hint">iCloud 已同步</span>
+                </div>
+              </div>
+            </aside>
+            <div class="demo-app-main">
+              <div class="hig-toolbar" role="toolbar" aria-label="页面工具" id="demo-toolbar">
+                <div class="hig-toolbar__group">
+                  <button class="hig-icon-btn" type="button" aria-label="返回" title="返回">
+                    <svg class="hig-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+                  </button>
+                  <button class="hig-icon-btn" type="button" aria-label="前进" title="前进" disabled>
+                    <svg class="hig-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+                  </button>
+                </div>
+                <div class="hig-toolbar__title">概览</div>
+                <div class="hig-toolbar__spacer"></div>
+                <div class="hig-segmented" role="radiogroup" aria-label="时间范围" id="demo-segmented">
+                  <button class="hig-segmented__item" type="button" role="radio" aria-checked="true" tabindex="0">日</button>
+                  <button class="hig-segmented__item" type="button" role="radio" aria-checked="false" tabindex="-1">周</button>
+                  <button class="hig-segmented__item" type="button" role="radio" aria-checked="false" tabindex="-1">月</button>
+                </div>
+                <button class="hig-icon-btn" type="button" aria-label="分享" title="分享">
+                  <svg class="hig-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" /><path d="m16 6-4-4-4 4" /><path d="M12 2v13" /></svg>
+                </button>
+              </div>
+              <div class="demo-app-body">
+                <div>
+                  <h3 class="demo-app-heading">学习资料</h3>
+                  <p class="demo-note">Toolbar 44px 触控目标 · 横向溢出滚动</p>
+                </div>
+                <div class="hig-tabs" role="tablist" aria-label="内容视图" id="demo-tabs">
+                  <button class="hig-tab" type="button" role="tab" aria-selected="true" tabindex="0">全部</button>
+                  <button class="hig-tab" type="button" role="tab" aria-selected="false" tabindex="-1">最近</button>
+                  <button class="hig-tab" type="button" role="tab" aria-selected="false" tabindex="-1">共享</button>
+                  <button class="hig-tab" type="button" role="tab" aria-selected="false" tabindex="-1" disabled>草稿</button>
+                </div>
+                <div class="hig-table-wrap">
+                  <table class="hig-table">
+                    <caption class="hig-table__caption">最近编辑</caption>
+                    <thead>
+                      <tr><th scope="col">名称</th><th scope="col">类型</th><th scope="col">状态</th><th scope="col" class="hig-table__align--right">进度</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr aria-selected="true"><td><span class="demo-avatar-cell"><span class="hig-avatar hig-avatar--sm">DS</span>设计规范</span></td><td>文档</td><td><span class="hig-tag hig-tag--success">完成</span></td><td class="hig-table__align--right hig-num">100%</td></tr>
+                      <tr><td><span class="demo-avatar-cell"><span class="hig-avatar hig-avatar--sm">TK</span>Token 映射</span></td><td>表格</td><td><span class="hig-tag hig-tag--accent">进行中</span></td><td class="hig-table__align--right hig-num">68%</td></tr>
+                      <tr><td><span class="demo-avatar-cell"><span class="hig-avatar hig-avatar--sm">IC</span>图标子集</span></td><td>资产</td><td><span class="hig-tag hig-tag--warning">待检查</span></td><td class="hig-table__align--right hig-num">42%</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>材质与 Liquid Glass Materials</h2>
+            <span>ultraThin / thin / regular / thick · glass regular / clear</span>
+          </div>
+          <div class="demo-material-stage">
+            <div class="hig-material-ultrathin demo-material-card">
+              <strong>Ultra Thin</strong>
+              <span>极轻覆盖层；避免小号正文与最低层级文字</span>
+            </div>
+            <div class="hig-material-thin demo-material-card">
+              <strong>Thin</strong>
+              <span>临时控制层与过渡态面板</span>
+            </div>
+            <div class="hig-material-regular demo-material-card">
+              <strong>Regular</strong>
+              <span>Sidebar、Toolbar 与导航外层</span>
+            </div>
+            <div class="hig-material-thick demo-material-card">
+              <strong>Thick</strong>
+              <span>菜单、Popover、Modal 与 Toast</span>
+            </div>
+            <div class="hig-glass demo-material-card">
+              <strong>Glass Regular</strong>
+              <span>默认玻璃导航层，保留清晰边界与高光</span>
+            </div>
+            <div class="hig-glass--clear demo-material-card demo-material-card--clear">
+              <strong>Glass Clear</strong>
+              <span>明亮背景上增加约 35% 暗化遮罩</span>
+            </div>
+          </div>
+          <p class="demo-note">材质只用于导航与控制层，不用于正文卡片；系统启用“降低透明度”时自动回退为实色表面。</p>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>面板、进度与空状态 Surfaces</h2>
+            <span>Panel · Progress · Skeleton · EmptyState · Banner</span>
+          </div>
+          <div class="demo-grid">
+            <section class="hig-panel">
+              <div class="hig-panel__title"><h2>同步状态</h2><span>刚刚更新</span></div>
+              <div class="demo-row" style="justify-content: space-between">
+                <div class="demo-avatar-cell">
+                  <span class="hig-avatar">HG</span>
+                  <div>
+                    <strong style="display: block; font-size: 15px">设计系统同步</strong>
+                    <span class="hig-hint">12 项资产 · 已完成 8 项</span>
+                  </div>
+                </div>
+                <span class="hig-tag hig-tag--success">运行中</span>
+              </div>
+              <div class="hig-progress" style="margin-top: 18px">
+                <div class="hig-progress__track" role="progressbar" aria-label="同步进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><div class="hig-progress__bar" style="width: 64%"></div></div>
+                <span class="hig-progress__value">64%</span>
+              </div>
+              <div class="demo-row" style="margin-top: 18px">
+                <button class="hig-btn hig-btn--primary hig-btn--sm" type="button">查看详情</button>
+                <button class="hig-btn hig-btn--plain hig-btn--sm" type="button">稍后处理</button>
+                <span class="hig-spinner" role="status" aria-label="后台同步中"></span>
+              </div>
+            </section>
+            <section class="hig-panel hig-panel--quiet">
+              <div class="hig-panel__title"><h2>加载骨架</h2><span>Skeleton</span></div>
+              <div class="demo-stack">
+                <div class="hig-skel hig-skel--title"></div>
+                <div class="hig-skel"></div>
+                <div class="hig-skel" style="width: 72%"></div>
+                <div class="demo-row">
+                  <span class="hig-avatar hig-avatar--sm">AB</span>
+                  <span class="hig-avatar">CD</span>
+                  <span class="hig-avatar hig-avatar--lg">EF</span>
+                  <span class="hig-spinner hig-spinner--lg" role="status" aria-label="加载中"></span>
+                </div>
+                <div class="hig-progress hig-progress--indeterminate">
+                  <div class="hig-progress__track" role="progressbar" aria-label="不确定进度" aria-valuetext="加载中"><div class="hig-progress__bar"></div></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="demo-grid">
+            <div class="hig-panel">
+              <div class="hig-empty">
+                <span class="hig-empty__icon">
+                  <svg class="hig-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><path d="M14 2v6h6" /></svg>
+                </span>
+                <h2 class="hig-empty__title">还没有内容</h2>
+                <p class="hig-empty__body">创建第一份资料，或从现有模板导入结构。</p>
+                <button class="hig-empty__cta" type="button">新建资料</button>
+              </div>
+            </div>
+            <div class="demo-stack">
+              <div class="hig-banner hig-banner--info" role="status"><div class="hig-banner__body"><strong>提示</strong>新的材质 token 已生效，可切换深色查看层级。</div></div>
+              <div class="hig-banner hig-banner--success" role="status"><div class="hig-banner__body"><strong>同步完成</strong>所有 107 个图标已写入本地资产。</div></div>
+              <div class="hig-banner hig-banner--error" role="alert"><div class="hig-banner__body"><strong>连接失败</strong>请检查网络后重试，当前内容不会被丢失。</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>菜单、提示与浮层 Menus &amp; overlays</h2>
+            <span>Dropdown · Tooltip · Modal · ConfirmDialog · Toast</span>
+          </div>
+          <div class="demo-row" style="align-items: flex-start; gap: 24px">
+            <div class="demo-menu-host">
+              <div class="hig-dropdown">
+                <button class="hig-icon-btn" id="menu-trigger" type="button" aria-label="更多操作" title="更多操作" aria-haspopup="menu" aria-expanded="false" aria-controls="demo-menu">
+                  <svg class="hig-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+                </button>
+                <div class="hig-dropdown__menu" id="demo-menu" role="menu" hidden>
+                  <button class="hig-dropdown__item" role="menuitem" type="button">重命名</button>
+                  <button class="hig-dropdown__item" role="menuitem" type="button">复制链接</button>
+                  <div class="hig-dropdown__separator" role="separator"></div>
+                  <button class="hig-dropdown__item hig-dropdown__item--danger" role="menuitem" type="button">删除</button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-tooltip-host">
+              <span class="hig-tooltip hig-tooltip--bottom" data-tooltip="底部 Tooltip">
+                <button class="hig-btn hig-btn--secondary hig-btn--sm" type="button">悬停查看 Tooltip</button>
+              </span>
+            </div>
+          </div>
+          <div class="demo-grid">
+            <div class="hig-panel">
+              <div class="hig-panel__title"><h2>浮层触发</h2><span>focus trap / Escape</span></div>
+              <div class="demo-modal-host">
+                <button class="hig-btn hig-btn--primary" id="open-modal" type="button">打开 Modal</button>
+                <button class="hig-btn hig-btn--secondary" id="open-confirm" type="button">打开确认框</button>
+              </div>
+              <p class="demo-note" style="margin-top: 12px">浮层支持遮罩点击、Escape、Tab 焦点循环与关闭后焦点恢复。</p>
+            </div>
+            <div class="demo-toast-static">
+              <div class="hig-toaster" role="status" aria-live="polite">
+                <div class="hig-toast hig-toast--success">已保存修改</div>
+                <div class="hig-toast hig-toast--info">正在同步 3 个文件</div>
+                <div class="hig-toast hig-toast--error">上传失败，请重试</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section" id="icons">
+          <div class="demo-section__head">
+            <h2>图标 Icons</h2>
+            <span>107 个 Lucide 子集 · 13 / 17 / 20 / 26</span>
+          </div>
+          <div class="demo-icons">
+            <noscript>启用 JavaScript 查看 107 个 Lucide 图标；图标源文件位于 icons/svg/。</noscript>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="hig-modal-overlay" id="demo-modal" hidden>
+      <div class="hig-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <h2 class="hig-modal__title" id="demo-modal-title">新建资料</h2>
+        <div class="hig-modal__body">
+          <div class="hig-stack">
+            <div class="hig-field">
+              <label class="hig-field__label" for="modal-name">名称</label>
+              <input class="hig-input" id="modal-name" placeholder="例如：交互规范" />
+            </div>
+            <p class="hig-hint">按 Escape 或点击遮罩关闭此对话框。</p>
+          </div>
+        </div>
+        <div class="hig-modal__actions">
+          <button class="hig-btn hig-btn--plain" id="close-modal" type="button">取消</button>
+          <button class="hig-btn hig-btn--primary" id="confirm-modal" type="button">创建</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hig-confirm-overlay" id="demo-confirm" hidden>
+      <div class="hig-confirm" role="dialog" aria-modal="true" aria-labelledby="demo-confirm-title" aria-describedby="demo-confirm-message">
+        <h2 class="hig-confirm__title" id="demo-confirm-title">删除此项目？</h2>
+        <p class="hig-confirm__message" id="demo-confirm-message">此操作不可撤销，相关配置也会同时移除。</p>
+        <div class="hig-confirm__actions">
+          <button class="hig-confirm__cancel" id="cancel-confirm" type="button">取消</button>
+          <button class="hig-confirm__confirm hig-confirm__confirm--destructive" id="accept-confirm" type="button">删除</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const root = document.documentElement
+      const darkToggle = document.getElementById('dark-toggle')
+      darkToggle.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark')
+        darkToggle.setAttribute('aria-pressed', String(dark))
+        darkToggle.textContent = dark ? '切换浅色' : '切换深色'
+      })
+
+      const sidebarItems = Array.from(document.querySelectorAll('.hig-sidebar__item:not(:disabled)'))
+      sidebarItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          sidebarItems.forEach((entry) => entry.removeAttribute('aria-current'))
+          item.setAttribute('aria-current', 'page')
+        })
+      })
+
+      const toolbar = document.getElementById('demo-toolbar')
+      toolbar.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+        if (event.target.closest('.hig-segmented')) return
+        const controls = Array.from(toolbar.querySelectorAll('button:not(:disabled):not(.hig-segmented__item)'))
+        if (controls.length === 0) return
+        event.preventDefault()
+        const current = controls.indexOf(document.activeElement)
+        let next = 0
+        if (event.key === 'End') next = controls.length - 1
+        else if (event.key === 'ArrowRight') next = current < 0 ? 0 : (current + 1) % controls.length
+        else if (event.key === 'ArrowLeft') next = current <= 0 ? controls.length - 1 : current - 1
+        controls[next]?.focus()
+      })
+
+      const tabs = Array.from(document.querySelectorAll('#demo-tabs [role="tab"]'))
+      const selectTab = (next) => {
+        tabs.forEach((tab) => {
+          const active = tab === next
+          tab.setAttribute('aria-selected', String(active))
+          tab.tabIndex = active ? 0 : -1
+        })
+        next.focus()
+      }
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => selectTab(tab))
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const enabled = tabs.filter((item) => !item.disabled)
+          const current = enabled.indexOf(tab)
+          let next = current
+          if (event.key === 'Home') next = 0
+          else if (event.key === 'End') next = enabled.length - 1
+          else if (event.key === 'ArrowRight') next = (current + 1) % enabled.length
+          else next = (current - 1 + enabled.length) % enabled.length
+          if (enabled[next]) selectTab(enabled[next])
+        })
+      })
+
+      const segmentItems = Array.from(document.querySelectorAll('#demo-segmented [role="radio"]'))
+      const selectSegment = (next) => {
+        segmentItems.forEach((item) => {
+          const active = item === next
+          item.setAttribute('aria-checked', String(active))
+          item.tabIndex = active ? 0 : -1
+        })
+        next.focus()
+      }
+      segmentItems.forEach((item) => {
+        item.addEventListener('click', () => selectSegment(item))
+        item.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const current = segmentItems.indexOf(item)
+          let next = current
+          if (event.key === 'Home') next = 0
+          else if (event.key === 'End') next = segmentItems.length - 1
+          else if (event.key === 'ArrowRight') next = (current + 1) % segmentItems.length
+          else next = (current - 1 + segmentItems.length) % segmentItems.length
+          selectSegment(segmentItems[next])
+        })
+      })
+
+      const menuTrigger = document.getElementById('menu-trigger')
+      const menu = document.getElementById('demo-menu')
+      const closeMenu = (restore = false) => {
+        menu.hidden = true
+        menuTrigger.setAttribute('aria-expanded', 'false')
+        if (restore) menuTrigger.focus()
+      }
+      const openMenu = () => {
+        menu.hidden = false
+        menuTrigger.setAttribute('aria-expanded', 'true')
+        menu.querySelector('[role="menuitem"]')?.focus()
+      }
+      menuTrigger.addEventListener('click', () => {
+        if (menu.hidden) openMenu()
+        else closeMenu()
+      })
+      menuTrigger.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault()
+          openMenu()
+        }
+      })
+      menu.addEventListener('keydown', (event) => {
+        const items = Array.from(menu.querySelectorAll('[role="menuitem"]'))
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          closeMenu(true)
+          return
+        }
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+        event.preventDefault()
+        const current = items.indexOf(document.activeElement)
+        let next = 0
+        if (event.key === 'End') next = items.length - 1
+        else if (event.key === 'ArrowDown') next = (current + 1) % items.length
+        else if (event.key === 'ArrowUp') next = (current - 1 + items.length) % items.length
+        items[next]?.focus()
+      })
+      menu.querySelectorAll('[role="menuitem"]').forEach((item) => {
+        item.addEventListener('click', () => closeMenu(true))
+      })
+      document.addEventListener('pointerdown', (event) => {
+        if (!menu.hidden && !menu.contains(event.target) && !menuTrigger.contains(event.target)) closeMenu()
+      })
+
+      const modal = document.getElementById('demo-modal')
+      const openModal = document.getElementById('open-modal')
+      const closeModal = () => {
+        modal.hidden = true
+        openModal.focus()
+      }
+      openModal.addEventListener('click', () => {
+        modal.hidden = false
+        document.getElementById('modal-name')?.focus()
+      })
+      document.getElementById('close-modal').addEventListener('click', closeModal)
+      document.getElementById('confirm-modal').addEventListener('click', closeModal)
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal()
+      })
+
+      const confirm = document.getElementById('demo-confirm')
+      const openConfirm = document.getElementById('open-confirm')
+      const closeConfirm = () => {
+        confirm.hidden = true
+        openConfirm.focus()
+      }
+      openConfirm.addEventListener('click', () => {
+        confirm.hidden = false
+        document.getElementById('cancel-confirm')?.focus()
+      })
+      document.getElementById('cancel-confirm').addEventListener('click', closeConfirm)
+      document.getElementById('accept-confirm').addEventListener('click', closeConfirm)
+      confirm.addEventListener('click', (event) => {
+        if (event.target === confirm) closeConfirm()
+      })
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return
+        if (!confirm.hidden) closeConfirm()
+        else if (!modal.hidden) closeModal()
+      })
+
+      const demoSwitch = document.getElementById('demo-switch')
+      demoSwitch.addEventListener('click', () => {
+        const next = demoSwitch.getAttribute('aria-checked') !== 'true'
+        demoSwitch.setAttribute('aria-checked', String(next))
+      })
+
+      const iconNames = ["house","book-open","book","library","layout-grid","compass","clock","calendar","flame","map-pin","user","users","user-plus","settings","search","bell","menu","ellipsis","plus","minus","check","x","chevron-down","chevron-up","chevron-left","chevron-right","arrow-left","arrow-right","arrow-up","arrow-down","external-link","link","share-2","copy","pencil","trash","funnel","download","upload","sliders-horizontal","refresh-cw","rotate-ccw","eye","eye-off","lock","lock-open","save","send","image","video","mic","headphones","play","pause","volume-2","highlighter","pen-line","eraser","bookmark","notebook-pen","graduation-cap","file-text","folder","info","triangle-exclamation-point","circle-question-mark","circle-check","circle-x","loader-circle","sparkles","star","heart","lightbulb","sun","moon","monitor","smartphone","panel-left","panel-right","command","keyboard","globe","code","terminal","database","credit-card","gift","mail","inbox","archive","layers","trophy","award","wifi","battery","printer","camera","wallet","shopping-cart","map","server","cloud","table","tag","shield","shield-check","message-circle"]
+      const iconGrid = document.querySelector('.demo-icons')
+      iconNames.forEach((name) => {
+        const item = document.createElement('div')
+        item.className = 'demo-icon'
+        const image = document.createElement('img')
+        image.src = '../icons/svg/' + name + '.svg'
+        image.width = 18
+        image.height = 18
+        image.alt = ''
+        image.loading = 'lazy'
+        image.setAttribute('aria-hidden', 'true')
+        const label = document.createElement('span')
+        label.textContent = name
+        item.append(image, label)
+        iconGrid.append(item)
+      })
+    </script>
+  </body>
+</html>

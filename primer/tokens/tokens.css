@@ -1,0 +1,307 @@
+/* ==========================================================================
+   Primer design tokens
+   开发者产品高信息密度，语义色完备，支持 diff、标签、时间线、代码与数据表格
+   Light: :root · Dark: .dark, [data-theme="dark"]
+   Namespace: .pr-* elements · --color-* semantic tokens · --pr-* primitives
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Semantic colors — light */
+  --color-bg: #ffffff;
+  --color-surface: #f6f8fa;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #f6f8fa;
+  --color-text: #1f2328;
+  --color-text-secondary: #59636e;
+  --color-text-muted: #656d76;
+  --color-border: #d1d9e0;
+  --color-border-hover: #818b98;
+  --color-primary: #1f883d;
+  --color-primary-hover: #1c8139;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #dafbe1;
+  --color-accent: #0969da;
+  --color-accent-hover: #0550ae;
+  --color-accent-foreground: #ffffff;
+  --color-accent-soft: #ddf4ff;
+  --color-ring: #0969da;
+  --color-success: #1a7f37;
+  --color-success-soft: #dafbe1;
+  --color-warning: #9a6700;
+  --color-warning-soft: #fff8c5;
+  --color-error: #cf222e;
+  --color-error-hover: #a40e26;
+  --color-error-soft: #ffebe9;
+  --color-info: #0969da;
+  --color-info-soft: #ddf4ff;
+  --color-selection: #b6e3ff;
+  --color-selection-foreground: #1f2328;
+  --color-code-bg: #f6f8fa;
+  --color-code-text: #1f2328;
+  --color-diff-add: #dafbe1;
+  --color-diff-add-text: #116329;
+  --color-diff-del: #ffebe9;
+  --color-diff-del-text: #82071e;
+  --color-diff-hunk: #ddf4ff;
+  --color-diff-hunk-text: #0550ae;
+
+  /* Primitive scales — light */
+  --pr-gray-1: #f6f8fa;
+  --pr-gray-2: #eff2f5;
+  --pr-gray-3: #e6eaef;
+  --pr-gray-4: #e0e6eb;
+  --pr-gray-5: #dae0e7;
+  --pr-gray-6: #d1d9e0;
+  --pr-gray-7: #c8d1da;
+  --pr-gray-8: #818b98;
+  --pr-gray-9: #59636e;
+  --pr-gray-10: #454c54;
+  --pr-gray-11: #393f46;
+  --pr-gray-12: #25292e;
+  --pr-blue-1: #ddf4ff;
+  --pr-blue-2: #b6e3ff;
+  --pr-blue-3: #80ccff;
+  --pr-blue-4: #54aeff;
+  --pr-blue-5: #218bff;
+  --pr-blue-6: #0969da;
+  --pr-blue-7: #0550ae;
+  --pr-blue-8: #033d8b;
+  --pr-blue-9: #0a3069;
+  --pr-green-1: #dafbe1;
+  --pr-green-2: #aceebb;
+  --pr-green-3: #6fdd8b;
+  --pr-green-4: #4ac26b;
+  --pr-green-5: #2da44e;
+  --pr-green-6: #1a7f37;
+  --pr-green-7: #116329;
+  --pr-green-8: #044f1e;
+  --pr-green-9: #003d16;
+  --pr-amber-1: #fff8c5;
+  --pr-amber-2: #fae17d;
+  --pr-amber-3: #eac54f;
+  --pr-amber-4: #d4a72c;
+  --pr-amber-5: #bf8700;
+  --pr-amber-6: #9a6700;
+  --pr-amber-7: #7d4e00;
+  --pr-amber-8: #633c01;
+  --pr-amber-9: #4d2d00;
+  --pr-red-1: #ffebe9;
+  --pr-red-2: #ffcecb;
+  --pr-red-3: #ffaba8;
+  --pr-red-4: #ff8182;
+  --pr-red-5: #fa4549;
+  --pr-red-6: #cf222e;
+  --pr-red-7: #a40e26;
+  --pr-red-8: #82071e;
+  --pr-red-9: #660018;
+  --pr-purple-1: #fbefff;
+  --pr-purple-2: #ecd8ff;
+  --pr-purple-3: #d8b9ff;
+  --pr-purple-4: #c297ff;
+  --pr-purple-5: #a475f9;
+  --pr-purple-6: #8250df;
+  --pr-purple-7: #6639ba;
+  --pr-purple-8: #512a97;
+  --pr-purple-9: #3e1f79;
+
+  /* Surfaces, color and content helpers */
+  --pr-accent-ink: #0969da;
+  --pr-success-ink: #1a7f37;
+  --pr-text-muted: #656d76;
+  --pr-control-height: 32px;
+  --pr-control-sm-height: 28px;
+  --pr-focus-ring-width: 2px;
+  --pr-focus-ring-offset: 2px;
+  --pr-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --pr-duration-fast: 80ms;
+  --pr-duration-base: 120ms;
+  --pr-duration-slow: 200ms;
+  --pr-cover-0-bg: #eaf4ff;
+  --pr-cover-0-ink: #0550ae;
+  --pr-cover-1-bg: #f5f0ff;
+  --pr-cover-1-ink: #4c2889;
+  --pr-cover-2-bg: #eefcfc;
+  --pr-cover-2-ink: #107d98;
+  --pr-cover-3-bg: #eafaf1;
+  --pr-cover-3-ink: #05603a;
+  --pr-cover-4-bg: #fff4dc;
+  --pr-cover-4-ink: #92400e;
+  --pr-cover-5-bg: #fff1f6;
+  --pr-cover-5-ink: #a61e4d;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, "Noto Sans SC", sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --pr-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --pr-font-num: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --text-display: 40px;
+  --text-h1: 32px;
+  --text-h2: 24px;
+  --text-h3: 20px;
+  --text-h4: 16px;
+  --text-base: 14px;
+  --text-body-lg: 16px;
+  --text-sm: 12px;
+  --text-caption: 12px;
+  --text-code: 12px;
+  --leading-tight: 1.2;
+  --leading-heading: 1.3;
+  --leading-base: 1.55;
+  --leading-relaxed: 1.7;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 0 rgb(31 35 40 / 0.04);
+  --shadow-md: 0 3px 12px rgb(31 35 40 / 0.12);
+  --shadow-lg: 0 8px 24px rgb(140 149 159 / 0.2);
+  --shadow-xl: 0 20px 48px rgb(31 35 40 / 0.2);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #0d1117;
+  --color-surface: #151b23;
+  --color-surface-raised: #212830;
+  --color-surface-muted: #151b23;
+  --color-text: #f0f6fc;
+  --color-text-secondary: #b7bdc8;
+  --color-text-muted: #9198a1;
+  --color-border: #3d444d;
+  --color-border-hover: #656c76;
+  --color-primary: #238636;
+  --color-primary-hover: #29903b;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #2ea04326;
+  --color-accent: #4493f8;
+  --color-accent-hover: #58a6ff;
+  --color-accent-foreground: #ffffff;
+  --color-accent-soft: #388bfd1a;
+  --color-ring: #4493f8;
+  --color-success: #3fb950;
+  --color-success-soft: #2ea04326;
+  --color-warning: #d29922;
+  --color-warning-soft: #bb800926;
+  --color-error: #f85149;
+  --color-error-hover: #ff7b72;
+  --color-error-soft: #f851491a;
+  --color-info: #58a6ff;
+  --color-info-soft: #388bfd1a;
+  --color-selection: #1550a6;
+  --color-selection-foreground: #f0f6fc;
+  --color-code-bg: #151b23;
+  --color-code-text: #f0f6fc;
+  --color-diff-add: #2ea04326;
+  --color-diff-add-text: #7ee787;
+  --color-diff-del: #f851491a;
+  --color-diff-del-text: #ffa198;
+  --color-diff-hunk: #388bfd1a;
+  --color-diff-hunk-text: #79c0ff;
+
+  --pr-gray-1: #0d1117;
+  --pr-gray-2: #151b23;
+  --pr-gray-3: #212830;
+  --pr-gray-4: #262c36;
+  --pr-gray-5: #2a313c;
+  --pr-gray-6: #2f3742;
+  --pr-gray-7: #3d444d;
+  --pr-gray-8: #656c76;
+  --pr-gray-9: #9198a1;
+  --pr-gray-10: #b7bdc8;
+  --pr-gray-11: #d1d7e0;
+  --pr-gray-12: #f0f6fc;
+  --pr-blue-1: #cae8ff;
+  --pr-blue-2: #a5d6ff;
+  --pr-blue-3: #79c0ff;
+  --pr-blue-4: #58a6ff;
+  --pr-blue-5: #388bfd;
+  --pr-blue-6: #1f6feb;
+  --pr-blue-7: #1158c7;
+  --pr-blue-8: #0d419d;
+  --pr-blue-9: #0c2d6b;
+  --pr-green-1: #aff5b4;
+  --pr-green-2: #7ee787;
+  --pr-green-3: #56d364;
+  --pr-green-4: #3fb950;
+  --pr-green-5: #2ea043;
+  --pr-green-6: #238636;
+  --pr-green-7: #196c2e;
+  --pr-green-8: #0f5323;
+  --pr-green-9: #033a16;
+  --pr-amber-1: #f8e3a1;
+  --pr-amber-2: #f2cc60;
+  --pr-amber-3: #e3b341;
+  --pr-amber-4: #d29922;
+  --pr-amber-5: #bb8009;
+  --pr-amber-6: #9e6a03;
+  --pr-amber-7: #845306;
+  --pr-amber-8: #693e00;
+  --pr-amber-9: #4b2900;
+  --pr-red-1: #ffdcd7;
+  --pr-red-2: #ffc1ba;
+  --pr-red-3: #ffa198;
+  --pr-red-4: #ff7b72;
+  --pr-red-5: #f85149;
+  --pr-red-6: #da3633;
+  --pr-red-7: #b62324;
+  --pr-red-8: #8e1519;
+  --pr-red-9: #67060c;
+  --pr-purple-1: #eddeff;
+  --pr-purple-2: #e2c5ff;
+  --pr-purple-3: #d2a8ff;
+  --pr-purple-4: #be8fff;
+  --pr-purple-5: #ab7df8;
+  --pr-purple-6: #8957e5;
+  --pr-purple-7: #6e40c9;
+  --pr-purple-8: #553098;
+  --pr-purple-9: #3c1e70;
+
+  --pr-accent-ink: #58a6ff;
+  --pr-success-ink: #3fb950;
+  --pr-text-muted: #9198a1;
+  --pr-cover-0-bg: #102a4c;
+  --pr-cover-0-ink: #99c9ff;
+  --pr-cover-1-bg: #24173d;
+  --pr-cover-1-ink: #d7c3fb;
+  --pr-cover-2-bg: #0d262a;
+  --pr-cover-2-ink: #79e3f2;
+  --pr-cover-3-bg: #0f2f20;
+  --pr-cover-3-ink: #8df0b7;
+  --pr-cover-4-bg: #382a12;
+  --pr-cover-4-ink: #ffd08a;
+  --pr-cover-5-bg: #351622;
+  --pr-cover-5-ink: #ffb3cf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pr-duration-fast: 0.01ms;
+    --pr-duration-base: 0.01ms;
+    --pr-duration-slow: 0.01ms;
+  }
+}

@@ -6,8 +6,19 @@
 
 | 目录 | 名称 | 风格 | 状态 |
 | --- | --- | --- | --- |
+| `geist/` | Geist | 黑白高对比、几何无衬线、单像素描边 | 可用 |
+| `shadcn/` | shadcn | 现代 SaaS、CSS 变量与可组合 React 组件 | 可用 |
+| `radix/` | Radix | 可访问性优先的语义色阶与底层交互 | 可用 |
+| `primer/` | Primer | 开发者产品高信息密度、diff、标签与时间线 | 可用 |
+| `polaris/` | Polaris | 管理后台、任务导向、柔和表面与清晰状态 | 可用 |
+| `carbon/` | Carbon | 企业级数据界面、直角网格与高可读性 | 可用 |
+| `fluent2/` | Fluent 2 | 精密、克制、桌面级高密度软件界面 | 可用 |
+| `material3/` | Material 3 | 动态色彩、柔和层级与触感反馈 | 可用 |
+| `atlassian/` | Atlassian | 协作工作台、中性表面、紧凑控件与清晰状态 | 可用 |
+| `apple-hig/` | Apple HIG | 原生平台材质、清晰层级与触控优先 | 可用 |
 | `sitor/` | Sitor | 暖纸、墨色、书卷气、松弛专注 | 可用 |
 | `skills/design-asset-distillation/` | Design Asset Distillation | 设计系统采集、拆解、组件/图标沉淀与校验 Skill | 可用 |
+| `CANDIDATES.md` | 设计系统候选清单 | 开放系统、实站视觉与工具控制台的分批采集计划 | 可用 |
 
 ## 新增一个设计系统
 

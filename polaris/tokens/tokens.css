@@ -1,0 +1,199 @@
+/* Polaris Design System tokens
+   Layer 1: semantic colors, typography, spacing, radii, shadows, motion
+   Layer 2: po-prefixed component measurements
+   Theme switch: <html class="dark"> or [data-theme="dark"]
+   Namespace: .po-*   Source: Public design token package v9.4.2 + public documentation capture (2026-12-20) */
+
+:root {
+  color-scheme: light;
+
+  --color-bg: #f1f1f1;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #f7f7f7;
+  --color-surface-sunken: #f3f3f3;
+  --color-surface-hover: #f7f7f7;
+  --color-surface-selected: #f1f1f1;
+  --color-text: #303030;
+  --color-text-secondary: #616161;
+  --color-text-muted: #8a8a8a;
+  --color-text-inverse: #e3e3e3;
+  --color-border: #e3e3e3;
+  --color-border-subtle: #ebebeb;
+  --color-border-strong: #cccccc;
+  --color-border-hover: #cccccc;
+  --color-primary: #303030;
+  --color-primary-hover: #1a1a1a;
+  --color-primary-active: #1a1a1a;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #e3e3e3;
+  --color-accent: #005bd3;
+  --color-accent-hover: #004299;
+  --color-accent-active: #002e6a;
+  --color-accent-foreground: #ffffff;
+  --color-accent-soft: #eaf4ff;
+  --color-link: #005bd3;
+  --color-link-hover: #004299;
+  --color-success: #047b5d;
+  --color-success-hover: #035f48;
+  --color-success-soft: #cdfed4;
+  --color-warning: #b28400;
+  --color-warning-hover: #8f6a00;
+  --color-warning-soft: #fff1e3;
+  --color-error: #c70a24;
+  --color-error-hover: #a30a24;
+  --color-error-soft: #fee8eb;
+  --color-info: #0094d5;
+  --color-info-hover: #007cb4;
+  --color-info-soft: #eaf4ff;
+  --color-focus: #005bd3;
+  --color-focus-soft: #005bd326;
+  --color-code-bg: #f7f7f7;
+  --color-code-text: #303030;
+  --color-code-border: #e3e3e3;
+  --color-backdrop: #000000b5;
+  --color-selection: #005bd329;
+  --color-skeleton: #ebebeb;
+  --color-skeleton-highlight: #f7f7f7;
+  --color-inverse-bg: #303030;
+  --color-inverse-text: #e3e3e3;
+  --color-on-error: #fffafb;
+
+  --shadow-xs: 0 1px 0 0 #1a1a1a12;
+  --shadow-sm: 0 1px 0 0 #1a1a1a12, 0 1px 3px 0 #1a1a1a0f;
+  --shadow-md: 0 4px 6px -2px #1a1a1a33;
+  --shadow-lg: 0 12px 20px -8px #1a1a1a3d;
+  --shadow-overlay: 0 8px 16px -4px #1a1a1a38, 0 0 0 1px #00000014;
+
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-sm: 13px;
+  --leading-sm: 20px;
+  --text-md: 14px;
+  --leading-md: 20px;
+  --text-lg: 16px;
+  --leading-lg: 24px;
+  --text-xl: 20px;
+  --leading-xl: 24px;
+  --text-2xl: 24px;
+  --leading-2xl: 28px;
+  --text-3xl: 30px;
+  --leading-3xl: 36px;
+
+  --weight-regular: 450;
+  --weight-medium: 550;
+  --weight-semibold: 650;
+  --weight-bold: 700;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-0-5: 2px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --po-control-height: 32px;
+  --po-control-height-sm: 28px;
+  --po-control-height-lg: 40px;
+  --po-control-radius: 8px;
+  --po-control-radius-sm: 4px;
+  --po-control-px: 14px;
+  --po-tag-radius: 8px;
+  --po-button-weight: 550;
+  --po-heading-weight: 650;
+  --po-card-radius: 12px;
+  --po-modal-radius: 16px;
+  --po-focus-offset: 2px;
+  --po-input-focus-offset: 1px;
+  --po-progress-height: 8px;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --duration-fast: 100ms;
+  --duration-base: 150ms;
+  --duration-slow: 200ms;
+  --ease-hover: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-enter: cubic-bezier(0.19, 0.91, 0.38, 1);
+  --ease-exit: cubic-bezier(0.42, 0, 1, 1);
+  --ease-standard: cubic-bezier(0.42, 0, 0.58, 1);
+
+  --po-layout-max: 1280px;
+  --po-icon-stroke: 1.75;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #1a1a1a;
+  --color-surface: #303030;
+  --color-surface-raised: #3a3a3a;
+  --color-surface-muted: #ffffff0f;
+  --color-surface-sunken: #262626;
+  --color-surface-hover: #4a4a4a;
+  --color-surface-selected: #616161;
+  --color-text: #e3e3e3;
+  --color-text-secondary: #b5b5b5;
+  --color-text-muted: #8a8a8a;
+  --color-text-inverse: #1a1a1a;
+  --color-border: #4a4a4a;
+  --color-border-subtle: #ffffff14;
+  --color-border-strong: #616161;
+  --color-border-hover: #616161;
+  --color-primary: #ffffff;
+  --color-primary-hover: #f3f3f3;
+  --color-primary-active: #d4d4d4;
+  --color-primary-foreground: #303030;
+  --color-primary-soft: #ffffff14;
+  --color-accent: #6ea8ff;
+  --color-accent-hover: #8bbbff;
+  --color-accent-active: #a8ceff;
+  --color-accent-foreground: #1a1a1a;
+  --color-accent-soft: #005bd333;
+  --color-link: #6ea8ff;
+  --color-link-hover: #8bbbff;
+  --color-success: #52d1a4;
+  --color-success-hover: #7be0bd;
+  --color-success-soft: #047b5d33;
+  --color-warning: #ffc453;
+  --color-warning-hover: #ffd582;
+  --color-warning-soft: #b2840033;
+  --color-error: #ff7a86;
+  --color-error-hover: #ff9aa3;
+  --color-error-soft: #c70a2433;
+  --color-info: #6ecbff;
+  --color-info-hover: #9bdcff;
+  --color-info-soft: #0094d533;
+  --color-focus: #6ea8ff;
+  --color-focus-soft: #6ea8ff33;
+  --color-code-bg: #262626;
+  --color-code-text: #e3e3e3;
+  --color-code-border: #4a4a4a;
+  --color-backdrop: #000000b5;
+  --color-selection: #6ea8ff40;
+  --color-skeleton: #3a3a3a;
+  --color-skeleton-highlight: #4a4a4a;
+  --color-inverse-bg: #e3e3e3;
+  --color-inverse-text: #1a1a1a;
+  --color-on-error: #fffafb;
+
+  --shadow-xs: 0 1px 0 0 #0000004d;
+  --shadow-sm: 0 2px 4px 0 #00000066;
+  --shadow-md: 0 6px 12px -2px #00000080;
+  --shadow-lg: 0 12px 24px -8px #000000a6;
+  --shadow-overlay: 0 8px 24px -4px #000000b3, 0 0 0 1px #ffffff1f;
+}

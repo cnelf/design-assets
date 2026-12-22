@@ -1,0 +1,1100 @@
+{
+  "$meta": {
+    "name": "Design System Icons",
+    "source": "lucide-static",
+    "license": "ISC",
+    "count": 105,
+    "strokeWidth": 1.75,
+    "sizes": [
+      14,
+      17,
+      19,
+      26
+    ]
+  },
+  "icons": [
+    {
+      "name": "house",
+      "tags": [
+        "home",
+        "living",
+        "building",
+        "residence",
+        "architecture",
+        "homepage"
+      ]
+    },
+    {
+      "name": "book-open",
+      "tags": [
+        "reading",
+        "paperback",
+        "booklet",
+        "magazine",
+        "leaflet",
+        "pamphlet"
+      ]
+    },
+    {
+      "name": "book",
+      "tags": [
+        "reading",
+        "paperback",
+        "booklet",
+        "magazine",
+        "leaflet",
+        "pamphlet"
+      ]
+    },
+    {
+      "name": "library",
+      "tags": [
+        "books",
+        "reading",
+        "written",
+        "authors",
+        "stories",
+        "fiction"
+      ]
+    },
+    {
+      "name": "layout-grid",
+      "tags": [
+        "app",
+        "home",
+        "start",
+        "apps",
+        "menu",
+        "block"
+      ]
+    },
+    {
+      "name": "compass",
+      "tags": [
+        "direction",
+        "north",
+        "east",
+        "south",
+        "west",
+        "browser"
+      ]
+    },
+    {
+      "name": "clock",
+      "tags": [
+        "clock",
+        "time",
+        "hour",
+        "minute",
+        "second",
+        "timestamp"
+      ]
+    },
+    {
+      "name": "calendar",
+      "tags": [
+        "day",
+        "date",
+        "month",
+        "year",
+        "timestamp",
+        "event"
+      ]
+    },
+    {
+      "name": "flame",
+      "tags": [
+        "heat",
+        "burn",
+        "light",
+        "glow",
+        "ignite",
+        "passion"
+      ]
+    },
+    {
+      "name": "map-pin",
+      "tags": [
+        "location",
+        "waypoint",
+        "marker",
+        "drop"
+      ]
+    },
+    {
+      "name": "user",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person"
+      ]
+    },
+    {
+      "name": "settings",
+      "tags": [
+        "cog",
+        "cogwheel",
+        "gear",
+        "pinion",
+        "sprocket",
+        "settings"
+      ]
+    },
+    {
+      "name": "search",
+      "tags": [
+        "search",
+        "magnifier",
+        "scan",
+        "scanning",
+        "browsing",
+        "finding"
+      ]
+    },
+    {
+      "name": "bell",
+      "tags": [
+        "alarm",
+        "notification",
+        "sound",
+        "reminder"
+      ]
+    },
+    {
+      "name": "menu",
+      "tags": [
+        "bars",
+        "navigation",
+        "hamburger",
+        "options"
+      ]
+    },
+    {
+      "name": "ellipsis",
+      "tags": [
+        "et cetera",
+        "etc",
+        "loader",
+        "loading",
+        "progress",
+        "pending"
+      ]
+    },
+    {
+      "name": "plus",
+      "tags": [
+        "plus",
+        "add",
+        "new",
+        "create",
+        "+",
+        "increase"
+      ]
+    },
+    {
+      "name": "minus",
+      "tags": [
+        "minus",
+        "remove",
+        "delete",
+        "cancel",
+        "erase",
+        "subtract"
+      ]
+    },
+    {
+      "name": "check",
+      "tags": [
+        "checkmark",
+        "done",
+        "completed",
+        "finished",
+        "successful",
+        "confirmed"
+      ]
+    },
+    {
+      "name": "x",
+      "tags": [
+        "alphabet",
+        "character",
+        "text",
+        "font",
+        "typography",
+        "x"
+      ]
+    },
+    {
+      "name": "chevron-down",
+      "tags": [
+        "direction",
+        "movement",
+        "vertical",
+        "downward",
+        "downwards",
+        "south"
+      ]
+    },
+    {
+      "name": "chevron-up",
+      "tags": [
+        "direction",
+        "movement",
+        "vertical",
+        "upward",
+        "upwards",
+        "north"
+      ]
+    },
+    {
+      "name": "chevron-left",
+      "tags": [
+        "direction",
+        "movement",
+        "horizontal",
+        "leftward",
+        "leftwards",
+        "west"
+      ]
+    },
+    {
+      "name": "chevron-right",
+      "tags": [
+        "direction",
+        "movement",
+        "horizontal",
+        "rightward",
+        "rightwards",
+        "east"
+      ]
+    },
+    {
+      "name": "arrow-left",
+      "tags": [
+        "direction",
+        "movement",
+        "horizontal",
+        "leftward",
+        "leftwards",
+        "west"
+      ]
+    },
+    {
+      "name": "arrow-right",
+      "tags": [
+        "direction",
+        "movement",
+        "horizontal",
+        "rightward",
+        "rightwards",
+        "east"
+      ]
+    },
+    {
+      "name": "arrow-up",
+      "tags": [
+        "direction",
+        "movement",
+        "vertical",
+        "upward",
+        "upwards",
+        "north"
+      ]
+    },
+    {
+      "name": "arrow-down",
+      "tags": [
+        "direction",
+        "movement",
+        "vertical",
+        "downward",
+        "downwards",
+        "south"
+      ]
+    },
+    {
+      "name": "external-link",
+      "tags": [
+        "outbound",
+        "open",
+        "share",
+        "redirect"
+      ]
+    },
+    {
+      "name": "link",
+      "tags": [
+        "chain",
+        "url",
+        "www",
+        "http",
+        "https",
+        "website"
+      ]
+    },
+    {
+      "name": "share-2",
+      "tags": [
+        "network",
+        "connections"
+      ]
+    },
+    {
+      "name": "copy",
+      "tags": [
+        "clone",
+        "duplicate",
+        "multiple"
+      ]
+    },
+    {
+      "name": "pencil",
+      "tags": [
+        "edit",
+        "modify",
+        "update",
+        "revise",
+        "amend",
+        "create"
+      ]
+    },
+    {
+      "name": "download",
+      "tags": [
+        "import",
+        "export",
+        "save",
+        "pull",
+        "install",
+        "installation"
+      ]
+    },
+    {
+      "name": "upload",
+      "tags": [
+        "file"
+      ]
+    },
+    {
+      "name": "sliders-horizontal",
+      "tags": [
+        "settings",
+        "filters",
+        "controls"
+      ]
+    },
+    {
+      "name": "refresh-cw",
+      "tags": [
+        "synchronize",
+        "synchronise",
+        "refresh",
+        "reload",
+        "update",
+        "reconnect"
+      ]
+    },
+    {
+      "name": "rotate-ccw",
+      "tags": [
+        "arrow",
+        "left",
+        "counter-clockwise",
+        "restart",
+        "reload",
+        "rerun"
+      ]
+    },
+    {
+      "name": "eye",
+      "tags": [
+        "view",
+        "watch",
+        "see",
+        "show",
+        "expose",
+        "reveal"
+      ]
+    },
+    {
+      "name": "eye-off",
+      "tags": [
+        "view",
+        "watch",
+        "see",
+        "show",
+        "expose",
+        "reveal"
+      ]
+    },
+    {
+      "name": "lock",
+      "tags": [
+        "lock",
+        "padlock",
+        "private",
+        "privacy",
+        "protection",
+        "password"
+      ]
+    },
+    {
+      "name": "save",
+      "tags": [
+        "floppy disk"
+      ]
+    },
+    {
+      "name": "send",
+      "tags": [
+        "email",
+        "message",
+        "mail",
+        "paper airplane",
+        "paper aeroplane",
+        "submit"
+      ]
+    },
+    {
+      "name": "image",
+      "tags": [
+        "picture",
+        "photo"
+      ]
+    },
+    {
+      "name": "video",
+      "tags": [
+        "camera",
+        "movie",
+        "film",
+        "recording",
+        "motion picture",
+        "camcorder"
+      ]
+    },
+    {
+      "name": "mic",
+      "tags": [
+        "record",
+        "sound",
+        "listen",
+        "radio",
+        "podcast",
+        "microphone"
+      ]
+    },
+    {
+      "name": "headphones",
+      "tags": [
+        "music",
+        "audio",
+        "sound"
+      ]
+    },
+    {
+      "name": "play",
+      "tags": [
+        "start",
+        "run",
+        "running",
+        "execute",
+        "launch",
+        "resume"
+      ]
+    },
+    {
+      "name": "pause",
+      "tags": [
+        "suspend",
+        "hold",
+        "halt",
+        "wait",
+        "freeze",
+        "stop"
+      ]
+    },
+    {
+      "name": "volume-2",
+      "tags": [
+        "music",
+        "sound",
+        "mute",
+        "speaker"
+      ]
+    },
+    {
+      "name": "highlighter",
+      "tags": [
+        "mark",
+        "text"
+      ]
+    },
+    {
+      "name": "pen-line",
+      "tags": [
+        "edit",
+        "modify",
+        "update",
+        "revise",
+        "amend",
+        "create"
+      ]
+    },
+    {
+      "name": "eraser",
+      "tags": [
+        "minus",
+        "remove",
+        "delete",
+        "cancel",
+        "erase",
+        "subtract"
+      ]
+    },
+    {
+      "name": "bookmark",
+      "tags": [
+        "save",
+        "favorite",
+        "favourite",
+        "mark",
+        "label",
+        "attachment"
+      ]
+    },
+    {
+      "name": "notebook-pen",
+      "tags": [
+        "notepad",
+        "notes",
+        "stationery",
+        "sketchbook",
+        "moleskine",
+        "closure"
+      ]
+    },
+    {
+      "name": "graduation-cap",
+      "tags": [
+        "school",
+        "university",
+        "learn",
+        "study",
+        "mortarboard",
+        "education"
+      ]
+    },
+    {
+      "name": "file-text",
+      "tags": [
+        "document",
+        "text",
+        "typography",
+        "typesetting",
+        "formatting",
+        "writing"
+      ]
+    },
+    {
+      "name": "folder",
+      "tags": [
+        "directory"
+      ]
+    },
+    {
+      "name": "info",
+      "tags": [
+        "alphabet",
+        "character",
+        "text",
+        "font",
+        "typography",
+        "about"
+      ]
+    },
+    {
+      "name": "circle-check",
+      "tags": [
+        "checkmark",
+        "done",
+        "completed",
+        "finished",
+        "successful",
+        "confirmed"
+      ]
+    },
+    {
+      "name": "circle-x",
+      "tags": [
+        "x",
+        "remove",
+        "delete",
+        "cancel",
+        "clear",
+        "close"
+      ]
+    },
+    {
+      "name": "loader-circle",
+      "tags": [
+        "loading",
+        "wait",
+        "busy",
+        "progress",
+        "spinner",
+        "spinning"
+      ]
+    },
+    {
+      "name": "sparkles",
+      "tags": [
+        "sparkle",
+        "magic",
+        "ai",
+        "stars",
+        "glitter",
+        "shimmer"
+      ]
+    },
+    {
+      "name": "star",
+      "tags": [
+        "starred",
+        "featured",
+        "favorite",
+        "favourite",
+        "save",
+        "wishlist"
+      ]
+    },
+    {
+      "name": "heart",
+      "tags": [
+        "favorite",
+        "favourite",
+        "like",
+        "love",
+        "save",
+        "wishlist"
+      ]
+    },
+    {
+      "name": "lightbulb",
+      "tags": [
+        "idea",
+        "bright",
+        "lights",
+        "suggest",
+        "suggestion"
+      ]
+    },
+    {
+      "name": "sun",
+      "tags": [
+        "brightness",
+        "weather",
+        "light",
+        "summer"
+      ]
+    },
+    {
+      "name": "moon",
+      "tags": [
+        "dark",
+        "night"
+      ]
+    },
+    {
+      "name": "monitor",
+      "tags": [
+        "tv",
+        "computer",
+        "desktop",
+        "screen",
+        "display",
+        "external display"
+      ]
+    },
+    {
+      "name": "smartphone",
+      "tags": [
+        "phone",
+        "cellphone",
+        "device",
+        "mobile",
+        "screen",
+        "display"
+      ]
+    },
+    {
+      "name": "panel-left",
+      "tags": [
+        "position",
+        "placement",
+        "left",
+        "left edge",
+        "leftmost",
+        "left side"
+      ]
+    },
+    {
+      "name": "command",
+      "tags": [
+        "keyboard",
+        "key",
+        "mac",
+        "cmd",
+        "button"
+      ]
+    },
+    {
+      "name": "keyboard",
+      "tags": [
+        "layout",
+        "spell",
+        "settings",
+        "mouse"
+      ]
+    },
+    {
+      "name": "globe",
+      "tags": [
+        "world",
+        "browser",
+        "language",
+        "translate",
+        "location",
+        "country"
+      ]
+    },
+    {
+      "name": "code",
+      "tags": [
+        "coding",
+        "programming",
+        "development",
+        "developer",
+        "dev",
+        "source"
+      ]
+    },
+    {
+      "name": "terminal",
+      "tags": [
+        "coding",
+        "programming",
+        "development",
+        "developer",
+        "dev",
+        "code"
+      ]
+    },
+    {
+      "name": "database",
+      "tags": [
+        "storage",
+        "memory",
+        "container",
+        "tin",
+        "pot",
+        "bytes"
+      ]
+    },
+    {
+      "name": "credit-card",
+      "tags": [
+        "bank",
+        "purchase",
+        "payment",
+        "cc",
+        "cashier",
+        "merchant"
+      ]
+    },
+    {
+      "name": "gift",
+      "tags": [
+        "present",
+        "box",
+        "birthday",
+        "party"
+      ]
+    },
+    {
+      "name": "mail",
+      "tags": [
+        "email",
+        "message",
+        "letter",
+        "unread"
+      ]
+    },
+    {
+      "name": "funnel",
+      "tags": [
+        "filter",
+        "hopper"
+      ]
+    },
+    {
+      "name": "circle-question-mark",
+      "tags": [
+        "help",
+        "assistance",
+        "support",
+        "guide",
+        "tutorial",
+        "manual"
+      ]
+    },
+    {
+      "name": "trash",
+      "tags": [
+        "minus",
+        "remove",
+        "delete",
+        "cancel",
+        "erase",
+        "subtract"
+      ]
+    },
+    {
+      "name": "lock-open",
+      "tags": [
+        "lock",
+        "padlock",
+        "private",
+        "privacy",
+        "protection",
+        "password"
+      ]
+    },
+    {
+      "name": "list-filter",
+      "tags": [
+        "text",
+        "typography",
+        "typesetting",
+        "formatting",
+        "writing",
+        "lines"
+      ]
+    },
+    {
+      "name": "panel-left-close",
+      "tags": [
+        "position",
+        "placement",
+        "left",
+        "left edge",
+        "leftmost",
+        "left side"
+      ]
+    },
+    {
+      "name": "panel-left-open",
+      "tags": [
+        "position",
+        "placement",
+        "left",
+        "left edge",
+        "leftmost",
+        "left side"
+      ]
+    },
+    {
+      "name": "ellipsis-vertical",
+      "tags": [
+        "menu",
+        "options",
+        "spread",
+        "more",
+        "further",
+        "extra"
+      ]
+    },
+    {
+      "name": "arrow-up-down",
+      "tags": [
+        "direction",
+        "movement",
+        "vertical",
+        "upward",
+        "upwards",
+        "north"
+      ]
+    },
+    {
+      "name": "between-horizontal-start",
+      "tags": [
+        "position",
+        "placement",
+        "left",
+        "left edge",
+        "leftmost",
+        "left side"
+      ]
+    },
+    {
+      "name": "store",
+      "tags": [
+        "shop",
+        "supermarket",
+        "stand",
+        "boutique",
+        "building",
+        "sell"
+      ]
+    },
+    {
+      "name": "shopping-bag",
+      "tags": [
+        "ecommerce",
+        "cart",
+        "purchase",
+        "store"
+      ]
+    },
+    {
+      "name": "shopping-cart",
+      "tags": [
+        "trolley",
+        "cart",
+        "basket",
+        "e-commerce",
+        "store",
+        "purchase"
+      ]
+    },
+    {
+      "name": "package-check",
+      "tags": [
+        "box",
+        "container",
+        "storage",
+        "sealed",
+        "delivery",
+        "undelivered"
+      ]
+    },
+    {
+      "name": "receipt",
+      "tags": [
+        "bill",
+        "voucher",
+        "slip",
+        "check",
+        "counterfoil",
+        "currency"
+      ]
+    },
+    {
+      "name": "truck",
+      "tags": [
+        "delivery",
+        "van",
+        "shipping",
+        "haulage",
+        "lorry"
+      ]
+    },
+    {
+      "name": "circle-dollar-sign",
+      "tags": [
+        "currency",
+        "money",
+        "cash",
+        "banknote",
+        "funds",
+        "finance"
+      ]
+    },
+    {
+      "name": "users",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person"
+      ]
+    },
+    {
+      "name": "user-plus",
+      "tags": [
+        "user",
+        "people",
+        "identity",
+        "individual",
+        "personal",
+        "person"
+      ]
+    },
+    {
+      "name": "badge-check",
+      "tags": [
+        "seal",
+        "emblem",
+        "rosette",
+        "insignia",
+        "sticker",
+        "stamp"
+      ]
+    },
+    {
+      "name": "megaphone",
+      "tags": [
+        "advertisement",
+        "announcement",
+        "attention",
+        "alert",
+        "loudspeaker",
+        "megaphone"
+      ]
+    },
+    {
+      "name": "message-square",
+      "tags": [
+        "comment",
+        "chat",
+        "conversation",
+        "dialog",
+        "feedback",
+        "speech bubble"
+      ]
+    },
+    {
+      "name": "inbox",
+      "tags": [
+        "email"
+      ]
+    },
+    {
+      "name": "clipboard-list",
+      "tags": [
+        "copy",
+        "paste",
+        "text",
+        "typography",
+        "typesetting",
+        "formatting"
+      ]
+    },
+    {
+      "name": "circle-check-big",
+      "tags": [
+        "checkmark",
+        "done",
+        "completed",
+        "finished",
+        "successful",
+        "confirmed"
+      ]
+    }
+  ]
+}

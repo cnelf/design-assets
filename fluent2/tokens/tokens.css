@@ -1,0 +1,293 @@
+/* ==========================================================================
+   Fluent 2 — Design Tokens
+   --------------------------------------------------------------------------
+   Usage:
+     <html>                 light theme
+     <html class="dark">    dark theme
+     <html data-density="compact">   compact control rhythm
+
+   Layer 1: semantic colors and density-independent scales
+   Layer 2: control, elevation, focus, and motion tokens (--ds-*)
+   All component styles consume these variables; do not hard-code values.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Semantic colors — light */
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-alt: #fafafa;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #f0f0f0;
+  --color-surface-inverse: #292929;
+  --color-overlay: rgba(0, 0, 0, 0.4);
+
+  --color-text: #242424;
+  --color-text-secondary: #424242;
+  --color-text-muted: #616161;
+  --color-text-subtle: #707070;
+  --color-text-disabled: #bdbdbd;
+  --color-text-inverse: #ffffff;
+  --color-text-on-accent: #ffffff;
+
+  --color-border: #d1d1d1;
+  --color-border-subtle: #e0e0e0;
+  --color-border-hover: #c7c7c7;
+  --color-border-strong: #616161;
+  --color-border-selected: #0f6cbd;
+  --color-border-disabled: #e0e0e0;
+
+  --color-primary: #0f6cbd;
+  --color-primary-hover: #115ea3;
+  --color-primary-pressed: #0c3b5e;
+  --color-primary-selected: #0f548c;
+  --color-primary-soft: #ebf3fc;
+  --color-primary-soft-hover: #cfe4fa;
+  --color-primary-foreground: #0f6cbd;
+  --color-primary-on: #ffffff;
+
+  --color-accent: #0f6cbd;
+  --color-accent-hover: #115ea3;
+  --color-accent-soft: #ebf3fc;
+  --color-accent-foreground: #ffffff;
+
+  --color-success: #107c10;
+  --color-success-foreground: #0e700e;
+  --color-success-soft: #f1faf1;
+  --color-success-border: #9fd89f;
+  --color-warning: #f7630c;
+  --color-warning-foreground: #bc4b09;
+  --color-warning-soft: #fff9f5;
+  --color-warning-border: #fdcfb4;
+  --color-error: #c50f1f;
+  --color-error-hover: #b10e1c;
+  --color-error-foreground: #b10e1c;
+  --color-error-soft: #fdf3f4;
+  --color-error-border: #eeacb2;
+  --color-info: #0f6cbd;
+  --color-info-soft: #ebf3fc;
+
+  --color-focus: #000000;
+  --color-focus-inner: #ffffff;
+  --color-focus-brand: #0f6cbd;
+  --color-selection: #cfe4fa;
+
+  /* Typography */
+  --font-sans:
+    "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    Roboto, "Helvetica Neue", "Noto Sans SC", "PingFang SC", sans-serif;
+  --font-display:
+    "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont,
+    Roboto, "Helvetica Neue", "Noto Sans SC", "PingFang SC", sans-serif;
+  --font-numeric:
+    Bahnschrift, "Segoe UI Variable Text", "Segoe UI", -apple-system, sans-serif;
+  --font-mono:
+    Consolas, "Cascadia Code", "SFMono-Regular", "JetBrains Mono", monospace;
+
+  --text-xs: 10px;
+  --text-sm: 12px;
+  --text-base: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 28px;
+  --text-3xl: 32px;
+  --text-4xl: 40px;
+  --text-5xl: 68px;
+
+  --leading-xs: 14px;
+  --leading-sm: 16px;
+  --leading-base: 20px;
+  --leading-md: 22px;
+  --leading-lg: 28px;
+  --leading-xl: 32px;
+  --leading-2xl: 36px;
+  --leading-3xl: 40px;
+  --leading-4xl: 52px;
+  --leading-5xl: 92px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing scale — 2px base increments at the compact end */
+  --space-0: 0;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Shape */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-3xl: 16px;
+  --radius-full: 10000px;
+
+  /* Elevation — two-layer shadows keep edges crisp on Windows surfaces */
+  --shadow-2: 0 0 2px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.14);
+  --shadow-4: 0 0 2px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.14);
+  --shadow-8: 0 0 2px rgba(0, 0, 0, 0.12), 0 4px 8px rgba(0, 0, 0, 0.14);
+  --shadow-16: 0 0 2px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.14);
+  --shadow-28: 0 0 8px rgba(0, 0, 0, 0.12), 0 14px 28px rgba(0, 0, 0, 0.14);
+  --shadow-64: 0 0 8px rgba(0, 0, 0, 0.12), 0 32px 64px rgba(0, 0, 0, 0.14);
+  --shadow-sm: var(--shadow-2);
+  --shadow-md: var(--shadow-4);
+  --shadow-lg: var(--shadow-16);
+  --shadow-xl: var(--shadow-28);
+
+  /* Motion */
+  --duration-ultra-fast: 50ms;
+  --duration-faster: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-gentle: 250ms;
+  --duration-slow: 300ms;
+  --duration-slower: 400ms;
+  --duration-ultra-slow: 500ms;
+
+  --curve-accelerate-max: cubic-bezier(0.9, 0.1, 1, 0.2);
+  --curve-accelerate-mid: cubic-bezier(1, 0, 1, 1);
+  --curve-decelerate-mid: cubic-bezier(0, 0, 0, 1);
+  --curve-decelerate-max: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --curve-easy-ease: cubic-bezier(0.33, 0, 0.67, 1);
+  --curve-easy-ease-max: cubic-bezier(0.8, 0, 0.2, 1);
+  --ds-ease: var(--curve-easy-ease);
+  --ds-ease-out: var(--curve-decelerate-max);
+  --ds-ease-in: var(--curve-accelerate-max);
+
+  /* Component geometry and state tokens */
+  --ds-control-height: 32px;
+  --ds-control-padding-x: 12px;
+  --ds-row-height: 36px;
+  --ds-hit-target: 44px;
+  --ds-focus-width: 2px;
+  --ds-border-width: 1px;
+  --ds-outline-offset: 1px;
+  --ds-dialog-width: 360px;
+  --ds-dialog-wide: 600px;
+  --ds-sidebar-width: 240px;
+  --ds-toolbar-height: 48px;
+  --ds-state-hover: rgba(0, 0, 0, 0.04);
+  --ds-state-pressed: rgba(0, 0, 0, 0.07);
+  --ds-state-selected: rgba(15, 108, 189, 0.1);
+  --ds-ripple: rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-bg: #141414;
+  --color-surface: #292929;
+  --color-surface-alt: #1f1f1f;
+  --color-surface-raised: #292929;
+  --color-surface-sunken: #0a0a0a;
+  --color-surface-inverse: #ffffff;
+  --color-overlay: rgba(0, 0, 0, 0.62);
+
+  --color-text: #ffffff;
+  --color-text-secondary: #d6d6d6;
+  --color-text-muted: #adadad;
+  --color-text-subtle: #999999;
+  --color-text-disabled: #5c5c5c;
+  --color-text-inverse: #242424;
+  --color-text-on-accent: #ffffff;
+
+  --color-border: #666666;
+  --color-border-subtle: #525252;
+  --color-border-hover: #757575;
+  --color-border-strong: #adadad;
+  --color-border-selected: #479ef5;
+  --color-border-disabled: #424242;
+
+  --color-primary: #115ea3;
+  --color-primary-hover: #0f6cbd;
+  --color-primary-pressed: #0c3b5e;
+  --color-primary-selected: #0f548c;
+  --color-primary-soft: #082338;
+  --color-primary-soft-hover: #0c3b5e;
+  --color-primary-foreground: #479ef5;
+  --color-primary-on: #ffffff;
+
+  --color-accent: #479ef5;
+  --color-accent-hover: #62abf5;
+  --color-accent-soft: #082338;
+  --color-accent-foreground: #ffffff;
+
+  --color-success: #107c10;
+  --color-success-foreground: #54b054;
+  --color-success-soft: #052505;
+  --color-success-border: #107c10;
+  --color-warning: #f7630c;
+  --color-warning-foreground: #faa06b;
+  --color-warning-soft: #4a1e04;
+  --color-warning-border: #f98845;
+  --color-error: #c50f1f;
+  --color-error-hover: #b10e1c;
+  --color-error-foreground: #dc626d;
+  --color-error-soft: #3b0509;
+  --color-error-border: #dc626d;
+  --color-info: #479ef5;
+  --color-info-soft: #082338;
+
+  --color-focus: #ffffff;
+  --color-focus-inner: #000000;
+  --color-focus-brand: #479ef5;
+  --color-selection: #0e4775;
+
+  --shadow-2: 0 0 2px rgba(0, 0, 0, 0.24), 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-4: 0 0 2px rgba(0, 0, 0, 0.24), 0 2px 4px rgba(0, 0, 0, 0.28);
+  --shadow-8: 0 0 2px rgba(0, 0, 0, 0.24), 0 4px 8px rgba(0, 0, 0, 0.28);
+  --shadow-16: 0 0 2px rgba(0, 0, 0, 0.24), 0 8px 16px rgba(0, 0, 0, 0.28);
+  --shadow-28: 0 0 8px rgba(0, 0, 0, 0.24), 0 14px 28px rgba(0, 0, 0, 0.28);
+  --shadow-64: 0 0 8px rgba(0, 0, 0, 0.24), 0 32px 64px rgba(0, 0, 0, 0.28);
+  --shadow-sm: var(--shadow-2);
+  --shadow-md: var(--shadow-4);
+  --shadow-lg: var(--shadow-16);
+  --shadow-xl: var(--shadow-28);
+
+  --ds-state-hover: rgba(255, 255, 255, 0.06);
+  --ds-state-pressed: rgba(255, 255, 255, 0.1);
+  --ds-state-selected: rgba(71, 158, 245, 0.16);
+  --ds-ripple: rgba(255, 255, 255, 0.12);
+}
+
+[data-density="compact"] {
+  --ds-control-height: 24px;
+  --ds-control-padding-x: 8px;
+  --ds-row-height: 28px;
+}
+
+[data-density="spacious"] {
+  --ds-control-height: 40px;
+  --ds-control-padding-x: 16px;
+  --ds-row-height: 44px;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #616161;
+    --color-border-subtle: #8a8a8a;
+    --color-text-muted: #424242;
+    --color-focus: #000000;
+  }
+
+  .dark {
+    --color-border: #adadad;
+    --color-border-subtle: #8a8a8a;
+    --color-text-muted: #d6d6d6;
+    --color-focus: #ffffff;
+  }
+}

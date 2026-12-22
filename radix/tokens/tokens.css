@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Radix design tokens
+   可访问性优先的语义色阶与底层交互，Slate + Indigo，12 阶色阶与精致阴影
+   Light: :root · Dark: .dark, [data-theme="dark"]
+   Namespace: .ra-* elements · --color-* semantic tokens · --ra-* primitives
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Semantic colors — light */
+  --color-bg: #fcfcfd;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #f9f9fb;
+  --color-text: #1c2024;
+  --color-text-secondary: #60646c;
+  --color-text-muted: #80838d;
+  --color-border: #d9d9e0;
+  --color-border-hover: #b9bbc6;
+  --color-primary: #3e63dd;
+  --color-primary-hover: #3358d4;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #edf2fe;
+  --color-accent: #3e63dd;
+  --color-accent-hover: #3358d4;
+  --color-accent-foreground: #ffffff;
+  --color-accent-soft: #edf2fe;
+  --color-ring: #3e63dd;
+  --color-success: #218358;
+  --color-success-soft: #e6f6eb;
+  --color-warning: #ab6400;
+  --color-warning-soft: #fff7c2;
+  --color-error: #ce2c31;
+  --color-error-hover: #b1252a;
+  --color-error-soft: #feebec;
+  --color-info: #107d98;
+  --color-info-soft: #def7f9;
+  --color-selection: #c1d0ff;
+  --color-selection-foreground: #1f2d5c;
+  --color-code-bg: #f0f0f3;
+  --color-code-text: #1c2024;
+  --color-diff-add: #e6f6eb;
+  --color-diff-add-text: #218358;
+  --color-diff-del: #feebec;
+  --color-diff-del-text: #ce2c31;
+  --color-diff-hunk: #edf2fe;
+  --color-diff-hunk-text: #3a5bc7;
+
+  /* Primitive scales — light */
+  --ra-gray-1: #fcfcfd;
+  --ra-gray-2: #f9f9fb;
+  --ra-gray-3: #f0f0f3;
+  --ra-gray-4: #e8e8ec;
+  --ra-gray-5: #e0e1e6;
+  --ra-gray-6: #d9d9e0;
+  --ra-gray-7: #cdced6;
+  --ra-gray-8: #b9bbc6;
+  --ra-gray-9: #8b8d98;
+  --ra-gray-10: #80838d;
+  --ra-gray-11: #60646c;
+  --ra-gray-12: #1c2024;
+  --ra-indigo-1: #fdfdfe;
+  --ra-indigo-2: #f7f9ff;
+  --ra-indigo-3: #edf2fe;
+  --ra-indigo-4: #e1e9ff;
+  --ra-indigo-5: #d2deff;
+  --ra-indigo-6: #c1d0ff;
+  --ra-indigo-7: #abbdf9;
+  --ra-indigo-8: #8da4ef;
+  --ra-indigo-9: #3e63dd;
+  --ra-indigo-10: #3358d4;
+  --ra-indigo-11: #3a5bc7;
+  --ra-indigo-12: #1f2d5c;
+  --ra-green-1: #fbfefc;
+  --ra-green-2: #f4fbf6;
+  --ra-green-3: #e6f6eb;
+  --ra-green-4: #d6f1df;
+  --ra-green-5: #c4e8d1;
+  --ra-green-6: #adddc0;
+  --ra-green-7: #8eceaa;
+  --ra-green-8: #5bb98b;
+  --ra-green-9: #30a46c;
+  --ra-amber-1: #fefdfb;
+  --ra-amber-2: #fefbe9;
+  --ra-amber-3: #fff7c2;
+  --ra-amber-4: #ffee9c;
+  --ra-amber-5: #fbe577;
+  --ra-amber-6: #f3d673;
+  --ra-amber-7: #e9c162;
+  --ra-amber-8: #e2a336;
+  --ra-amber-9: #ffc53d;
+  --ra-red-1: #fffcfc;
+  --ra-red-2: #fff7f7;
+  --ra-red-3: #feebec;
+  --ra-red-4: #ffdbdc;
+  --ra-red-5: #ffcdce;
+  --ra-red-6: #fdbdbe;
+  --ra-red-7: #f4a9aa;
+  --ra-red-8: #eb8e90;
+  --ra-red-9: #e5484d;
+  --ra-cyan-1: #fafdfe;
+  --ra-cyan-2: #f2fafb;
+  --ra-cyan-3: #def7f9;
+  --ra-cyan-4: #caf1f6;
+  --ra-cyan-5: #b5e9f0;
+  --ra-cyan-6: #9ddde7;
+  --ra-cyan-7: #7dcedc;
+  --ra-cyan-8: #3db9cf;
+  --ra-cyan-9: #00a2c7;
+
+  /* Surfaces, color and content helpers */
+  --ra-accent-ink: #107d98;
+  --ra-success-ink: #218358;
+  --ra-text-muted: #80838d;
+  --ra-control-height: 36px;
+  --ra-control-sm-height: 28px;
+  --ra-focus-ring-width: 2px;
+  --ra-focus-ring-offset: 2px;
+  --ra-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ra-duration-fast: 120ms;
+  --ra-duration-base: 160ms;
+  --ra-duration-slow: 240ms;
+  --ra-cover-0-bg: #eaf4ff;
+  --ra-cover-0-ink: #0550ae;
+  --ra-cover-1-bg: #f5f0ff;
+  --ra-cover-1-ink: #4c2889;
+  --ra-cover-2-bg: #eefcfc;
+  --ra-cover-2-ink: #107d98;
+  --ra-cover-3-bg: #eafaf1;
+  --ra-cover-3-ink: #05603a;
+  --ra-cover-4-bg: #fff4dc;
+  --ra-cover-4-ink: #92400e;
+  --ra-cover-5-bg: #fff1f6;
+  --ra-cover-5-ink: #a61e4d;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans SC", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  --ra-font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  --ra-font-num: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", system-ui, sans-serif;
+  --font-mono: Menlo, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-display: 48px;
+  --text-h1: 35px;
+  --text-h2: 28px;
+  --text-h3: 24px;
+  --text-h4: 20px;
+  --text-base: 16px;
+  --text-body-lg: 18px;
+  --text-sm: 14px;
+  --text-caption: 12px;
+  --text-code: 13px;
+  --leading-tight: 1.2;
+  --leading-heading: 1.3;
+  --leading-base: 1.55;
+  --leading-relaxed: 1.7;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation */
+  --shadow-sm: 0 0 0 1px rgb(0 0 0 / 0.05), 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-md: 0 0 0 1px rgb(0 0 0 / 0.05), 0 4px 12px rgb(0 0 0 / 0.10);
+  --shadow-lg: 0 0 0 1px rgb(0 0 0 / 0.06), 0 12px 36px rgb(0 0 0 / 0.16);
+  --shadow-xl: 0 0 0 1px rgb(0 0 0 / 0.08), 0 24px 64px rgb(0 0 0 / 0.22);
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #111113;
+  --color-surface: #18191b;
+  --color-surface-raised: #212225;
+  --color-surface-muted: #18191b;
+  --color-text: #edeef0;
+  --color-text-secondary: #b0b4ba;
+  --color-text-muted: #8a8f98;
+  --color-border: #363a3f;
+  --color-border-hover: #5a6169;
+  --color-primary: #3e63dd;
+  --color-primary-hover: #5472e4;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #182449;
+  --color-accent: #8da4ef;
+  --color-accent-hover: #b3c4ff;
+  --color-accent-foreground: #11131f;
+  --color-accent-soft: #182449;
+  --color-ring: #8da4ef;
+  --color-success: #3dd68c;
+  --color-success-soft: #132d21;
+  --color-warning: #ffca16;
+  --color-warning-soft: #302008;
+  --color-error: #ff9592;
+  --color-error-hover: #ffb1ae;
+  --color-error-soft: #3b1219;
+  --color-info: #4ccce6;
+  --color-info-soft: #082c36;
+  --color-selection: #435db1;
+  --color-selection-foreground: #ffffff;
+  --color-code-bg: #11131f;
+  --color-code-text: #d6e1ff;
+  --color-diff-add: #132d21;
+  --color-diff-add-text: #3dd68c;
+  --color-diff-del: #3b1219;
+  --color-diff-del-text: #ff9592;
+  --color-diff-hunk: #182449;
+  --color-diff-hunk-text: #9eb1ff;
+
+  --ra-gray-1: #111113;
+  --ra-gray-2: #18191b;
+  --ra-gray-3: #212225;
+  --ra-gray-4: #272a2d;
+  --ra-gray-5: #2e3135;
+  --ra-gray-6: #363a3f;
+  --ra-gray-7: #43484e;
+  --ra-gray-8: #5a6169;
+  --ra-gray-9: #696e77;
+  --ra-gray-10: #777b84;
+  --ra-gray-11: #b0b4ba;
+  --ra-gray-12: #edeef0;
+  --ra-indigo-1: #11131f;
+  --ra-indigo-2: #141726;
+  --ra-indigo-3: #182449;
+  --ra-indigo-4: #1d2e62;
+  --ra-indigo-5: #253974;
+  --ra-indigo-6: #304384;
+  --ra-indigo-7: #3a4f97;
+  --ra-indigo-8: #435db1;
+  --ra-indigo-9: #3e63dd;
+  --ra-indigo-10: #5472e4;
+  --ra-indigo-11: #9eb1ff;
+  --ra-indigo-12: #d6e1ff;
+  --ra-green-1: #0e1512;
+  --ra-green-2: #121b17;
+  --ra-green-3: #132d21;
+  --ra-green-4: #113b29;
+  --ra-green-5: #174933;
+  --ra-green-6: #20573e;
+  --ra-green-7: #28684a;
+  --ra-green-8: #2f7c57;
+  --ra-green-9: #30a46c;
+  --ra-amber-1: #16120c;
+  --ra-amber-2: #1d180f;
+  --ra-amber-3: #302008;
+  --ra-amber-4: #3f2700;
+  --ra-amber-5: #4d3000;
+  --ra-amber-6: #5c3d05;
+  --ra-amber-7: #714f19;
+  --ra-amber-8: #8f6424;
+  --ra-amber-9: #ffc53d;
+  --ra-red-1: #191111;
+  --ra-red-2: #201314;
+  --ra-red-3: #3b1219;
+  --ra-red-4: #500f1c;
+  --ra-red-5: #611623;
+  --ra-red-6: #72232d;
+  --ra-red-7: #8c333a;
+  --ra-red-8: #b54548;
+  --ra-red-9: #e5484d;
+  --ra-cyan-1: #0b161a;
+  --ra-cyan-2: #101b20;
+  --ra-cyan-3: #082c36;
+  --ra-cyan-4: #003848;
+  --ra-cyan-5: #004558;
+  --ra-cyan-6: #045468;
+  --ra-cyan-7: #12677e;
+  --ra-cyan-8: #11809c;
+  --ra-cyan-9: #00a2c7;
+
+  --ra-accent-ink: #4ccce6;
+  --ra-success-ink: #3dd68c;
+  --ra-text-muted: #8a8f98;
+  --ra-cover-0-bg: #102a4c;
+  --ra-cover-0-ink: #99c9ff;
+  --ra-cover-1-bg: #24173d;
+  --ra-cover-1-ink: #d7c3fb;
+  --ra-cover-2-bg: #0d262a;
+  --ra-cover-2-ink: #79e3f2;
+  --ra-cover-3-bg: #0f2f20;
+  --ra-cover-3-ink: #8df0b7;
+  --ra-cover-4-bg: #382a12;
+  --ra-cover-4-ink: #ffd08a;
+  --ra-cover-5-bg: #351622;
+  --ra-cover-5-ink: #ffb3cf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ra-duration-fast: 0.01ms;
+    --ra-duration-base: 0.01ms;
+    --ra-duration-slow: 0.01ms;
+  }
+}

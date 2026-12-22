@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polaris Design System — Preview</title>
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="elements.css" />
+    <style>
+      .demo-wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 72px; display: flex; flex-direction: column; gap: 36px; }
+      .demo-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+      .demo-title { margin: 0; font-family: var(--font-display); font-size: var(--text-2xl); font-weight: var(--po-heading-weight); line-height: var(--leading-2xl); letter-spacing: -0.02em; }
+      .demo-sub { max-width: 68ch; margin: 6px 0 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: var(--leading-sm); }
+      .demo-section { display: flex; flex-direction: column; gap: 14px; }
+      .demo-section > h2 { margin: 0; font-size: var(--text-md); font-weight: var(--po-heading-weight); color: var(--color-text); }
+      .demo-section > p { margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm); }
+      .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .demo-stack { display: flex; flex-direction: column; gap: 12px; }
+      .demo-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; align-items: start; }
+      .demo-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+      .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 10px; }
+      .demo-swatch { overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--po-card-radius); }
+      .demo-swatch__chip { height: 42px; }
+      .demo-swatch__meta { padding: 8px 10px; color: var(--color-text-secondary); font-size: 11px; line-height: 1.45; }
+      .demo-swatch__meta strong { display: block; color: var(--color-text); font-size: 12px; }
+      .demo-swatch__meta code { font-family: var(--font-mono); font-size: 10px; }
+      .demo-type { display: flex; flex-direction: column; gap: 8px; padding: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--po-card-radius); }
+      .demo-type__display { margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: var(--po-heading-weight); line-height: var(--leading-3xl); letter-spacing: -0.025em; }
+      .demo-type__h2 { margin: 0; font-size: var(--text-xl); font-weight: var(--po-heading-weight); line-height: var(--leading-xl); }
+      .demo-type__h3 { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-semibold); line-height: var(--leading-lg); }
+      .demo-type__body { max-width: 68ch; margin: 0; color: var(--color-text-secondary); font-size: var(--text-sm); line-height: var(--leading-sm); }
+      .demo-muted { color: var(--color-text-muted); font-size: var(--text-xs); }
+      .demo-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+      .demo-icon { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 9px; background: var(--color-surface); border: 1px solid var(--color-border-subtle); border-radius: var(--po-control-radius-sm); color: var(--color-text-secondary); font-size: 11px; }
+      .demo-icon svg { width: 18px; height: 18px; flex: 0 0 18px; color: var(--color-text); }
+      .demo-icon span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .demo-command-host { padding: 18px; background: var(--color-surface-muted); border: 1px solid var(--color-border-subtle); border-radius: var(--po-card-radius); }
+      .demo-dropdown-host { position: relative; height: 132px; }
+      .demo-table-actions { display: flex; align-items: center; gap: 8px; }
+      .demo-divider-label { display: flex; align-items: center; gap: 10px; color: var(--color-text-muted); font-size: var(--text-xs); }
+      .demo-divider-label::before, .demo-divider-label::after { content: ""; height: 1px; flex: 1; background: var(--color-border); }
+      @media (max-width: 720px) { .demo-wrap { padding: 20px 14px 54px; } }
+    </style>
+  </head>
+  <body>
+    <main class="demo-wrap">
+      <header class="demo-top">
+        <div>
+          <h1 class="demo-title">Polaris Design System</h1>
+          <p class="demo-sub">管理后台 · 任务导向 · 柔和表面与清晰状态 · tokens + CSS elements + 31 React components + 105 icons</p>
+        </div>
+        <div class="demo-row">
+          <span class="po-kbd">v1.0.0</span>
+          <button class="po-btn po-btn--secondary po-btn--sm" id="theme-toggle" type="button" aria-pressed="false">
+            <svg class="po-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><span id="theme-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="demo-section">
+        <h2>Semantic colors</h2>
+        <div class="demo-swatches">
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-bg)"></div><div class="demo-swatch__meta"><strong>Page</strong><code>--color-bg</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-surface)"></div><div class="demo-swatch__meta"><strong>Surface</strong><code>--color-surface</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-surface-muted)"></div><div class="demo-swatch__meta"><strong>Muted</strong><code>--color-surface-muted</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-text)"></div><div class="demo-swatch__meta"><strong>Text</strong><code>--color-text</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-primary)"></div><div class="demo-swatch__meta"><strong>Primary</strong><code>--color-primary</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-accent)"></div><div class="demo-swatch__meta"><strong>Accent</strong><code>--color-accent</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-success)"></div><div class="demo-swatch__meta"><strong>Success</strong><code>--color-success</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-warning)"></div><div class="demo-swatch__meta"><strong>Warning</strong><code>--color-warning</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-error)"></div><div class="demo-swatch__meta"><strong>Error</strong><code>--color-error</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-info)"></div><div class="demo-swatch__meta"><strong>Info</strong><code>--color-info</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-border)"></div><div class="demo-swatch__meta"><strong>Border</strong><code>--color-border</code></div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-border-strong)"></div><div class="demo-swatch__meta"><strong>Strong border</strong><code>--color-border-strong</code></div></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Typography</h2>
+        <div class="demo-type">
+          <p class="demo-type__display">Build clear, calm interfaces</p>
+          <p class="demo-type__h2">A reusable design language for complex products</p>
+          <p class="demo-type__h3">Components, tokens and accessible patterns</p>
+          <p class="demo-type__body">The system keeps hierarchy legible under dense data, long forms and repetitive operational tasks. Use semantic tokens, predictable control sizes and explicit state feedback.</p>
+          <div class="demo-row">
+            <code class="po-code">const density = 'comfortable'</code>
+            <span class="demo-muted">"Inter"</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Buttons, tags and actions</h2>
+        <div class="demo-row">
+          <button class="po-btn po-btn--primary" type="button"><svg class="po-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg>Primary action</button>
+          <button class="po-btn po-btn--secondary" type="button">Secondary</button>
+          <button class="po-btn po-btn--ghost" type="button">Ghost</button>
+          <button class="po-btn po-btn--danger" type="button"><svg class="po-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg>Delete</button>
+          <button class="po-btn po-btn--primary po-btn--sm" type="button">Small</button>
+          <button class="po-btn po-btn--secondary po-btn--lg" type="button">Large</button>
+          <button class="po-btn po-btn--primary" type="button" aria-busy="true" disabled><span class="po-btn__spinner" aria-hidden="true"></span>Loading</button>
+        </div>
+        <div class="demo-row">
+          <button class="po-icon-btn" type="button" aria-label="Search" title="Search"><svg class="po-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg></button>
+          <button class="po-icon-btn po-icon-btn--lg" type="button" aria-label="Settings" title="Settings"><svg class="po-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" /></svg></button>
+          <span class="po-tooltip" data-tooltip="Tooltip on hover or focus"><svg class="po-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></svg></span>
+          <span class="po-kbd">⌘ K</span>
+          <button class="po-chip" type="button" aria-pressed="true">Selected chip</button>
+          <button class="po-chip" type="button" aria-pressed="false">Filter chip</button>
+          <span class="po-tag po-tag--neutral">Neutral</span>
+          <span class="po-tag po-tag--accent">Accent</span>
+          <span class="po-tag po-tag--success">Success</span>
+          <span class="po-tag po-tag--warning">Warning</span>
+          <span class="po-tag po-tag--danger">Danger</span>
+          <span class="po-tag po-tag--info">Info</span>
+          <span class="po-status-dot po-status-dot--success"></span>
+          <span class="po-status-dot po-status-dot--warning"></span>
+          <span class="po-status-dot po-status-dot--danger"></span>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Form controls</h2>
+        <div class="demo-grid-2">
+          <div class="po-field">
+            <label class="po-field__label" for="demo-name">Display name</label>
+            <input class="po-input" id="demo-name" placeholder="e.g. Operations workspace" />
+            <p class="po-field__hint">A short name shown in navigation and search.</p>
+          </div>
+          <div class="po-field">
+            <label class="po-field__label" for="demo-email">Email <span class="po-field__optional">Optional</span></label>
+            <input class="po-input" id="demo-email" aria-invalid="true" aria-describedby="demo-email-error" value="invalid@" />
+            <p class="po-field__error" id="demo-email-error" role="alert">Enter a complete email address.</p>
+          </div>
+          <div class="po-field">
+            <label class="po-field__label" for="demo-role">Role</label>
+            <span class="po-select-wrap">
+              <select class="po-select" id="demo-role">
+                <option>Administrator</option>
+                <option>Editor</option>
+                <option>Viewer</option>
+              </select>
+              <span class="po-select__chevron"><svg class="po-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></span>
+            </span>
+          </div>
+          <div class="po-field">
+            <label class="po-field__label" for="demo-search">Search</label>
+            <div class="po-search">
+              <span class="po-search__icon"><svg class="po-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg></span>
+              <input id="demo-search" type="search" placeholder="Search records…" />
+            </div>
+          </div>
+          <div class="po-field">
+            <label class="po-field__label" for="demo-notes">Notes</label>
+            <textarea class="po-textarea" id="demo-notes" placeholder="Add context for your team…"></textarea>
+          </div>
+          <div class="demo-stack">
+            <label class="po-checkbox">
+              <input class="po-checkbox__input" type="checkbox" checked />
+              <span class="po-checkbox__box" aria-hidden="true"><svg class="po-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+              <span>Notify the team after publishing</span>
+            </label>
+            <label class="po-checkbox">
+              <input class="po-checkbox__input" type="checkbox" />
+              <span class="po-checkbox__box" aria-hidden="true"><svg class="po-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span>
+              <span>Require review before changes</span>
+            </label>
+            <div class="demo-row">
+              <button class="po-switch" type="button" role="switch" aria-checked="true" aria-label="Enable notifications"></button>
+              <span class="demo-muted">Notifications on</span>
+              <button class="po-switch" type="button" role="switch" aria-checked="false" aria-label="Enable auto archive"></button>
+              <span class="demo-muted">Auto archive off</span>
+            </div>
+            <div class="po-segmented" role="group" aria-label="View density">
+              <button class="po-segment" type="button" aria-pressed="true">Comfortable</button>
+              <button class="po-segment" type="button" aria-pressed="false">Compact</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Tabs, progress and feedback</h2>
+        <div class="po-tabs" role="tablist" aria-label="Record sections">
+          <button class="po-tab" type="button" role="tab" aria-selected="true" id="tab-overview">Overview</button>
+          <button class="po-tab" type="button" role="tab" aria-selected="false" id="tab-activity">Activity</button>
+          <button class="po-tab" type="button" role="tab" aria-selected="false" id="tab-settings">Settings</button>
+        </div>
+        <div class="po-panel po-panel--quiet">
+          <div class="po-panel__title"><h3 id="tab-panel-title">Overview</h3><span class="po-panel__meta">Updated just now</span></div>
+          <p class="po-panel__body" id="tab-panel-body">Use tabs for peer views of the same object. Keep each tab label short and preserve selection across refreshes.</p>
+        </div>
+        <div class="demo-row">
+          <div style="width: min(360px, 100%)"><div class="po-progress"><div class="po-progress__track" role="progressbar" aria-label="Setup progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><div class="po-progress__bar" style="width: 68%"></div></div><span class="po-progress__value">68%</span></div></div>
+          <span class="po-avatar po-avatar--sm">AL</span>
+          <span class="po-avatar">MK</span>
+          <span class="po-avatar po-avatar--lg">JD</span>
+          <span class="po-spinner" role="status" aria-label="Loading"></span>
+          <span class="po-spinner po-spinner--lg" role="status" aria-label="Loading large"></span>
+        </div>
+        <div class="demo-stack">
+          <div class="po-banner po-banner--info" role="status"><div class="po-banner__body"><span class="po-banner__title">Information</span><span>Use banners for page-level context and next steps.</span></div><button class="po-banner__close po-icon-btn" type="button" aria-label="Dismiss">×</button></div>
+          <div class="po-banner po-banner--success" role="status"><div class="po-banner__body"><span class="po-banner__title">Saved</span><span>Changes are visible to your team.</span></div></div>
+          <div class="po-banner po-banner--warn" role="status"><div class="po-banner__body"><span class="po-banner__title">Review required</span><span>Two fields need attention before publishing.</span></div></div>
+          <div class="po-banner po-banner--error" role="alert"><div class="po-banner__body"><span class="po-banner__title">Request failed</span><span>Check your connection and retry.</span></div></div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Data table</h2>
+        <div class="po-table-wrap">
+          <div class="po-table__toolbar">
+            <div class="demo-table-actions">
+              <div class="po-search" style="width: 220px"><span class="po-search__icon"><svg class="po-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg></span><input type="search" aria-label="Filter table" placeholder="Filter items…" /></div>
+              <button class="po-btn po-btn--secondary po-btn--sm" type="button"><svg class="po-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></svg>Filter</button>
+            </div>
+            <button class="po-btn po-btn--primary po-btn--sm" type="button"><svg class="po-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg>New item</button>
+          </div>
+          <div class="po-table__scroller">
+            <table class="po-table">
+              <caption class="po-table__caption">Example records · semantic table markup</caption>
+              <thead class="po-table__head"><tr><th scope="col">Name</th><th scope="col">Status</th><th scope="col">Owner</th><th scope="col" style="text-align:right">Updated</th></tr></thead>
+              <tbody>
+                <tr class="po-table__row po-table__row--selected"><td class="po-table__cell"><strong>Design tokens</strong></td><td class="po-table__cell"><span class="po-tag po-tag--success">Ready</span></td><td class="po-table__cell"><span class="demo-row"><span class="po-avatar po-avatar--sm">AL</span>Alex</span></td><td class="po-table__cell po-table__cell--numeric">2 min ago</td></tr>
+                <tr class="po-table__row"><td class="po-table__cell"><strong>Component audit</strong></td><td class="po-table__cell"><span class="po-tag po-tag--warning">Review</span></td><td class="po-table__cell"><span class="demo-row"><span class="po-avatar po-avatar--sm">MK</span>Morgan</span></td><td class="po-table__cell po-table__cell--numeric">1 hr ago</td></tr>
+                <tr class="po-table__row"><td class="po-table__cell"><strong>Accessibility pass</strong></td><td class="po-table__cell"><span class="po-tag po-tag--info">In progress</span></td><td class="po-table__cell"><span class="demo-row"><span class="po-avatar po-avatar--sm">JD</span>Jordan</span></td><td class="po-table__cell po-table__cell--numeric">Yesterday</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="po-table__pagination">
+            <span>3 of 24 records</span>
+            <nav aria-label="Table pagination"><ul class="po-pagination"><li><button class="po-page-btn" type="button" aria-label="Previous page" disabled><svg class="po-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg></button></li><li><button class="po-page-btn" type="button" aria-current="page">1</button></li><li><button class="po-page-btn" type="button">2</button></li><li><button class="po-page-btn" type="button">3</button></li><li><button class="po-page-btn" type="button" aria-label="Next page"><svg class="po-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg></button></li></ul></nav>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Panels, empty states and disclosure</h2>
+        <div class="demo-grid-3">
+          <div class="po-panel">
+            <div class="po-panel__title"><h2>Workspace health</h2><span class="po-panel__meta">Live</span></div>
+            <p class="po-panel__body">A compact summary of the signals that matter for the current task.</p>
+            <div class="po-panel__footer"><button class="po-btn po-btn--secondary po-btn--sm" type="button">View details</button></div>
+          </div>
+          <div class="po-empty">
+            <span class="po-empty__icon"><svg class="po-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg></span>
+            <h2 class="po-empty__title">No saved views</h2>
+            <p class="po-empty__body">Save a filter or layout to return to it later.</p>
+            <button class="po-empty__cta" type="button">Create view</button>
+          </div>
+          <div class="po-panel po-panel--quiet">
+            <div class="po-panel__title"><h2>Loading state</h2><span class="po-panel__meta">Skeleton</span></div>
+            <div class="po-skel po-skel--title"></div>
+            <div class="po-skel"></div>
+            <div class="po-skel" style="width: 72%"></div>
+          </div>
+        </div>
+        <div class="po-accordion">
+          <div class="po-accordion__item">
+            <button class="po-accordion__trigger" type="button" aria-expanded="true" aria-controls="demo-panel-1" id="demo-trigger-1" data-accordion><span>What belongs in this system?</span><svg class="po-icon po-accordion__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+            <div class="po-accordion__panel" id="demo-panel-1" role="region" aria-labelledby="demo-trigger-1">Tokens, reusable elements, accessible React components and a bounded icon subset. Product routes and page-specific CSS do not belong here.</div>
+          </div>
+          <div class="po-accordion__item">
+            <button class="po-accordion__trigger" type="button" aria-expanded="false" aria-controls="demo-panel-2" id="demo-trigger-2" data-accordion><span>How should themes be customized?</span><svg class="po-icon po-accordion__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+            <div class="po-accordion__panel" id="demo-panel-2" role="region" aria-labelledby="demo-trigger-2" hidden>Override semantic tokens in the theme layer. Keep the component namespace and interaction behavior unchanged.</div>
+          </div>
+        </div>
+        <nav aria-label="Breadcrumb"><ol class="po-breadcrumb"><li class="po-breadcrumb__item"><a href="#">Home</a><span class="po-breadcrumb__separator">/</span></li><li class="po-breadcrumb__item"><a href="#">Workspace</a><span class="po-breadcrumb__separator">/</span></li><li class="po-breadcrumb__item"><span class="po-breadcrumb__current">Design system</span></li></ol></nav>
+      </section>
+
+      <section class="demo-section">
+        <h2>Menus, command palette and overlays</h2>
+        <div class="demo-grid-2">
+          <div class="demo-command-host">
+            <div class="po-command" style="width: 100%">
+              <div class="po-command__search"><svg class="po-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><input class="po-command__input" id="demo-command-input" placeholder="Type a command…" aria-label="Command menu" /><span class="po-kbd">Esc</span></div>
+              <div class="po-command__list" id="demo-command-list" role="listbox" aria-label="Commands">
+                <div class="po-command__group" data-group="Workspace">
+                  <div class="po-command__label">Workspace</div>
+                  <button class="po-command__item" type="button" role="option" aria-selected="true" data-label="Create record"><span class="po-command__main">Create record</span><span class="po-command__shortcut">⌘ N</span></button>
+                  <button class="po-command__item" type="button" role="option" aria-selected="false" data-label="Invite member"><span class="po-command__main">Invite member</span><span class="po-command__shortcut">⌘ I</span></button>
+                </div>
+                <div class="po-command__group" data-group="View">
+                  <div class="po-command__label">View</div>
+                  <button class="po-command__item" type="button" role="option" aria-selected="false" data-label="Toggle density"><span class="po-command__main">Toggle density</span><span class="po-command__shortcut">⌘ D</span></button>
+                  <button class="po-command__item" type="button" role="option" aria-selected="false" data-label="Open settings"><span class="po-command__main">Open settings</span><span class="po-command__shortcut">⌘ ,</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="demo-dropdown-host">
+            <div class="po-dropdown" id="demo-dropdown">
+              <button class="po-icon-btn" id="demo-dropdown-trigger" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="Open menu" title="Open menu"><svg class="po-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" /></svg></button>
+              <div class="po-dropdown__menu po-dropdown__menu--right" id="demo-dropdown-menu" role="menu">
+                <div class="po-dropdown__header">Actions</div>
+                <button class="po-dropdown__item" type="button" role="menuitem"><span>Duplicate</span><span class="po-dropdown__shortcut">⌘ D</span></button>
+                <button class="po-dropdown__item" type="button" role="menuitem"><span>Export</span><span class="po-dropdown__shortcut">⌘ E</span></button>
+                <div class="po-dropdown__separator" role="separator"></div>
+                <button class="po-dropdown__item po-dropdown__item--danger" type="button" role="menuitem">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="demo-row">
+          <button class="po-btn po-btn--secondary" id="open-modal" type="button">Open modal</button>
+          <button class="po-btn po-btn--secondary" id="open-confirm" type="button">Open confirm dialog</button>
+          <button class="po-btn po-btn--primary" id="show-toast" type="button">Show toast</button>
+        </div>
+      </section>
+
+      <section class="demo-section">
+        <h2>Icons <span class="demo-muted" id="icon-count">(105)</span></h2>
+        <p>Bundled Lucide subset · stroke width 1.75 · sizes 14 / 16 / 20 / 24</p>
+        <div class="demo-icons" data-icon-count="105">
+          <div class="demo-icon" title="house"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg><span>house</span></div>
+          <div class="demo-icon" title="book-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg><span>book-open</span></div>
+          <div class="demo-icon" title="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></svg><span>book</span></div>
+          <div class="demo-icon" title="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" /></svg><span>library</span></div>
+          <div class="demo-icon" title="layout-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></svg><span>layout-grid</span></div>
+          <div class="demo-icon" title="compass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /></svg><span>compass</span></div>
+          <div class="demo-icon" title="clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" /></svg><span>clock</span></div>
+          <div class="demo-icon" title="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" /></svg><span>calendar</span></div>
+          <div class="demo-icon" title="flame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" /></svg><span>flame</span></div>
+          <div class="demo-icon" title="map-pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" /></svg><span>map-pin</span></div>
+          <div class="demo-icon" title="user"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" /></svg><span>user</span></div>
+          <div class="demo-icon" title="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" /></svg><span>settings</span></div>
+          <div class="demo-icon" title="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" /></svg><span>search</span></div>
+          <div class="demo-icon" title="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" /></svg><span>bell</span></div>
+          <div class="demo-icon" title="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" /></svg><span>menu</span></div>
+          <div class="demo-icon" title="ellipsis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" /></svg><span>ellipsis</span></div>
+          <div class="demo-icon" title="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="M12 5v14" /></svg><span>plus</span></div>
+          <div class="demo-icon" title="minus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /></svg><span>minus</span></div>
+          <div class="demo-icon" title="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg><span>check</span></div>
+          <div class="demo-icon" title="x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" />
+  <path d="m6 6 12 12" /></svg><span>x</span></div>
+          <div class="demo-icon" title="chevron-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg><span>chevron-down</span></div>
+          <div class="demo-icon" title="chevron-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6" /></svg><span>chevron-up</span></div>
+          <div class="demo-icon" title="chevron-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg><span>chevron-left</span></div>
+          <div class="demo-icon" title="chevron-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg><span>chevron-right</span></div>
+          <div class="demo-icon" title="arrow-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" /></svg><span>arrow-left</span></div>
+          <div class="demo-icon" title="arrow-right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" /></svg><span>arrow-right</span></div>
+          <div class="demo-icon" title="arrow-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" /></svg><span>arrow-up</span></div>
+          <div class="demo-icon" title="arrow-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" /></svg><span>arrow-down</span></div>
+          <div class="demo-icon" title="external-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></svg><span>external-link</span></div>
+          <div class="demo-icon" title="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+  <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+  <path d="m9 15 6-6" /></svg><span>link</span></div>
+          <div class="demo-icon" title="share-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg><span>share-2</span></div>
+          <div class="demo-icon" title="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span>copy</span></div>
+          <div class="demo-icon" title="pencil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" /></svg><span>pencil</span></div>
+          <div class="demo-icon" title="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" /></svg><span>download</span></div>
+          <div class="demo-icon" title="upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" />
+  <path d="m17 8-5-5-5 5" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg><span>upload</span></div>
+          <div class="demo-icon" title="sliders-horizontal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" /></svg><span>sliders-horizontal</span></div>
+          <div class="demo-icon" title="refresh-cw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" /></svg><span>refresh-cw</span></div>
+          <div class="demo-icon" title="rotate-ccw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" /></svg><span>rotate-ccw</span></div>
+          <div class="demo-icon" title="eye"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" /></svg><span>eye</span></div>
+          <div class="demo-icon" title="eye-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" />
+  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+  <path d="m2 2 20 20" /></svg><span>eye-off</span></div>
+          <div class="demo-icon" title="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg><span>lock</span></div>
+          <div class="demo-icon" title="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg><span>save</span></div>
+          <div class="demo-icon" title="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" /></svg><span>send</span></div>
+          <div class="demo-icon" title="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg><span>image</span></div>
+          <div class="demo-icon" title="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+  <rect x="2" y="6" width="14" height="12" rx="2" /></svg><span>video</span></div>
+          <div class="demo-icon" title="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" /></svg><span>mic</span></div>
+          <div class="demo-icon" title="headphones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></svg><span>headphones</span></div>
+          <div class="demo-icon" title="play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><span>play</span></div>
+          <div class="demo-icon" title="pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" /></svg><span>pause</span></div>
+          <div class="demo-icon" title="volume-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg><span>volume-2</span></div>
+          <div class="demo-icon" title="highlighter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3" />
+  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" /></svg><span>highlighter</span></div>
+          <div class="demo-icon" title="pen-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></svg><span>pen-line</span></div>
+          <div class="demo-icon" title="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" />
+  <path d="m5.082 11.09 8.828 8.828" /></svg><span>eraser</span></div>
+          <div class="demo-icon" title="bookmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" /></svg><span>bookmark</span></div>
+          <div class="demo-icon" title="notebook-pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" /></svg><span>notebook-pen</span></div>
+          <div class="demo-icon" title="graduation-cap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg><span>graduation-cap</span></div>
+          <div class="demo-icon" title="file-text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg><span>file-text</span></div>
+          <div class="demo-icon" title="folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></svg><span>folder</span></div>
+          <div class="demo-icon" title="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" /></svg><span>info</span></div>
+          <div class="demo-icon" title="circle-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg><span>circle-check</span></div>
+          <div class="demo-icon" title="circle-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" /></svg><span>circle-x</span></div>
+          <div class="demo-icon" title="loader-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56" /></svg><span>loader-circle</span></div>
+          <div class="demo-icon" title="sparkles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" /></svg><span>sparkles</span></div>
+          <div class="demo-icon" title="star"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg><span>star</span></div>
+          <div class="demo-icon" title="heart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg><span>heart</span></div>
+          <div class="demo-icon" title="lightbulb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" /></svg><span>lightbulb</span></div>
+          <div class="demo-icon" title="sun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" /></svg><span>sun</span></div>
+          <div class="demo-icon" title="moon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><span>moon</span></div>
+          <div class="demo-icon" title="monitor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" /></svg><span>monitor</span></div>
+          <div class="demo-icon" title="smartphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path d="M12 18h.01" /></svg><span>smartphone</span></div>
+          <div class="demo-icon" title="panel-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" /></svg><span>panel-left</span></div>
+          <div class="demo-icon" title="command"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" /></svg><span>command</span></div>
+          <div class="demo-icon" title="keyboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01" />
+  <path d="M12 12h.01" />
+  <path d="M14 8h.01" />
+  <path d="M16 12h.01" />
+  <path d="M18 8h.01" />
+  <path d="M6 8h.01" />
+  <path d="M7 16h10" />
+  <path d="M8 12h.01" />
+  <rect width="20" height="16" x="2" y="4" rx="2" /></svg><span>keyboard</span></div>
+          <div class="demo-icon" title="globe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" /></svg><span>globe</span></div>
+          <div class="demo-icon" title="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6" />
+  <path d="m8 6-6 6 6 6" /></svg><span>code</span></div>
+          <div class="demo-icon" title="terminal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" /></svg><span>terminal</span></div>
+          <div class="demo-icon" title="database"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" /></svg><span>database</span></div>
+          <div class="demo-icon" title="credit-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" /></svg><span>credit-card</span></div>
+          <div class="demo-icon" title="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" />
+  <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+  <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" />
+  <rect x="3" y="7" width="18" height="4" rx="1" /></svg><span>gift</span></div>
+          <div class="demo-icon" title="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" /></svg><span>mail</span></div>
+          <div class="demo-icon" title="funnel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z" /></svg><span>funnel</span></div>
+          <div class="demo-icon" title="circle-question-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" /></svg><span>circle-question-mark</span></div>
+          <div class="demo-icon" title="trash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6" />
+  <path d="M14 11v6" />
+  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+  <path d="M3 6h18" />
+  <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg><span>trash</span></div>
+          <div class="demo-icon" title="lock-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 9.9-1" /></svg><span>lock-open</span></div>
+          <div class="demo-icon" title="list-filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h20" />
+  <path d="M6 12h12" />
+  <path d="M9 19h6" /></svg><span>list-filter</span></div>
+          <div class="demo-icon" title="panel-left-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+  <path d="m16 15-3-3 3-3" /></svg><span>panel-left-close</span></div>
+          <div class="demo-icon" title="panel-left-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+  <path d="m14 9 3 3-3 3" /></svg><span>panel-left-open</span></div>
+          <div class="demo-icon" title="ellipsis-vertical"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" />
+  <circle cx="12" cy="5" r="1" />
+  <circle cx="12" cy="19" r="1" /></svg><span>ellipsis-vertical</span></div>
+          <div class="demo-icon" title="arrow-up-down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4" />
+  <path d="M17 20V4" />
+  <path d="m3 8 4-4 4 4" />
+  <path d="M7 4v16" /></svg><span>arrow-up-down</span></div>
+          <div class="demo-icon" title="between-horizontal-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="13" height="7" x="8" y="3" rx="1" />
+  <path d="m2 9 3 3-3 3" />
+  <rect width="13" height="7" x="8" y="14" rx="1" /></svg><span>between-horizontal-start</span></div>
+          <div class="demo-icon" title="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5" />
+  <path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244" />
+  <path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05" /></svg><span>store</span></div>
+          <div class="demo-icon" title="shopping-bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0" />
+  <path d="M3.103 6.034h17.794" />
+  <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z" /></svg><span>shopping-bag</span></div>
+          <div class="demo-icon" title="shopping-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+  <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+  <circle cx="18" cy="20" r="2" />
+  <circle cx="8" cy="20" r="2" /></svg><span>shopping-cart</span></div>
+          <div class="demo-icon" title="package-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22V12" />
+  <path d="m16 17 2 2 4-4" />
+  <path d="M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753" />
+  <path d="M3.29 7 12 12l8.71-5" />
+  <path d="m7.5 4.27 8.997 5.148" /></svg><span>package-check</span></div>
+          <div class="demo-icon" title="receipt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17V7" />
+  <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" /></svg><span>receipt</span></div>
+          <div class="demo-icon" title="truck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+  <path d="M15 18H9" />
+  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+  <circle cx="17" cy="18" r="2" />
+  <circle cx="7" cy="18" r="2" /></svg><span>truck</span></div>
+          <div class="demo-icon" title="circle-dollar-sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" />
+  <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+  <path d="M12 18V6" /></svg><span>circle-dollar-sign</span></div>
+          <div class="demo-icon" title="users"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+  <circle cx="9" cy="7" r="4" /></svg><span>users</span></div>
+          <div class="demo-icon" title="user-plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+  <circle cx="9" cy="7" r="4" />
+  <line x1="19" x2="19" y1="8" y2="14" />
+  <line x1="22" x2="16" y1="11" y2="11" /></svg><span>user-plus</span></div>
+          <div class="demo-icon" title="badge-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" />
+  <path d="m16 9-5.5 5.5L8 12" /></svg><span>badge-check</span></div>
+          <div class="demo-icon" title="megaphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" />
+  <path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" />
+  <path d="M8 6v8" /></svg><span>megaphone</span></div>
+          <div class="demo-icon" title="message-square"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg><span>message-square</span></div>
+          <div class="demo-icon" title="inbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg><span>inbox</span></div>
+          <div class="demo-icon" title="clipboard-list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" /></svg><span>clipboard-list</span></div>
+          <div class="demo-icon" title="circle-check-big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.801 10A10 10 0 1 1 17 3.335" />
+  <path d="m9 11 3 3L22 4" /></svg><span>circle-check-big</span></div>
+        </div>
+      </section>
+
+      <footer class="demo-divider-label">Polaris v1.0.0 · 公开设计 token 包与官方文档 · Public design token package v9.4.2 + public documentation capture</footer>
+    </main>
+
+    <div class="po-modal-overlay" id="demo-modal" hidden>
+      <div class="po-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <button class="po-modal__close po-icon-btn" id="close-modal" type="button" aria-label="Close dialog">×</button>
+        <h3 class="po-modal__title" id="demo-modal-title">Reusable modal</h3>
+        <div class="po-modal__body"><p>Use the modal for focused tasks that need context from the current page. Keep primary actions in the footer and preserve focus on close.</p></div>
+        <div class="po-modal__actions"><button class="po-btn po-btn--secondary" id="cancel-modal" type="button">Cancel</button><button class="po-btn po-btn--primary" id="confirm-modal" type="button">Confirm</button></div>
+      </div>
+    </div>
+
+    <div class="po-confirm-overlay" id="demo-confirm" hidden>
+      <div class="po-confirm" role="alertdialog" aria-modal="true" aria-labelledby="demo-confirm-title">
+        <h3 class="po-confirm__title" id="demo-confirm-title">Delete this item?</h3>
+        <p class="po-confirm__message">This action cannot be undone. The record will be removed from the workspace.</p>
+        <div class="po-confirm__actions"><button class="po-confirm__cancel" id="cancel-confirm" type="button">Cancel</button><button class="po-confirm__confirm po-confirm__confirm--destructive" id="confirm-delete" type="button">Delete</button></div>
+      </div>
+    </div>
+
+    <div class="po-toaster" id="demo-toaster" role="status" aria-live="polite" aria-label="Notifications"></div>
+
+    <script>
+      (function () {
+        var root = document.documentElement
+        var themeToggle = document.getElementById('theme-toggle')
+        var themeLabel = document.getElementById('theme-label')
+        if (themeToggle) {
+          themeToggle.addEventListener('click', function () {
+            var dark = root.classList.toggle('dark')
+            root.removeAttribute('data-theme')
+            themeToggle.setAttribute('aria-pressed', String(dark))
+            if (themeLabel) themeLabel.textContent = dark ? 'Light mode' : 'Dark mode'
+          })
+        }
+
+        document.querySelectorAll('.po-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var next = chip.getAttribute('aria-pressed') !== 'true'
+            chip.setAttribute('aria-pressed', String(next))
+          })
+        })
+
+        document.querySelectorAll('.po-segment').forEach(function (segment) {
+          segment.addEventListener('click', function () {
+            document.querySelectorAll('.po-segment').forEach(function (item) {
+              item.setAttribute('aria-pressed', String(item === segment))
+            })
+          })
+        })
+
+        document.querySelectorAll('.po-switch').forEach(function (toggle) {
+          toggle.addEventListener('click', function () {
+            var next = toggle.getAttribute('aria-checked') !== 'true'
+            toggle.setAttribute('aria-checked', String(next))
+          })
+        })
+
+        var tabButtons = document.querySelectorAll('.po-tab')
+        var tabTitle = document.getElementById('tab-panel-title')
+        var tabBody = document.getElementById('tab-panel-body')
+        var tabCopy = {
+          Overview: 'Use tabs for peer views of the same object. Keep each tab label short and preserve selection across refreshes.',
+          Activity: 'Show chronological state changes, actor identity and timestamps. Do not hide critical errors inside a secondary tab.',
+          Settings: 'Group configuration by task, keep destructive actions separated and expose the current save state.'
+        }
+        tabButtons.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            tabButtons.forEach(function (item) {
+              item.setAttribute('aria-selected', String(item === tab))
+            })
+            var label = tab.textContent.trim()
+            if (tabTitle) tabTitle.textContent = label
+            if (tabBody) tabBody.textContent = tabCopy[label] || tabCopy.Overview
+          })
+        })
+
+        document.querySelectorAll('[data-accordion]').forEach(function (trigger) {
+          trigger.addEventListener('click', function () {
+            var expanded = trigger.getAttribute('aria-expanded') === 'true'
+            var panelId = trigger.getAttribute('aria-controls')
+            var panel = panelId ? document.getElementById(panelId) : null
+            trigger.setAttribute('aria-expanded', String(!expanded))
+            if (panel) panel.hidden = expanded
+          })
+        })
+
+        var modal = document.getElementById('demo-modal')
+        var confirmDialog = document.getElementById('demo-confirm')
+        var openModal = document.getElementById('open-modal')
+        var openConfirm = document.getElementById('open-confirm')
+        var closeModal = document.getElementById('close-modal')
+        var cancelModal = document.getElementById('cancel-modal')
+        var confirmModal = document.getElementById('confirm-modal')
+        var cancelConfirm = document.getElementById('cancel-confirm')
+        var confirmDelete = document.getElementById('confirm-delete')
+        function hideOverlays() {
+          if (modal) modal.hidden = true
+          if (confirmDialog) confirmDialog.hidden = true
+        }
+        if (openModal && modal) openModal.addEventListener('click', function () { modal.hidden = false })
+        if (openConfirm && confirmDialog) openConfirm.addEventListener('click', function () { confirmDialog.hidden = false })
+        ;[closeModal, cancelModal, confirmModal, cancelConfirm, confirmDelete].forEach(function (button) {
+          if (button) button.addEventListener('click', hideOverlays)
+        })
+        ;[modal, confirmDialog].forEach(function (overlay) {
+          if (!overlay) return
+          overlay.addEventListener('click', function (event) { if (event.target === overlay) hideOverlays() })
+        })
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape') hideOverlays()
+        })
+
+        var dropdown = document.getElementById('demo-dropdown')
+        var dropdownTrigger = document.getElementById('demo-dropdown-trigger')
+        var dropdownMenu = document.getElementById('demo-dropdown-menu')
+        function setDropdown(open) {
+          if (!dropdownTrigger || !dropdownMenu) return
+          dropdownTrigger.setAttribute('aria-expanded', String(open))
+          dropdownMenu.hidden = !open
+        }
+        if (dropdownTrigger && dropdownMenu) {
+          dropdownTrigger.addEventListener('click', function () {
+            setDropdown(dropdownTrigger.getAttribute('aria-expanded') !== 'true')
+          })
+          dropdownMenu.addEventListener('click', function (event) {
+            if (event.target && event.target.closest('[role="menuitem"]')) setDropdown(false)
+          })
+          document.addEventListener('pointerdown', function (event) {
+            if (dropdown && !dropdown.contains(event.target)) setDropdown(false)
+          })
+          document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') setDropdown(false)
+          })
+        }
+
+        var toastButton = document.getElementById('show-toast')
+        var toaster = document.getElementById('demo-toaster')
+        if (toastButton && toaster) {
+          toastButton.addEventListener('click', function () {
+            var toast = document.createElement('div')
+            toast.className = 'po-toast po-toast--success'
+            toast.textContent = 'Changes saved successfully.'
+            toaster.appendChild(toast)
+            window.setTimeout(function () { toast.remove() }, 2600)
+          })
+        }
+
+        var commandInput = document.getElementById('demo-command-input')
+        var commandList = document.getElementById('demo-command-list')
+        if (commandInput && commandList) {
+          commandInput.addEventListener('input', function () {
+            var query = commandInput.value.trim().toLowerCase()
+            commandList.querySelectorAll('.po-command__group').forEach(function (group) {
+              var visible = 0
+              group.querySelectorAll('.po-command__item').forEach(function (item) {
+                var label = (item.getAttribute('data-label') || '').toLowerCase()
+                var match = !query || label.indexOf(query) !== -1
+                item.hidden = !match
+                if (match) visible += 1
+              })
+              group.hidden = visible === 0
+            })
+          })
+        }
+      })()
+    </script>
+  </body>
+</html>

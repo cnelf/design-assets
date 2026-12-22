@@ -1,0 +1,199 @@
+/* Carbon Design System tokens
+   Layer 1: semantic colors, typography, spacing, radii, shadows, motion
+   Layer 2: cb-prefixed component measurements
+   Theme switch: <html class="dark"> or [data-theme="dark"]
+   Namespace: .cb-*   Source: Public design token packages: themes 11.88.0, colors 11.42.0, type 11.51.0, layout 11.40.0, motion 11.37.0 + public documentation capture (2026-12-20) */
+
+:root {
+  color-scheme: light;
+
+  --color-bg: #ffffff;
+  --color-surface: #f4f4f4;
+  --color-surface-raised: #ffffff;
+  --color-surface-muted: #f4f4f4;
+  --color-surface-sunken: #e8e8e8;
+  --color-surface-hover: #e8e8e8;
+  --color-surface-selected: #e0e0e0;
+  --color-text: #161616;
+  --color-text-secondary: #525252;
+  --color-text-muted: #6f6f6f;
+  --color-text-inverse: #ffffff;
+  --color-border: #c6c6c6;
+  --color-border-subtle: #e0e0e0;
+  --color-border-strong: #8d8d8d;
+  --color-border-hover: #8d8d8d;
+  --color-primary: #0f62fe;
+  --color-primary-hover: #0353e9;
+  --color-primary-active: #002d9c;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #edf5ff;
+  --color-accent: #0f62fe;
+  --color-accent-hover: #0353e9;
+  --color-accent-active: #002d9c;
+  --color-accent-foreground: #ffffff;
+  --color-accent-soft: #edf5ff;
+  --color-link: #0f62fe;
+  --color-link-hover: #0043ce;
+  --color-success: #24a148;
+  --color-success-hover: #198038;
+  --color-success-soft: #defbe6;
+  --color-warning: #8a6d00;
+  --color-warning-hover: #6e5700;
+  --color-warning-soft: #fcf4d6;
+  --color-error: #da1e28;
+  --color-error-hover: #b81921;
+  --color-error-soft: #fff1f1;
+  --color-info: #0043ce;
+  --color-info-hover: #0033a3;
+  --color-info-soft: #edf5ff;
+  --color-focus: #0f62fe;
+  --color-focus-soft: #0f62fe26;
+  --color-code-bg: #f4f4f4;
+  --color-code-text: #161616;
+  --color-code-border: #c6c6c6;
+  --color-backdrop: #16161680;
+  --color-selection: #0f62fe29;
+  --color-skeleton: #e8e8e8;
+  --color-skeleton-highlight: #c6c6c6;
+  --color-inverse-bg: #393939;
+  --color-inverse-text: #ffffff;
+  --color-on-error: #ffffff;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px #16161614;
+  --shadow-md: 0 4px 8px #1616161f;
+  --shadow-lg: 0 8px 16px #16161629;
+  --shadow-overlay: 0 4px 16px #16161629;
+
+  --text-xs: 12px;
+  --leading-xs: 16px;
+  --text-sm: 14px;
+  --leading-sm: 20px;
+  --text-md: 16px;
+  --leading-md: 24px;
+  --text-lg: 20px;
+  --leading-lg: 28px;
+  --text-xl: 24px;
+  --leading-xl: 30px;
+  --text-2xl: 28px;
+  --leading-2xl: 36px;
+  --text-3xl: 36px;
+  --leading-3xl: 44px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-0-5: 2px;
+
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 2px;
+  --radius-xl: 4px;
+  --radius-full: 9999px;
+
+  --cb-control-height: 40px;
+  --cb-control-height-sm: 32px;
+  --cb-control-height-lg: 48px;
+  --cb-control-radius: 0;
+  --cb-control-radius-sm: 0;
+  --cb-control-px: 16px;
+  --cb-tag-radius: 2px;
+  --cb-button-weight: 400;
+  --cb-heading-weight: 600;
+  --cb-card-radius: 0;
+  --cb-modal-radius: 0;
+  --cb-focus-offset: -2px;
+  --cb-input-focus-offset: -2px;
+  --cb-progress-height: 8px;
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", Menlo, "DejaVu Sans Mono", "Bitstream Vera Sans Mono", Courier, monospace;
+  --font-display: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --duration-fast: 70ms;
+  --duration-base: 110ms;
+  --duration-slow: 240ms;
+  --ease-hover: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+  --ease-standard: cubic-bezier(0.4, 0.14, 0.3, 1);
+
+  --cb-layout-max: 1312px;
+  --cb-icon-stroke: 1.5;
+}
+
+.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #161616;
+  --color-surface: #262626;
+  --color-surface-raised: #393939;
+  --color-surface-muted: #262626;
+  --color-surface-sunken: #0b0b0b;
+  --color-surface-hover: #333333;
+  --color-surface-selected: #393939;
+  --color-text: #f4f4f4;
+  --color-text-secondary: #c6c6c6;
+  --color-text-muted: #a8a8a8;
+  --color-text-inverse: #161616;
+  --color-border: #525252;
+  --color-border-subtle: #393939;
+  --color-border-strong: #6f6f6f;
+  --color-border-hover: #6f6f6f;
+  --color-primary: #0f62fe;
+  --color-primary-hover: #0353e9;
+  --color-primary-active: #002d9c;
+  --color-primary-foreground: #ffffff;
+  --color-primary-soft: #0f62fe26;
+  --color-accent: #78a9ff;
+  --color-accent-hover: #8fb9ff;
+  --color-accent-active: #a6c8ff;
+  --color-accent-foreground: #161616;
+  --color-accent-soft: #0f62fe26;
+  --color-link: #78a9ff;
+  --color-link-hover: #a6c8ff;
+  --color-success: #42be65;
+  --color-success-hover: #5fcb7f;
+  --color-success-soft: #0e602733;
+  --color-warning: #f1c21b;
+  --color-warning-hover: #ffd13b;
+  --color-warning-soft: #684e0033;
+  --color-error: #fa4d56;
+  --color-error-hover: #ff8389;
+  --color-error-soft: #a2191f33;
+  --color-info: #4589ff;
+  --color-info-hover: #78a9ff;
+  --color-info-soft: #002d9c4d;
+  --color-focus: #ffffff;
+  --color-focus-soft: #ffffff26;
+  --color-code-bg: #262626;
+  --color-code-text: #f4f4f4;
+  --color-code-border: #525252;
+  --color-backdrop: #00000099;
+  --color-selection: #78a9ff40;
+  --color-skeleton: #292929;
+  --color-skeleton-highlight: #393939;
+  --color-inverse-bg: #f4f4f4;
+  --color-inverse-text: #161616;
+  --color-on-error: #ffffff;
+
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px #00000066;
+  --shadow-md: 0 4px 10px #00000080;
+  --shadow-lg: 0 10px 20px #000000a6;
+  --shadow-overlay: 0 4px 16px #000000b3, 0 0 0 1px #525252;
+}

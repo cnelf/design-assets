@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Primer Design System — Preview</title>
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="elements.css" />
+    <style>
+      .demo-wrap { max-width: 1120px; margin: 0 auto; padding: 36px 22px 80px; display: flex; flex-direction: column; gap: 44px; }
+      .demo-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+      .demo-title { margin: 0; font: 650 32px/1.15 var(--font-display); letter-spacing: -0.025em; }
+      .demo-sub { margin: 8px 0 0; color: var(--color-text-secondary); font-size: 14px; }
+      .demo-section { display: flex; flex-direction: column; gap: 14px; }
+      .demo-section > h2 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-text-secondary); }
+      .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+      .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 10px; }
+      .demo-swatch { overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+      .demo-swatch__chip { height: 44px; border-bottom: 1px solid var(--color-border); }
+      .demo-swatch__meta { padding: 8px 10px; font: 11px/1.45 var(--font-mono); color: var(--color-text-secondary); }
+      .demo-swatch__meta strong { display: block; font-family: var(--font-sans); font-size: 12px; color: var(--color-text); }
+      .demo-scale { display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 12px; }
+      .demo-scale > strong { font: 600 12px/1 var(--font-mono); color: var(--color-text-secondary); }
+      .demo-scale__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(46px, 1fr)); gap: 4px; }
+      .demo-scale__item { display: flex; flex-direction: column; gap: 4px; }
+      .demo-scale__item span { height: 24px; border: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent); border-radius: 4px; }
+      .demo-scale__item small { font: 9px/1.2 var(--font-mono); color: var(--color-text-muted); }
+      .demo-card-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; align-items: start; }
+      .demo-field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+      .demo-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 6px; }
+      .demo-icon { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 9px; font-size: 11px; color: var(--color-text-secondary); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
+      .demo-icon svg { flex: none; width: 16px; height: 16px; color: var(--color-text); }
+      .demo-icon span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .demo-muted { font-size: 12px; color: var(--color-text-muted); }
+      .demo-dropdown-host { position: relative; min-height: 154px; }
+      .demo-dropdown-host .pr-dropdown__menu { display: block; }
+      .demo-stack { display: flex; flex-direction: column; gap: 10px; }
+      .demo-hero { display: grid; gap: 8px; padding: 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
+      .demo-hero h3 { margin: 0; font-size: var(--text-h2); line-height: var(--leading-heading); letter-spacing: -0.02em; }
+      .demo-hero p { margin: 0; color: var(--color-text-secondary); }
+      .demo-type-row { display: grid; grid-template-columns: 120px 1fr; align-items: baseline; gap: 12px; padding-block: 8px; border-bottom: 1px solid var(--color-border); }
+      .demo-type-row:last-child { border-bottom: 0; }
+      .demo-type-label { font: 11px/1.4 var(--font-mono); color: var(--color-text-muted); }
+      .demo-progress-line { display: grid; grid-template-columns: minmax(180px, 1fr) auto; gap: 16px; align-items: center; max-width: 520px; }
+    </style>
+  </head>
+  <body>
+    <main class="demo-wrap">
+      <header class="demo-top">
+        <div>
+          <h1 class="demo-title">Primer Design System</h1>
+          <p class="demo-sub">高信息密度、语义状态完备与开发者协作界面语言 · tokens + CSS elements + React components + icons</p>
+        </div>
+        <div class="demo-row">
+          <button class="pr-btn pr-btn--ghost pr-btn--sm" id="theme-toggle" type="button" aria-pressed="false">切换深色</button>
+        </div>
+      </header>
+
+      <section class="demo-section" aria-labelledby="semantic-colors">
+        <h2 id="semantic-colors">01 · Semantic colors</h2>
+        <div class="demo-swatches">
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-bg)"></div><div class="demo-swatch__meta"><strong>bg</strong>--color-bg</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-surface)"></div><div class="demo-swatch__meta"><strong>surface</strong>--color-surface</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-surface-muted)"></div><div class="demo-swatch__meta"><strong>surfaceMuted</strong>--color-surface-muted</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-text)"></div><div class="demo-swatch__meta"><strong>text</strong>--color-text</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-primary)"></div><div class="demo-swatch__meta"><strong>primary</strong>--color-primary</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-accent)"></div><div class="demo-swatch__meta"><strong>accent</strong>--color-accent</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-success)"></div><div class="demo-swatch__meta"><strong>success</strong>--color-success</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-warning)"></div><div class="demo-swatch__meta"><strong>warning</strong>--color-warning</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-error)"></div><div class="demo-swatch__meta"><strong>error</strong>--color-error</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-info)"></div><div class="demo-swatch__meta"><strong>info</strong>--color-info</div></div>
+          <div class="demo-swatch"><div class="demo-swatch__chip" style="background:var(--color-border)"></div><div class="demo-swatch__meta"><strong>border</strong>--color-border</div></div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="color-scales">
+        <h2 id="color-scales">02 · Color scales</h2>
+        <div class="demo-scale"><strong>gray</strong><div class="demo-scale__row"><div class="demo-scale__item"><span style="background:var(--pr-gray-1)"></span><small>gray-1</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-2)"></span><small>gray-2</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-3)"></span><small>gray-3</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-4)"></span><small>gray-4</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-5)"></span><small>gray-5</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-6)"></span><small>gray-6</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-7)"></span><small>gray-7</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-8)"></span><small>gray-8</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-9)"></span><small>gray-9</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-10)"></span><small>gray-10</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-11)"></span><small>gray-11</small></div><div class="demo-scale__item"><span style="background:var(--pr-gray-12)"></span><small>gray-12</small></div></div></div>
+        <div class="demo-scale"><strong>blue</strong><div class="demo-scale__row"><div class="demo-scale__item"><span style="background:var(--pr-blue-1)"></span><small>blue-1</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-2)"></span><small>blue-2</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-3)"></span><small>blue-3</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-4)"></span><small>blue-4</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-5)"></span><small>blue-5</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-6)"></span><small>blue-6</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-7)"></span><small>blue-7</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-8)"></span><small>blue-8</small></div><div class="demo-scale__item"><span style="background:var(--pr-blue-9)"></span><small>blue-9</small></div></div></div>
+        <div class="demo-scale"><strong>green</strong><div class="demo-scale__row"><div class="demo-scale__item"><span style="background:var(--pr-green-1)"></span><small>green-1</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-2)"></span><small>green-2</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-3)"></span><small>green-3</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-4)"></span><small>green-4</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-5)"></span><small>green-5</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-6)"></span><small>green-6</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-7)"></span><small>green-7</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-8)"></span><small>green-8</small></div><div class="demo-scale__item"><span style="background:var(--pr-green-9)"></span><small>green-9</small></div></div></div>
+        <div class="demo-scale"><strong>amber</strong><div class="demo-scale__row"><div class="demo-scale__item"><span style="background:var(--pr-amber-1)"></span><small>amber-1</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-2)"></span><small>amber-2</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-3)"></span><small>amber-3</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-4)"></span><small>amber-4</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-5)"></span><small>amber-5</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-6)"></span><small>amber-6</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-7)"></span><small>amber-7</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-8)"></span><small>amber-8</small></div><div class="demo-scale__item"><span style="background:var(--pr-amber-9)"></span><small>amber-9</small></div></div></div>
+        <div class="demo-scale"><strong>red</strong><div class="demo-scale__row"><div class="demo-scale__item"><span style="background:var(--pr-red-1)"></span><small>red-1</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-2)"></span><small>red-2</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-3)"></span><small>red-3</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-4)"></span><small>red-4</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-5)"></span><small>red-5</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-6)"></span><small>red-6</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-7)"></span><small>red-7</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-8)"></span><small>red-8</small></div><div class="demo-scale__item"><span style="background:var(--pr-red-9)"></span><small>red-9</small></div></div></div>
+        <div class="demo-scale"><strong>purple</strong><div class="demo-scale__row"><div class="demo-scale__item"><span style="background:var(--pr-purple-1)"></span><small>purple-1</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-2)"></span><small>purple-2</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-3)"></span><small>purple-3</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-4)"></span><small>purple-4</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-5)"></span><small>purple-5</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-6)"></span><small>purple-6</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-7)"></span><small>purple-7</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-8)"></span><small>purple-8</small></div><div class="demo-scale__item"><span style="background:var(--pr-purple-9)"></span><small>purple-9</small></div></div></div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="typography">
+        <h2 id="typography">03 · Typography</h2>
+        <div class="demo-hero">
+          <span class="pr-eyebrow">DESIGN SYSTEM · PRIMER</span>
+          <h3>清晰层级比装饰更重要</h3>
+          <p>用稳定的字号、行高与字重建立信息层级，让内容在浅色与深色主题下保持相同节奏。</p>
+        </div>
+        <div>
+          <div class="demo-type-row"><span class="demo-type-label">display / 48</span><span style="font-size:var(--text-display);line-height:1.1;font-weight:650;letter-spacing:-0.03em">Aa 设计系统</span></div>
+          <div class="demo-type-row"><span class="demo-type-label">heading / 24px</span><span style="font-size:var(--text-h2);line-height:1.25;font-weight:600">Heading 二级标题</span></div>
+          <div class="demo-type-row"><span class="demo-type-label">body / 14px</span><span>正文用于主要说明与操作内容，保持舒适行距。</span></div>
+          <div class="demo-type-row"><span class="demo-type-label">muted / 12px</span><span class="demo-muted">辅助信息使用次级或弱化文字色，不依赖低透明度。</span></div>
+          <div class="demo-type-row"><span class="demo-type-label">mono / 12px</span><span style="font-family:var(--font-mono);font-size:var(--text-code)">const radius = var(--radius-md)</span></div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="actions">
+        <h2 id="actions">04 · Buttons, tags &amp; search</h2>
+        <div class="demo-row">
+          <button class="pr-btn pr-btn--primary" type="button">主要操作</button>
+          <button class="pr-btn pr-btn--ghost" type="button">次要操作</button>
+          <button class="pr-btn pr-btn--danger" type="button">危险操作</button>
+          <button class="pr-btn pr-btn--ghost pr-btn--sm" type="button">小尺寸</button>
+          <button class="pr-btn pr-btn--primary" type="button" disabled>禁用</button>
+          <button class="pr-icon-btn" type="button" aria-label="搜索" title="搜索"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></button>
+          <button class="pr-icon-btn pr-icon-btn--lg" type="button" aria-label="设置" title="设置"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.88.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"></path></svg></button>
+        </div>
+        <div class="demo-row">
+          <button class="pr-chip" type="button" aria-pressed="true">全部</button>
+          <button class="pr-chip" type="button" aria-pressed="false">进行中</button>
+          <button class="pr-chip" type="button" aria-pressed="false">已完成</button>
+          <span class="pr-tag pr-tag--neutral">默认</span>
+          <span class="pr-tag pr-tag--accent">强调</span>
+          <span class="pr-tag pr-tag--info">信息</span>
+          <span class="pr-tag pr-tag--success">成功</span>
+          <span class="pr-tag pr-tag--warning">警告</span>
+          <span class="pr-tag pr-tag--danger">错误</span>
+        </div>
+        <div class="demo-row">
+          <div class="pr-search">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <label class="pr-sr-only" for="demo-search">搜索</label>
+            <input id="demo-search" type="search" placeholder="搜索…" />
+          </div>
+          <a class="pr-link" href="#semantic-colors">文字链接</a>
+          <span class="pr-hint">弱提示文字</span>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="forms">
+        <h2 id="forms">05 · Forms</h2>
+        <div class="demo-field-grid">
+          <div class="pr-field">
+            <label class="pr-field__label" for="demo-name">名称 <small>可选</small></label>
+            <input class="pr-input" id="demo-name" placeholder="输入名称" />
+            <p class="pr-field__hint">显示在列表与详情中</p>
+          </div>
+          <div class="pr-field">
+            <label class="pr-field__label" for="demo-email">邮箱</label>
+            <input class="pr-input" id="demo-email" aria-invalid="true" value="not-an-email" />
+            <p class="pr-field__error" role="alert">请输入有效的邮箱地址</p>
+          </div>
+          <div class="pr-field">
+            <label class="pr-field__label" for="demo-role">角色</label>
+            <span class="pr-select-wrap">
+              <select class="pr-select" id="demo-role">
+                <option>设计者</option><option>开发者</option><option>管理员</option>
+              </select>
+              <svg class="pr-icon pr-select__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+            </span>
+          </div>
+          <div class="pr-field">
+            <label class="pr-field__label" for="demo-note">备注</label>
+            <textarea class="pr-textarea" id="demo-note" placeholder="多行文本…"></textarea>
+          </div>
+        </div>
+        <div class="demo-row">
+          <button class="pr-switch" role="switch" aria-checked="true" aria-label="启用通知" type="button"></button>
+          <button class="pr-switch" role="switch" aria-checked="false" aria-label="关闭通知" type="button"></button>
+          <label class="pr-checkbox"><input class="pr-checkbox__input" type="checkbox" checked /><span class="pr-checkbox__box"><svg class="pr-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="pr-checkbox__label">记住设置</span></label>
+          <label class="pr-checkbox"><input class="pr-checkbox__input" type="checkbox" /><span class="pr-checkbox__box"><svg class="pr-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="pr-checkbox__label">接收更新</span></label>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="panels">
+        <h2 id="panels">06 · Panels &amp; feedback</h2>
+        <div class="demo-card-stack">
+          <div class="pr-panel">
+            <div class="pr-panel__title"><h2>面板标题</h2><span>本周</span></div>
+            <p class="pr-hint">用标题、元信息、正文与 CTA 组合出稳定容器。</p>
+            <div class="pr-panel__cta">
+              <span class="pr-tag pr-tag--accent">进行中</span>
+              <button class="pr-btn pr-btn--primary pr-btn--sm" type="button">继续</button>
+            </div>
+          </div>
+          <div class="pr-panel">
+            <p class="pr-hint">加载骨架</p>
+            <div class="pr-skel pr-skel--title"></div>
+            <div class="pr-skel"></div>
+            <div class="pr-skel" style="width: 70%"></div>
+          </div>
+        </div>
+        <div class="demo-progress-line">
+          <div class="pr-progress">
+            <div class="pr-progress__track" role="progressbar" aria-label="进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><div class="pr-progress__bar" style="width: 64%"></div></div>
+            <span class="pr-progress__value">64%</span>
+          </div>
+          <div class="demo-row">
+            <span class="pr-avatar">AB</span>
+            <span class="pr-avatar pr-avatar--sm">C</span>
+            <span class="pr-spinner" role="status" aria-label="加载中"></span>
+          </div>
+        </div>
+        <div class="pr-banner pr-banner--info" role="status"><div class="pr-banner__body"><strong>提示</strong> 这是一条内联状态横幅。</div></div>
+        <div class="pr-banner pr-banner--success" role="status"><div class="pr-banner__body"><strong>已保存</strong> 更改会在后台同步。</div></div>
+        <div class="pr-banner pr-banner--error" role="alert"><div class="pr-banner__body"><strong>出错了</strong> 请检查网络后重试。</div></div>
+        <div class="pr-empty">
+          <span class="pr-empty__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"></path><path d="M20 19a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4a5 5 0 0 0-4 2 5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"></path></svg></span>
+          <h2 class="pr-empty__title">还没有内容</h2>
+          <p class="pr-empty__body">创建第一条记录，或从模板导入。</p>
+          <button class="pr-empty__cta" type="button">新建</button>
+        </div>
+      </section>
+
+
+      <section class="demo-section">
+        <h2>Developer collaboration · 标签、diff 与时间线</h2>
+        <div class="demo-row">
+          <span class="pr-label pr-label--neutral">draft</span>
+          <span class="pr-label pr-label--accent">in review</span>
+          <span class="pr-label pr-label--success">open</span>
+          <span class="pr-label pr-label--warning">needs attention</span>
+          <span class="pr-label pr-label--danger">closed</span>
+        </div>
+        <div class="pr-diff" role="group" aria-label="Diff 示例">
+          <div class="pr-diff__line pr-diff__line--hunk"><span class="pr-diff__sign" aria-hidden="true">@</span><code>@@ -2,4 +2,4 @@</code></div>
+          <div class="pr-diff__line"><span class="pr-diff__sign" aria-hidden="true"> </span><code>const density = 'comfortable'</code></div>
+          <div class="pr-diff__line pr-diff__line--del"><span class="pr-diff__sign" aria-hidden="true">-</span><code>const radius = 4</code></div>
+          <div class="pr-diff__line pr-diff__line--add"><span class="pr-diff__sign" aria-hidden="true">+</span><code>const radius = 6</code></div>
+        </div>
+        <ol class="pr-timeline" aria-label="活动时间线">
+          <li class="pr-timeline__item"><div class="pr-timeline__meta">10:42 · 系统</div><div class="pr-timeline__title">同步设计 token</div></li>
+          <li class="pr-timeline__item"><div class="pr-timeline__meta">10:48 · 审核</div><div class="pr-timeline__title">通过对比度检查</div></li>
+        </ol>
+      </section>
+
+      <section class="demo-section" aria-labelledby="overlays">
+        <h2 id="overlays">08 · Tabs, overlays &amp; menus</h2>
+        <div class="pr-tabs" role="tablist" aria-label="示例标签">
+          <button class="pr-tab" role="tab" aria-selected="true" type="button">概览</button>
+          <button class="pr-tab" role="tab" aria-selected="false" type="button">活动</button>
+          <button class="pr-tab" role="tab" aria-selected="false" type="button">设置</button>
+        </div>
+        <div class="demo-row">
+          <span class="pr-tooltip" data-tooltip="提示文字"><button class="pr-btn pr-btn--ghost pr-btn--sm" type="button">悬停 Tooltip</button></span>
+          <span class="pr-tooltip pr-tooltip--bottom" data-tooltip="底部提示"><button class="pr-btn pr-btn--ghost pr-btn--sm" type="button">底部 Tooltip</button></span>
+          <button class="pr-btn pr-btn--primary" id="modal-open" type="button">打开 Modal</button>
+        </div>
+        <div class="demo-dropdown-host">
+          <div class="pr-dropdown" id="demo-dropdown">
+            <button class="pr-icon-btn" type="button" aria-haspopup="menu" aria-expanded="true" aria-label="更多操作" id="dropdown-trigger"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg></button>
+            <div class="pr-dropdown__menu" role="menu">
+              <button class="pr-dropdown__item" type="button" role="menuitem">重命名</button>
+              <button class="pr-dropdown__item" type="button" role="menuitem">复制链接</button>
+              <div class="pr-dropdown__separator" role="separator"></div>
+              <button class="pr-dropdown__item pr-dropdown__item--danger" type="button" role="menuitem">删除</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-section" aria-labelledby="icons">
+        <h2 id="icons">09 · Icon subset · 91 icons</h2>
+        <div class="demo-icons">
+          <div class="demo-icon" title="house"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+  <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+</svg><span>house</span></div>
+          <div class="demo-icon" title="book-open"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg><span>book-open</span></div>
+          <div class="demo-icon" title="book"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+</svg><span>book</span></div>
+          <div class="demo-icon" title="library"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 6 4 14" />
+  <path d="M12 6v14" />
+  <path d="M8 8v12" />
+  <path d="M4 4v16" />
+</svg><span>library</span></div>
+          <div class="demo-icon" title="layout-grid"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" />
+</svg><span>layout-grid</span></div>
+          <div class="demo-icon" title="compass"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+</svg><span>compass</span></div>
+          <div class="demo-icon" title="clock"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg><span>clock</span></div>
+          <div class="demo-icon" title="calendar"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+</svg><span>calendar</span></div>
+          <div class="demo-icon" title="flame"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+</svg><span>flame</span></div>
+          <div class="demo-icon" title="map-pin"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg><span>map-pin</span></div>
+          <div class="demo-icon" title="user"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" />
+</svg><span>user</span></div>
+          <div class="demo-icon" title="settings"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />
+</svg><span>settings</span></div>
+          <div class="demo-icon" title="search"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m21 21-4.34-4.34" />
+  <circle cx="11" cy="11" r="8" />
+</svg><span>search</span></div>
+          <div class="demo-icon" title="bell"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+  <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+</svg><span>bell</span></div>
+          <div class="demo-icon" title="menu"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M4 5h16" />
+  <path d="M4 12h16" />
+  <path d="M4 19h16" />
+</svg><span>menu</span></div>
+          <div class="demo-icon" title="ellipsis"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="1" />
+  <circle cx="19" cy="12" r="1" />
+  <circle cx="5" cy="12" r="1" />
+</svg><span>ellipsis</span></div>
+          <div class="demo-icon" title="plus"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg><span>plus</span></div>
+          <div class="demo-icon" title="minus"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+</svg><span>minus</span></div>
+          <div class="demo-icon" title="check"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 6 9 17l-5-5" />
+</svg><span>check</span></div>
+          <div class="demo-icon" title="x"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M18 6 6 18" />
+  <path d="m6 6 12 12" />
+</svg><span>x</span></div>
+          <div class="demo-icon" title="chevron-down"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg><span>chevron-down</span></div>
+          <div class="demo-icon" title="chevron-up"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m18 15-6-6-6 6" />
+</svg><span>chevron-up</span></div>
+          <div class="demo-icon" title="chevron-left"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 18-6-6 6-6" />
+</svg><span>chevron-left</span></div>
+          <div class="demo-icon" title="chevron-right"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg><span>chevron-right</span></div>
+          <div class="demo-icon" title="arrow-left"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m12 19-7-7 7-7" />
+  <path d="M19 12H5" />
+</svg><span>arrow-left</span></div>
+          <div class="demo-icon" title="arrow-right"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg><span>arrow-right</span></div>
+          <div class="demo-icon" title="arrow-up"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m5 12 7-7 7 7" />
+  <path d="M12 19V5" />
+</svg><span>arrow-up</span></div>
+          <div class="demo-icon" title="arrow-down"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v14" />
+  <path d="m19 12-7 7-7-7" />
+</svg><span>arrow-down</span></div>
+          <div class="demo-icon" title="external-link"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 3h6v6" />
+  <path d="M10 14 21 3" />
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+</svg><span>external-link</span></div>
+          <div class="demo-icon" title="link"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" />
+  <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" />
+  <path d="m9 15 6-6" />
+</svg><span>link</span></div>
+          <div class="demo-icon" title="share-2"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="5" r="3" />
+  <circle cx="6" cy="12" r="3" />
+  <circle cx="18" cy="19" r="3" />
+  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+</svg><span>share-2</span></div>
+          <div class="demo-icon" title="copy"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+</svg><span>copy</span></div>
+          <div class="demo-icon" title="pencil"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+  <path d="m15 5 4 4" />
+</svg><span>pencil</span></div>
+          <div class="demo-icon" title="download"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 15V3" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+  <path d="m7 10 5 5 5-5" />
+</svg><span>download</span></div>
+          <div class="demo-icon" title="upload"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 3v12" />
+  <path d="m17 8-5-5-5 5" />
+  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+</svg><span>upload</span></div>
+          <div class="demo-icon" title="sliders-horizontal"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 5H3" />
+  <path d="M12 19H3" />
+  <path d="M14 3v4" />
+  <path d="M16 17v4" />
+  <path d="M21 12h-9" />
+  <path d="M21 19h-5" />
+  <path d="M21 5h-7" />
+  <path d="M8 10v4" />
+  <path d="M8 12H3" />
+</svg><span>sliders-horizontal</span></div>
+          <div class="demo-icon" title="refresh-cw"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg><span>refresh-cw</span></div>
+          <div class="demo-icon" title="rotate-ccw"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+  <path d="M3 3v5h5" />
+</svg><span>rotate-ccw</span></div>
+          <div class="demo-icon" title="eye"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+  <circle cx="12" cy="12" r="3" />
+</svg><span>eye</span></div>
+          <div class="demo-icon" title="eye-off"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49" />
+  <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+  <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+  <path d="m2 2 20 20" />
+</svg><span>eye-off</span></div>
+          <div class="demo-icon" title="lock"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+</svg><span>lock</span></div>
+          <div class="demo-icon" title="save"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" />
+  <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" />
+  <path d="M7 3v4a1 1 0 0 0 1 1h7" />
+</svg><span>save</span></div>
+          <div class="demo-icon" title="send"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" />
+  <path d="M20.7 3.3 9.34 14.66" />
+</svg><span>send</span></div>
+          <div class="demo-icon" title="image"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+  <circle cx="9" cy="9" r="2" />
+  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+</svg><span>image</span></div>
+          <div class="demo-icon" title="video"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" />
+  <rect x="2" y="6" width="14" height="12" rx="2" />
+</svg><span>video</span></div>
+          <div class="demo-icon" title="mic"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19v3" />
+  <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+  <rect x="9" y="2" width="6" height="13" rx="3" />
+</svg><span>mic</span></div>
+          <div class="demo-icon" title="headphones"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" />
+</svg><span>headphones</span></div>
+          <div class="demo-icon" title="play"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
+</svg><span>play</span></div>
+          <div class="demo-icon" title="pause"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="14" y="3" width="5" height="18" rx="1" />
+  <rect x="5" y="3" width="5" height="18" rx="1" />
+</svg><span>pause</span></div>
+          <div class="demo-icon" title="volume-2"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
+  <path d="M16 9a5 5 0 0 1 0 6" />
+  <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
+</svg><span>volume-2</span></div>
+          <div class="demo-icon" title="highlighter"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 11-6 6v3h9l3-3" />
+  <path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4" />
+</svg><span>highlighter</span></div>
+          <div class="demo-icon" title="pen-line"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 21h8" />
+  <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" />
+</svg><span>pen-line</span></div>
+          <div class="demo-icon" title="eraser"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21" />
+  <path d="m5.082 11.09 8.828 8.828" />
+</svg><span>eraser</span></div>
+          <div class="demo-icon" title="bookmark"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />
+</svg><span>bookmark</span></div>
+          <div class="demo-icon" title="notebook-pen"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4" />
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z" />
+</svg><span>notebook-pen</span></div>
+          <div class="demo-icon" title="graduation-cap"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" />
+  <path d="M22 10v6" />
+  <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" />
+</svg><span>graduation-cap</span></div>
+          <div class="demo-icon" title="file-text"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg><span>file-text</span></div>
+          <div class="demo-icon" title="folder"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+</svg><span>folder</span></div>
+          <div class="demo-icon" title="info"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />
+</svg><span>info</span></div>
+          <div class="demo-icon" title="circle-check"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m16 9-5.5 5.5L8 12" />
+</svg><span>circle-check</span></div>
+          <div class="demo-icon" title="circle-x"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="m15 9-6 6" />
+  <path d="m9 9 6 6" />
+</svg><span>circle-x</span></div>
+          <div class="demo-icon" title="loader-circle"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+</svg><span>loader-circle</span></div>
+          <div class="demo-icon" title="sparkles"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg><span>sparkles</span></div>
+          <div class="demo-icon" title="star"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />
+</svg><span>star</span></div>
+          <div class="demo-icon" title="heart"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" />
+</svg><span>heart</span></div>
+          <div class="demo-icon" title="lightbulb"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+  <path d="M9 18h6" />
+  <path d="M10 22h4" />
+</svg><span>lightbulb</span></div>
+          <div class="demo-icon" title="sun"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="4" />
+  <path d="M12 2v2" />
+  <path d="M12 20v2" />
+  <path d="m4.93 4.93 1.41 1.41" />
+  <path d="m17.66 17.66 1.41 1.41" />
+  <path d="M2 12h2" />
+  <path d="M20 12h2" />
+  <path d="m6.34 17.66-1.41 1.41" />
+  <path d="m19.07 4.93-1.41 1.41" />
+</svg><span>sun</span></div>
+          <div class="demo-icon" title="moon"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg><span>moon</span></div>
+          <div class="demo-icon" title="monitor"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="14" x="2" y="3" rx="2" />
+  <line x1="8" x2="16" y1="21" y2="21" />
+  <line x1="12" x2="12" y1="17" y2="21" />
+</svg><span>monitor</span></div>
+          <div class="demo-icon" title="smartphone"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="6" y="2" width="12" height="20" rx="2" ry="2" />
+  <path d="M12 18h.01" />
+</svg><span>smartphone</span></div>
+          <div class="demo-icon" title="panel-left"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />
+</svg><span>panel-left</span></div>
+          <div class="demo-icon" title="command"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3" />
+</svg><span>command</span></div>
+          <div class="demo-icon" title="keyboard"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M10 8h.01" />
+  <path d="M12 12h.01" />
+  <path d="M14 8h.01" />
+  <path d="M16 12h.01" />
+  <path d="M18 8h.01" />
+  <path d="M6 8h.01" />
+  <path d="M7 16h10" />
+  <path d="M8 12h.01" />
+  <rect width="20" height="16" x="2" y="4" rx="2" />
+</svg><span>keyboard</span></div>
+          <div class="demo-icon" title="globe"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</svg><span>globe</span></div>
+          <div class="demo-icon" title="code"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m16 18 6-6-6-6" />
+  <path d="m8 6-6 6 6 6" />
+</svg><span>code</span></div>
+          <div class="demo-icon" title="terminal"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 19h8" />
+  <path d="m4 17 6-6-6-6" />
+</svg><span>terminal</span></div>
+          <div class="demo-icon" title="database"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <ellipse cx="12" cy="5" rx="9" ry="3" />
+  <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+  <path d="M3 12a9 3 0 0 0 18 0" />
+</svg><span>database</span></div>
+          <div class="demo-icon" title="credit-card"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="20" height="14" x="2" y="5" rx="2" />
+  <line x1="2" x2="22" y1="10" y2="10" />
+  <path d="M6 14h2" />
+</svg><span>credit-card</span></div>
+          <div class="demo-icon" title="gift"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 7v14" />
+  <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+  <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" />
+  <rect x="3" y="7" width="18" height="4" rx="1" />
+</svg><span>gift</span></div>
+          <div class="demo-icon" title="mail"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />
+</svg><span>mail</span></div>
+          <div class="demo-icon" title="git-pull-request"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="18" r="3" />
+  <circle cx="6" cy="6" r="3" />
+  <path d="M13 6h3a2 2 0 0 1 2 2v7" />
+  <line x1="6" x2="6" y1="9" y2="21" />
+</svg><span>git-pull-request</span></div>
+          <div class="demo-icon" title="git-branch"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M15 6a9 9 0 0 0-9 9V3" />
+  <circle cx="18" cy="6" r="3" />
+  <circle cx="6" cy="18" r="3" />
+</svg><span>git-branch</span></div>
+          <div class="demo-icon" title="git-merge"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="18" cy="18" r="3" />
+  <circle cx="6" cy="6" r="3" />
+  <path d="M6 21V9a9 9 0 0 0 9 9" />
+</svg><span>git-merge</span></div>
+          <div class="demo-icon" title="git-commit-horizontal"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="3" />
+  <line x1="3" x2="9" y1="12" y2="12" />
+  <line x1="15" x2="21" y1="12" y2="12" />
+</svg><span>git-commit-horizontal</span></div>
+          <div class="demo-icon" title="bug"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20v-9" />
+  <path d="M14 7a4 4 0 0 1 4 4v3a6 6 0 0 1-12 0v-3a4 4 0 0 1 4-4z" />
+  <path d="M14.12 3.88 16 2" />
+  <path d="M21 21a4 4 0 0 0-3.81-4" />
+  <path d="M21 5a4 4 0 0 1-3.55 3.97" />
+  <path d="M22 13h-4" />
+  <path d="M3 21a4 4 0 0 1 3.81-4" />
+  <path d="M3 5a4 4 0 0 0 3.55 3.97" />
+  <path d="M6 13H2" />
+  <path d="m8 2 1.88 1.88" />
+  <path d="M9 7.13V6a3 3 0 1 1 6 0v1.13" />
+</svg><span>bug</span></div>
+          <div class="demo-icon" title="workflow"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="8" height="8" x="3" y="3" rx="2" />
+  <path d="M7 11v4a2 2 0 0 0 2 2h4" />
+  <rect width="8" height="8" x="13" y="13" rx="2" />
+</svg><span>workflow</span></div>
+          <div class="demo-icon" title="table-2"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 9h18" />
+  <path d="M9 3v18" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+</svg><span>table-2</span></div>
+          <div class="demo-icon" title="list-checks"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" />
+</svg><span>list-checks</span></div>
+          <div class="demo-icon" title="tag"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" />
+  <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" />
+</svg><span>tag</span></div>
+          <div class="demo-icon" title="shield-check"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" />
+</svg><span>shield-check</span></div>
+          <div class="demo-icon" title="message-square"><!-- @license lucide-static v1.94.0 - ISC -->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />
+</svg><span>message-square</span></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="pr-modal-overlay" id="demo-modal-overlay" hidden>
+      <div class="pr-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <h3 class="pr-modal__title" id="demo-modal-title">示例对话框</h3>
+        <p class="pr-modal__body">用于确认操作、展示表单或承载临时流程。按 Escape、点击遮罩或关闭按钮均可退出。</p>
+        <div class="pr-modal__actions">
+          <button class="pr-btn pr-btn--ghost" type="button" id="modal-cancel">取消</button>
+          <button class="pr-btn pr-btn--primary" type="button" id="modal-confirm">确认</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pr-toaster" role="status" aria-live="polite">
+      <div class="pr-toast">设置已保存</div>
+    </div>
+
+    <script>
+      const root = document.documentElement
+      const themeToggle = document.getElementById('theme-toggle')
+      const syncThemeLabel = () => {
+        const dark = root.classList.contains('dark')
+        themeToggle.setAttribute('aria-pressed', String(dark))
+        themeToggle.textContent = dark ? '切换浅色' : '切换深色'
+      }
+      themeToggle.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark')
+        root.dataset.theme = dark ? 'dark' : 'light'
+        syncThemeLabel()
+      })
+      syncThemeLabel()
+
+      const overlay = document.getElementById('demo-modal-overlay')
+      const openModal = document.getElementById('modal-open')
+      const closeModal = () => {
+        overlay.hidden = true
+        openModal.focus()
+      }
+      openModal.addEventListener('click', () => {
+        overlay.hidden = false
+        overlay.querySelector('.pr-modal__actions button')?.focus()
+      })
+      document.getElementById('modal-cancel').addEventListener('click', closeModal)
+      document.getElementById('modal-confirm').addEventListener('click', closeModal)
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) closeModal()
+      })
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !overlay.hidden) closeModal()
+      })
+
+      const tabs = [...document.querySelectorAll('[role="tab"]')]
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => {
+          tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)))
+        })
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+          event.preventDefault()
+          const direction = event.key === 'ArrowRight' ? 1 : -1
+          const next = tabs[(index + direction + tabs.length) % tabs.length]
+          next.focus()
+          next.click()
+        })
+      })
+
+      document.querySelectorAll('.pr-chip, .pr-segment, .pr-switch').forEach((control) => {
+        control.addEventListener('click', () => {
+          if (control.classList.contains('pr-switch')) {
+            control.setAttribute('aria-checked', control.getAttribute('aria-checked') === 'true' ? 'false' : 'true')
+            return
+          }
+          const selected = control.getAttribute('aria-pressed') === 'true'
+          const group = control.parentElement
+          if (control.classList.contains('pr-segment') && group) {
+            group.querySelectorAll('.pr-segment').forEach((item) => item.setAttribute('aria-pressed', 'false'))
+          }
+          control.setAttribute('aria-pressed', String(!selected))
+        })
+      })
+
+      const dropdown = document.getElementById('demo-dropdown')
+      const dropdownTrigger = document.getElementById('dropdown-trigger')
+      const dropdownMenu = dropdown.querySelector('.pr-dropdown__menu')
+      dropdownTrigger.addEventListener('click', () => {
+        const expanded = dropdownTrigger.getAttribute('aria-expanded') === 'true'
+        dropdownTrigger.setAttribute('aria-expanded', String(!expanded))
+        dropdownMenu.hidden = expanded
+      })
+      document.addEventListener('pointerdown', (event) => {
+        if (!dropdown.contains(event.target)) {
+          dropdownTrigger.setAttribute('aria-expanded', 'false')
+          dropdownMenu.hidden = true
+        }
+      })
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          dropdownTrigger.setAttribute('aria-expanded', 'false')
+          dropdownMenu.hidden = true
+        }
+      })
+    </script>
+  </body>
+</html>

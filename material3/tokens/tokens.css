@@ -1,0 +1,429 @@
+/* ==========================================================================
+   Material 3 — Reusable Design Tokens
+   --------------------------------------------------------------------------
+   Usage:
+     <html>                 light theme
+     <html class="dark">    dark theme
+
+   These are static Web reference mappings derived from the Material 3
+   color-role, shape, elevation, typography, spacing and motion systems.
+   Dynamic color can be generated from a source color, but this asset ships a
+   complete, deterministic baseline palette around seed #6750a4.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* M3 color roles — light */
+  --m3-primary: #6750a4;
+  --m3-on-primary: #ffffff;
+  --m3-primary-container: #eaddff;
+  --m3-on-primary-container: #4f378b;
+  --m3-secondary: #625b71;
+  --m3-on-secondary: #ffffff;
+  --m3-secondary-container: #e8def8;
+  --m3-on-secondary-container: #4a4458;
+  --m3-tertiary: #7d5260;
+  --m3-on-tertiary: #ffffff;
+  --m3-tertiary-container: #ffd8e4;
+  --m3-on-tertiary-container: #633b48;
+  --m3-error: #b3261e;
+  --m3-on-error: #ffffff;
+  --m3-error-container: #f9dedc;
+  --m3-on-error-container: #410e0b;
+  --m3-background: #fef7ff;
+  --m3-on-background: #1d1b20;
+  --m3-surface: #fef7ff;
+  --m3-on-surface: #1d1b20;
+  --m3-surface-variant: #e7e0ec;
+  --m3-on-surface-variant: #49454f;
+  --m3-surface-container-lowest: #ffffff;
+  --m3-surface-container-low: #f7f2fa;
+  --m3-surface-container: #f3edf7;
+  --m3-surface-container-high: #ece6f0;
+  --m3-surface-container-highest: #e6e0e9;
+  --m3-inverse-surface: #322f35;
+  --m3-inverse-on-surface: #f5eff7;
+  --m3-inverse-primary: #d0bcff;
+  --m3-outline: #79747e;
+  --m3-outline-variant: #cac4d0;
+  --m3-scrim: #000000;
+  --m3-shadow: #000000;
+  --m3-surface-tint: #6750a4;
+
+  /* Semantic aliases consumed by reusable elements */
+  --color-bg: var(--m3-background);
+  --color-surface: var(--m3-surface);
+  --color-surface-alt: var(--m3-surface-container-low);
+  --color-surface-raised: var(--m3-surface-container);
+  --color-surface-sunken: var(--m3-surface-container-low);
+  --color-surface-inverse: var(--m3-inverse-surface);
+  --color-overlay: rgba(0, 0, 0, 0.4);
+
+  --color-text: var(--m3-on-surface);
+  --color-text-secondary: var(--m3-on-surface-variant);
+  --color-text-muted: var(--m3-outline);
+  --color-text-subtle: var(--m3-outline);
+  --color-text-disabled: rgba(29, 27, 32, 0.38);
+  --color-text-inverse: var(--m3-inverse-on-surface);
+  --color-text-on-accent: var(--m3-on-primary);
+
+  --color-border: var(--m3-outline);
+  --color-border-subtle: var(--m3-outline-variant);
+  --color-border-hover: #605d66;
+  --color-border-strong: #49454f;
+  --color-border-selected: var(--m3-primary);
+  --color-border-disabled: rgba(29, 27, 32, 0.12);
+
+  --color-primary: var(--m3-primary);
+  --color-primary-hover: #7a62b8;
+  --color-primary-pressed: #5b458f;
+  --color-primary-selected: var(--m3-primary);
+  --color-primary-soft: var(--m3-primary-container);
+  --color-primary-soft-hover: #ddd0f7;
+  --color-primary-foreground: var(--m3-primary);
+  --color-primary-on: var(--m3-on-primary);
+
+  --color-accent: var(--m3-tertiary);
+  --color-accent-hover: #6b4350;
+  --color-accent-soft: var(--m3-tertiary-container);
+  --color-accent-foreground: var(--m3-on-tertiary);
+
+  /* Status extensions: not official M3 roles, but reusable state semantics */
+  --color-success: #146c2e;
+  --color-success-hover: #0f5a25;
+  --color-success-foreground: #146c2e;
+  --color-success-soft: #d9f5df;
+  --color-success-border: #8fd39c;
+  --color-warning: #7a5900;
+  --color-warning-hover: #644900;
+  --color-warning-foreground: #7a5900;
+  --color-warning-soft: #ffefc2;
+  --color-warning-border: #e1c36c;
+  --color-error: var(--m3-error);
+  --color-error-hover: #9b211a;
+  --color-error-foreground: var(--m3-error);
+  --color-error-soft: var(--m3-error-container);
+  --color-error-border: #e6a7a3;
+  --color-info: var(--m3-secondary);
+  --color-info-soft: var(--m3-secondary-container);
+
+  --color-focus: var(--m3-primary);
+  --color-focus-inner: var(--m3-surface);
+  --color-focus-brand: var(--m3-primary);
+  --color-selection: var(--m3-primary-container);
+
+  /* State layer opacities */
+  --m3-state-hover: 0.08;
+  --m3-state-focus: 0.10;
+  --m3-state-pressed: 0.12;
+  --m3-state-dragged: 0.16;
+  --m3-disabled-container: 0.12;
+  --m3-disabled-content: 0.38;
+  --ds-state-hover: rgba(29, 27, 32, 0.08);
+  --ds-state-pressed: rgba(29, 27, 32, 0.12);
+  --ds-state-selected: rgba(103, 80, 164, 0.12);
+  --ds-ripple: rgba(29, 27, 32, 0.10);
+
+  /* Typography */
+  --font-sans:
+    "Roboto Flex", "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    system-ui, -apple-system, sans-serif;
+  --font-display:
+    "Roboto Flex", "Roboto", "Noto Sans SC", "PingFang SC", "Microsoft YaHei",
+    system-ui, -apple-system, sans-serif;
+  --font-numeric:
+    "Roboto Flex", "Roboto", system-ui, sans-serif;
+  --font-mono:
+    "Roboto Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --text-label-sm: 11px;
+  --leading-label-sm: 16px;
+  --text-label-md: 12px;
+  --leading-label-md: 16px;
+  --text-label-lg: 14px;
+  --leading-label-lg: 20px;
+  --text-body-sm: 12px;
+  --leading-body-sm: 16px;
+  --text-body-md: 14px;
+  --leading-body-md: 20px;
+  --text-body-lg: 16px;
+  --leading-body-lg: 24px;
+  --text-title-sm: 14px;
+  --leading-title-sm: 20px;
+  --text-title-md: 16px;
+  --leading-title-md: 24px;
+  --text-title-lg: 22px;
+  --leading-title-lg: 28px;
+  --text-headline-sm: 24px;
+  --leading-headline-sm: 32px;
+  --text-headline-md: 28px;
+  --leading-headline-md: 36px;
+  --text-headline-lg: 32px;
+  --leading-headline-lg: 40px;
+  --text-display-sm: 36px;
+  --leading-display-sm: 44px;
+  --text-display-md: 45px;
+  --leading-display-md: 52px;
+  --text-display-lg: 57px;
+  --leading-display-lg: 64px;
+
+  --text-xs: var(--text-label-sm);
+  --text-sm: var(--text-body-sm);
+  --text-base: var(--text-body-md);
+  --text-md: var(--text-body-lg);
+  --text-lg: var(--text-title-lg);
+  --text-xl: var(--text-headline-sm);
+  --text-2xl: var(--text-headline-md);
+  --text-3xl: var(--text-headline-lg);
+  --text-4xl: var(--text-display-sm);
+  --text-5xl: var(--text-display-md);
+
+  --leading-xs: var(--leading-label-sm);
+  --leading-sm: var(--leading-body-sm);
+  --leading-base: var(--leading-body-md);
+  --leading-md: var(--leading-body-lg);
+  --leading-lg: var(--leading-title-lg);
+  --leading-xl: var(--leading-headline-sm);
+  --leading-2xl: var(--leading-headline-md);
+  --leading-3xl: var(--leading-headline-lg);
+  --leading-4xl: var(--leading-display-sm);
+  --leading-5xl: var(--leading-display-md);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Spacing — 4px base unit, with 2px and 6px fine steps */
+  --space-0: 0;
+  --space-0-5: 2px;
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+
+  /* Shape scale */
+  --m3-shape-extra-small: 4px;
+  --m3-shape-small: 8px;
+  --m3-shape-medium: 12px;
+  --m3-shape-large: 16px;
+  --m3-shape-extra-large: 28px;
+  --m3-shape-full: 9999px;
+  --radius-none: 0;
+  --radius-xs: var(--m3-shape-extra-small);
+  --radius-sm: var(--m3-shape-small);
+  --radius-md: var(--m3-shape-medium);
+  --radius-lg: var(--m3-shape-large);
+  --radius-xl: 20px;
+  --radius-2xl: var(--m3-shape-extra-large);
+  --radius-3xl: 32px;
+  --radius-full: var(--m3-shape-full);
+
+  /* Elevation */
+  --m3-elevation-0: none;
+  --m3-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.30), 0 1px 3px 1px rgba(0, 0, 0, 0.15);
+  --m3-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.30), 0 2px 6px 2px rgba(0, 0, 0, 0.15);
+  --m3-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.30);
+  --m3-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.15), 0 2px 3px rgba(0, 0, 0, 0.30);
+  --m3-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.15), 0 4px 4px rgba(0, 0, 0, 0.30);
+  --shadow-sm: var(--m3-elevation-1);
+  --shadow-md: var(--m3-elevation-2);
+  --shadow-lg: var(--m3-elevation-3);
+  --shadow-xl: var(--m3-elevation-4);
+
+  /* Motion */
+  --m3-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --m3-ease-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --m3-ease-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --m3-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --m3-ease-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --m3-ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ds-ease: var(--m3-ease-standard);
+  --ds-ease-out: var(--m3-ease-emphasized-decelerate);
+  --ds-ease-in: var(--m3-ease-emphasized-accelerate);
+
+  --duration-short-1: 50ms;
+  --duration-short-2: 100ms;
+  --duration-short-3: 150ms;
+  --duration-short-4: 200ms;
+  --duration-medium-1: 250ms;
+  --duration-medium-2: 300ms;
+  --duration-medium-3: 350ms;
+  --duration-medium-4: 400ms;
+  --duration-long-1: 450ms;
+  --duration-long-2: 500ms;
+  --duration-long-3: 550ms;
+  --duration-long-4: 600ms;
+  --duration-extra-long-1: 700ms;
+  --duration-extra-long-2: 800ms;
+  --duration-extra-long-3: 900ms;
+  --duration-extra-long-4: 1000ms;
+  --duration-fast: var(--duration-short-3);
+  --duration-normal: var(--duration-medium-2);
+  --duration-slow: var(--duration-long-2);
+
+  /* Component geometry and interaction tokens */
+  --ds-control-height: 40px;
+  --m3-control-height: 40px;
+  --m3-control-height-sm: 32px;
+  --m3-control-height-lg: 56px;
+  --ds-control-padding-x: 24px;
+  --ds-row-height: 48px;
+  --ds-hit-target: 48px;
+  --m3-touch-target: 48px;
+  --m3-dialog-width: 360px;
+  --m3-dialog-wide: 640px;
+  --m3-rail-width: 80px;
+  --m3-rail-expanded: 256px;
+  --m3-sheet-max: 640px;
+  --ds-focus-width: 3px;
+  --ds-border-width: 1px;
+  --ds-outline-offset: 2px;
+  --ds-dialog-width: var(--m3-dialog-width);
+  --ds-dialog-wide: var(--m3-dialog-wide);
+  --ds-sidebar-width: 256px;
+  --ds-toolbar-height: 48px;
+}
+
+.dark {
+  color-scheme: dark;
+
+  /* M3 color roles — dark */
+  --m3-primary: #d0bcff;
+  --m3-on-primary: #381e72;
+  --m3-primary-container: #4f378b;
+  --m3-on-primary-container: #eaddff;
+  --m3-secondary: #ccc2dc;
+  --m3-on-secondary: #332d41;
+  --m3-secondary-container: #4a4458;
+  --m3-on-secondary-container: #e8def8;
+  --m3-tertiary: #efb8c8;
+  --m3-on-tertiary: #492532;
+  --m3-tertiary-container: #633b48;
+  --m3-on-tertiary-container: #ffd8e4;
+  --m3-error: #f2b8b5;
+  --m3-on-error: #601410;
+  --m3-error-container: #8c1d18;
+  --m3-on-error-container: #f9dedc;
+  --m3-background: #141218;
+  --m3-on-background: #e6e0e9;
+  --m3-surface: #141218;
+  --m3-on-surface: #e6e0e9;
+  --m3-surface-variant: #49454f;
+  --m3-on-surface-variant: #cac4d0;
+  --m3-surface-container-lowest: #0f0d13;
+  --m3-surface-container-low: #1d1b20;
+  --m3-surface-container: #211f26;
+  --m3-surface-container-high: #2b2930;
+  --m3-surface-container-highest: #36343b;
+  --m3-inverse-surface: #e6e0e9;
+  --m3-inverse-on-surface: #322f35;
+  --m3-inverse-primary: #6750a4;
+  --m3-outline: #938f99;
+  --m3-outline-variant: #49454f;
+  --m3-scrim: #000000;
+  --m3-shadow: #000000;
+  --m3-surface-tint: #d0bcff;
+
+  --color-bg: var(--m3-background);
+  --color-surface: var(--m3-surface);
+  --color-surface-alt: var(--m3-surface-container-low);
+  --color-surface-raised: var(--m3-surface-container-high);
+  --color-surface-sunken: var(--m3-surface-container-lowest);
+  --color-surface-inverse: var(--m3-inverse-surface);
+  --color-overlay: rgba(0, 0, 0, 0.56);
+
+  --color-text: var(--m3-on-surface);
+  --color-text-secondary: var(--m3-on-surface-variant);
+  --color-text-muted: var(--m3-outline);
+  --color-text-subtle: var(--m3-outline);
+  --color-text-disabled: rgba(230, 224, 233, 0.38);
+  --color-text-inverse: var(--m3-inverse-on-surface);
+  --color-text-on-accent: var(--m3-on-primary);
+
+  --color-border: var(--m3-outline);
+  --color-border-subtle: var(--m3-outline-variant);
+  --color-border-hover: #a9a5af;
+  --color-border-strong: #cac4d0;
+  --color-border-selected: var(--m3-primary);
+  --color-border-disabled: rgba(230, 224, 233, 0.12);
+
+  --color-primary: var(--m3-primary);
+  --color-primary-hover: #ddceff;
+  --color-primary-pressed: #bda7ee;
+  --color-primary-selected: var(--m3-primary);
+  --color-primary-soft: var(--m3-primary-container);
+  --color-primary-soft-hover: #5d449d;
+  --color-primary-foreground: var(--m3-primary);
+  --color-primary-on: var(--m3-on-primary);
+
+  --color-accent: var(--m3-tertiary);
+  --color-accent-hover: #f7c9d7;
+  --color-accent-soft: var(--m3-tertiary-container);
+  --color-accent-foreground: var(--m3-on-tertiary);
+
+  --color-success: #6dd58c;
+  --color-success-hover: #84e1a0;
+  --color-success-foreground: #6dd58c;
+  --color-success-soft: #103d20;
+  --color-success-border: #2c7a46;
+  --color-warning: #f7bd48;
+  --color-warning-hover: #ffd178;
+  --color-warning-foreground: #f7bd48;
+  --color-warning-soft: #422f00;
+  --color-warning-border: #8f6c14;
+  --color-error: var(--m3-error);
+  --color-error-hover: #ffcecb;
+  --color-error-foreground: var(--m3-error);
+  --color-error-soft: var(--m3-error-container);
+  --color-error-border: #9f3f39;
+  --color-info: var(--m3-secondary);
+  --color-info-soft: var(--m3-secondary-container);
+
+  --color-focus: var(--m3-primary);
+  --color-focus-inner: var(--m3-surface);
+  --color-focus-brand: var(--m3-primary);
+  --color-selection: var(--m3-primary-container);
+
+  --ds-state-hover: rgba(230, 224, 233, 0.08);
+  --ds-state-pressed: rgba(230, 224, 233, 0.12);
+  --ds-state-selected: rgba(208, 188, 255, 0.12);
+  --ds-ripple: rgba(230, 224, 233, 0.10);
+
+  --m3-elevation-0: none;
+  --m3-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.42), 0 1px 3px 1px rgba(0, 0, 0, 0.24);
+  --m3-elevation-2: 0 1px 2px rgba(0, 0, 0, 0.42), 0 2px 6px 2px rgba(0, 0, 0, 0.24);
+  --m3-elevation-3: 0 4px 8px 3px rgba(0, 0, 0, 0.24), 0 1px 3px rgba(0, 0, 0, 0.42);
+  --m3-elevation-4: 0 6px 10px 4px rgba(0, 0, 0, 0.24), 0 2px 3px rgba(0, 0, 0, 0.42);
+  --m3-elevation-5: 0 8px 12px 6px rgba(0, 0, 0, 0.24), 0 4px 4px rgba(0, 0, 0, 0.42);
+  --shadow-sm: var(--m3-elevation-1);
+  --shadow-md: var(--m3-elevation-2);
+  --shadow-lg: var(--m3-elevation-3);
+  --shadow-xl: var(--m3-elevation-4);
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: #49454f;
+    --color-border-subtle: #79747e;
+    --ds-focus-width: 4px;
+  }
+
+  .dark {
+    --color-border: #e6e0e9;
+    --color-border-subtle: #cac4d0;
+  }
+}

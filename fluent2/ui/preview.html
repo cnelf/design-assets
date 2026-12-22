@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fluent 2 Design System — Preview</title>
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="elements.css" />
+    <style>
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      body { padding-bottom: 64px; }
+      .demo-shell { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 32px; }
+      .demo-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--color-border-subtle); }
+      .demo-kicker { margin-bottom: 6px; color: var(--color-primary-foreground); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+      .demo-title { font-size: 32px; line-height: 40px; letter-spacing: -.02em; }
+      .demo-sub { max-width: 640px; margin-top: 6px; color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
+      .demo-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+      .demo-main { display: flex; flex-direction: column; gap: 36px; }
+      .demo-section { display: flex; flex-direction: column; gap: 14px; }
+      .demo-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .demo-section__head h2 { font-size: 16px; line-height: 22px; }
+      .demo-section__head span { color: var(--color-text-muted); font-size: 12px; line-height: 16px; }
+      .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 8px; }
+      .demo-swatch { overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-surface); }
+      .demo-swatch__chip { height: 40px; border-bottom: 1px solid var(--color-border-subtle); }
+      .demo-swatch__meta { padding: 7px 9px; color: var(--color-text-muted); font-size: 11px; line-height: 15px; }
+      .demo-swatch__meta strong { display: block; color: var(--color-text); font-size: 12px; }
+      .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; align-items: start; }
+      .demo-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .demo-width { width: 100%; }
+      .demo-menu-host { position: relative; min-height: 176px; }
+      .demo-table { margin-top: 2px; }
+      .demo-avatar-cell { display: inline-flex; align-items: center; gap: 8px; }
+      .demo-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+      .demo-icon { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 8px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-surface); color: var(--color-text-secondary); font-size: 11px; line-height: 15px; }
+      .demo-icon svg { flex: 0 0 auto; color: var(--color-text); }
+      .demo-icon img { flex: 0 0 auto; width: 18px; height: 18px; color: var(--color-text); }
+      html.dark .demo-icon img { filter: invert(0.88) sepia(0.04) saturate(0.5) hue-rotate(180deg); }
+      .demo-icon span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .demo-toast-static .fl-toaster { position: static; align-items: flex-start; }
+      .demo-note { color: var(--color-text-muted); font-size: 12px; line-height: 16px; }
+      .demo-code { padding: 2px 6px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--color-surface-sunken); font-family: var(--font-mono); font-size: 12px; }
+      .demo-dropdown-preview .fl-dropdown__menu { display: block; }
+      .demo-modal-host { display: flex; gap: 8px; flex-wrap: wrap; }
+      @media (max-width: 720px) {
+        .demo-shell { padding: 20px 16px 64px; }
+        .demo-form-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-shell">
+      <header class="demo-header">
+        <div>
+          <div class="demo-kicker">Fluent 2 Design System</div>
+          <h1 class="demo-title">精密、克制的桌面级界面语言</h1>
+          <p class="demo-sub">14px 基准、4px 控件圆角、清晰表面阶梯与双环焦点。包含 tokens、通用元素、27 个 React 组件和 107 个图标。</p>
+        </div>
+        <div class="demo-toolbar">
+          <button class="fl-btn fl-btn--secondary fl-btn--sm" id="density-toggle" type="button" aria-pressed="false">切换紧凑密度</button>
+          <button class="fl-btn fl-btn--secondary fl-btn--sm" id="dark-toggle" type="button" aria-pressed="false">切换深色</button>
+        </div>
+      </header>
+
+      <main class="demo-main">
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>语义色 Semantic colors</h2>
+            <span>--color-* · light / dark</span>
+          </div>
+          <div class="demo-swatches">
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-bg)"></div><div class="demo-swatch__meta"><strong>bg</strong>--color-bg</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-surface)"></div><div class="demo-swatch__meta"><strong>surface</strong>--color-surface</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-surface-alt)"></div><div class="demo-swatch__meta"><strong>surface-alt</strong>--color-surface-alt</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-text)"></div><div class="demo-swatch__meta"><strong>text</strong>--color-text</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-text-secondary)"></div><div class="demo-swatch__meta"><strong>text-secondary</strong>--color-text-secondary</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-border)"></div><div class="demo-swatch__meta"><strong>border</strong>--color-border</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-primary)"></div><div class="demo-swatch__meta"><strong>primary</strong>--color-primary</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-primary-soft)"></div><div class="demo-swatch__meta"><strong>primary-soft</strong>--color-primary-soft</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-success)"></div><div class="demo-swatch__meta"><strong>success</strong>--color-success</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-warning)"></div><div class="demo-swatch__meta"><strong>warning</strong>--color-warning</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-error)"></div><div class="demo-swatch__meta"><strong>error</strong>--color-error</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--color-info-soft)"></div><div class="demo-swatch__meta"><strong>info-soft</strong>--color-info-soft</div></div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>按钮、图标按钮与标签 Actions</h2>
+            <span>Button · IconButton · Chip · Tag</span>
+          </div>
+          <div class="demo-row">
+            <button class="fl-btn fl-btn--primary" type="button">主要操作</button>
+            <button class="fl-btn fl-btn--secondary" type="button">次要操作</button>
+            <button class="fl-btn fl-btn--subtle" type="button">轻操作</button>
+            <button class="fl-btn fl-btn--danger" type="button">删除</button>
+            <button class="fl-btn fl-btn--secondary fl-btn--sm" type="button">小尺寸</button>
+            <button class="fl-btn fl-btn--secondary fl-btn--lg" type="button">大尺寸</button>
+            <button class="fl-btn fl-btn--primary" type="button" disabled>禁用</button>
+          </div>
+          <div class="demo-row">
+            <button class="fl-icon-btn" type="button" aria-label="搜索" title="搜索">
+              <svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+            </button>
+            <button class="fl-icon-btn" type="button" aria-label="添加" title="添加">
+              <svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+            </button>
+            <button class="fl-icon-btn fl-icon-btn--lg" type="button" aria-label="设置" title="设置" aria-expanded="true">
+              <svg class="fl-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /></svg>
+            </button>
+            <span class="fl-divider fl-divider--vertical"></span>
+            <button class="fl-chip" type="button" aria-pressed="true">全部</button>
+            <button class="fl-chip" type="button" aria-pressed="false">进行中</button>
+            <button class="fl-chip" type="button" aria-pressed="false">已归档</button>
+          </div>
+          <div class="demo-row">
+            <span class="fl-tag fl-tag--neutral">普通</span>
+            <span class="fl-tag fl-tag--accent">强调</span>
+            <span class="fl-tag fl-tag--success">已完成</span>
+            <span class="fl-tag fl-tag--warning">需关注</span>
+            <span class="fl-tag fl-tag--danger">失败</span>
+            <span class="fl-tag fl-tag--info">同步中</span>
+            <a class="fl-link" href="#icons">文字链接</a>
+            <span class="fl-hint">辅助说明文字</span>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>表单 Forms</h2>
+            <span>Field · Input · Select · Textarea · SearchField</span>
+          </div>
+          <div class="demo-form-grid">
+            <div class="fl-field">
+              <label class="fl-field__label" for="demo-name">项目名称 <small>可选</small></label>
+              <input class="fl-input" id="demo-name" placeholder="输入项目名称" />
+              <p class="fl-field__hint" id="demo-name-hint">显示在项目列表与搜索结果中</p>
+            </div>
+            <div class="fl-field">
+              <label class="fl-field__label" for="demo-email">通知邮箱</label>
+              <input class="fl-input" id="demo-email" value="invalid-email" aria-invalid="true" aria-describedby="demo-email-error" />
+              <p class="fl-field__error" id="demo-email-error" role="alert">请输入有效的邮箱地址</p>
+            </div>
+            <div class="fl-field">
+              <label class="fl-field__label" for="demo-role">环境角色</label>
+              <span class="fl-select-wrap">
+                <select class="fl-select" id="demo-role">
+                  <option>开发环境</option>
+                  <option>预发布环境</option>
+                  <option>生产环境</option>
+                </select>
+                <svg class="fl-icon fl-select__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </div>
+            <div class="fl-field">
+              <label class="fl-field__label" for="demo-note">备注</label>
+              <textarea class="fl-textarea" id="demo-note" placeholder="补充部署说明…"></textarea>
+            </div>
+            <div class="fl-field">
+              <label class="fl-field__label" for="demo-search">搜索</label>
+              <div class="fl-search">
+                <svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                <input id="demo-search" type="search" placeholder="搜索工作区…" aria-label="搜索工作区" />
+              </div>
+            </div>
+            <div class="fl-field">
+              <span class="fl-field__label">开关与复选</span>
+              <div class="demo-row">
+                <button class="fl-switch" id="demo-switch" role="switch" aria-checked="true" aria-label="启用自动部署" type="button"></button>
+                <label class="fl-checkbox"><input class="fl-checkbox__input" type="checkbox" checked /><span class="fl-checkbox__box"><svg class="fl-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span class="fl-checkbox__label">记住此选择</span></label>
+              </div>
+              <p class="fl-field__hint">触控设备自动提升到 44px 目标高度</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>面板、命令条与表格 Surfaces</h2>
+            <span>Panel · CommandBar · Table</span>
+          </div>
+          <div class="demo-grid">
+            <section class="fl-panel">
+              <div class="fl-panel__title"><h2>工作区状态</h2><span>刚刚更新</span></div>
+              <div class="demo-row" style="justify-content: space-between">
+                <div class="demo-avatar-cell">
+                  <span class="fl-avatar">FL</span>
+                  <div>
+                    <strong style="display: block; font-size: 14px">构建任务</strong>
+                    <span class="fl-hint">12 个步骤 · 已完成 8 个</span>
+                  </div>
+                </div>
+                <span class="fl-tag fl-tag--success">运行中</span>
+              </div>
+              <div class="fl-progress" style="margin-top: 16px">
+                <div class="fl-progress__track" role="progressbar" aria-label="构建进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><div class="fl-progress__bar" style="width: 64%"></div></div>
+                <span class="fl-progress__value">64%</span>
+              </div>
+              <div class="fl-panel__cta">
+                <button class="fl-btn fl-btn--primary fl-btn--sm" type="button">查看详情</button>
+                <button class="fl-btn fl-btn--subtle fl-btn--sm" type="button">稍后处理</button>
+                <span class="fl-spinner" role="status" aria-label="后台同步中"></span>
+              </div>
+            </section>
+            <section class="fl-panel fl-panel--quiet">
+              <div class="fl-panel__title"><h2>加载骨架</h2><span>Skeleton</span></div>
+              <div class="fl-stack">
+                <div class="fl-skel fl-skel--title"></div>
+                <div class="fl-skel"></div>
+                <div class="fl-skel" style="width: 72%"></div>
+                <div class="fl-row">
+                  <span class="fl-avatar fl-avatar--sm">AB</span>
+                  <span class="fl-avatar">CD</span>
+                  <span class="fl-avatar fl-avatar--lg">EF</span>
+                  <span class="fl-spinner fl-spinner--lg" role="status" aria-label="加载中"></span>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="fl-commandbar" role="toolbar" aria-label="项目命令" aria-orientation="horizontal">
+            <div class="fl-commandbar__group">
+              <button class="fl-commandbar__item" type="button" aria-pressed="false"><svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>新建</button>
+              <button class="fl-commandbar__item" type="button" aria-pressed="true"><svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>已选择</button>
+              <button class="fl-commandbar__item" type="button" aria-pressed="false"><svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /><path d="M12 15V3" /></svg>导出</button>
+            </div>
+            <span class="fl-commandbar__divider" role="separator"></span>
+            <div class="fl-commandbar__group">
+              <button class="fl-commandbar__item" type="button"><svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7" /><path d="M4 10V3" /><path d="M12 21v-9" /><path d="M12 8V3" /><path d="M20 21v-5" /><path d="M20 12V3" /><path d="M1 14h6" /><path d="M9 8h6" /><path d="M17 16h6" /></svg>筛选</button>
+              <button class="fl-commandbar__item" type="button" disabled><svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18" /><path d="M8 6V4h8v2" /><path d="M19 6l-1 14H6L5 6" /></svg>删除</button>
+            </div>
+          </div>
+          <div class="fl-table-wrap demo-table">
+            <table class="fl-table">
+              <caption class="fl-table__caption">最近部署</caption>
+              <thead>
+                <tr><th scope="col">环境</th><th scope="col">分支</th><th scope="col">状态</th><th scope="col" class="fl-table__align--right">耗时</th></tr>
+              </thead>
+              <tbody>
+                <tr aria-selected="true"><td>Production</td><td><code class="demo-code">main</code></td><td><span class="fl-tag fl-tag--success">成功</span></td><td class="fl-table__align--right fl-num">48s</td></tr>
+                <tr><td>Preview</td><td><code class="demo-code">feat/ui-density</code></td><td><span class="fl-tag fl-tag--accent">构建中</span></td><td class="fl-table__align--right fl-num">31s</td></tr>
+                <tr><td>Staging</td><td><code class="demo-code">release/2.4</code></td><td><span class="fl-tag fl-tag--warning">需检查</span></td><td class="fl-table__align--right fl-num">52s</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>标签页、提示与菜单 Navigation &amp; menus</h2>
+            <span>Tabs · Tooltip · Dropdown · Banner</span>
+          </div>
+          <div class="fl-tabs" role="tablist" aria-label="示例标签页">
+            <button class="fl-tab" role="tab" aria-selected="true" tabindex="0" type="button">概览</button>
+            <button class="fl-tab" role="tab" aria-selected="false" tabindex="-1" type="button">活动</button>
+            <button class="fl-tab" role="tab" aria-selected="false" tabindex="-1" type="button">设置</button>
+            <button class="fl-tab" role="tab" aria-selected="false" tabindex="-1" type="button" disabled>审计</button>
+          </div>
+          <div class="demo-row">
+            <span class="fl-tooltip fl-tooltip--bottom" data-tooltip="底部提示信息">
+              <button class="fl-btn fl-btn--secondary fl-btn--sm" type="button">悬停查看 Tooltip</button>
+            </span>
+            <div class="demo-menu-host">
+              <div class="fl-dropdown">
+                <button class="fl-icon-btn" id="menu-trigger" type="button" aria-label="更多操作" title="更多操作" aria-haspopup="menu" aria-expanded="false" aria-controls="demo-menu">
+                  <svg class="fl-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+                </button>
+                <div class="fl-dropdown__menu" id="demo-menu" role="menu" hidden>
+                  <button class="fl-dropdown__item" role="menuitem" type="button">重命名</button>
+                  <button class="fl-dropdown__item" role="menuitem" type="button">复制链接</button>
+                  <div class="fl-dropdown__separator" role="separator"></div>
+                  <button class="fl-dropdown__item fl-dropdown__item--danger" role="menuitem" type="button">删除</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fl-banner fl-banner--info" role="status"><div class="fl-banner__body"><strong>提示</strong>新的密度 token 已生效，可在工具栏切换紧凑模式。</div></div>
+          <div class="fl-banner fl-banner--error" role="alert"><div class="fl-banner__body"><strong>连接失败</strong>请检查网络后重试，当前内容不会被丢失。</div></div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>空状态与浮层 Empty state &amp; overlays</h2>
+            <span>Modal · ConfirmDialog · Toast · EmptyState</span>
+          </div>
+          <div class="demo-grid">
+            <div class="fl-panel">
+              <div class="fl-empty">
+                <span class="fl-empty__icon">
+                  <svg class="fl-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /><path d="M3 5a2 2 0 0 1 2-2h4a4 4 0 0 1 3 1.5A4 4 0 0 1 15 3h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4a3 3 0 0 0-3 2 3 3 0 0 0-3-2H5a2 2 0 0 1-2-2z" /></svg>
+                </span>
+                <h2 class="fl-empty__title">还没有项目</h2>
+                <p class="fl-empty__body">创建第一个工作区，或从模板导入一个结构。</p>
+                <button class="fl-empty__cta" type="button">新建项目</button>
+              </div>
+            </div>
+            <div class="demo-toast-static">
+              <div class="fl-toaster" role="status" aria-live="polite">
+                <div class="fl-toast fl-toast--success">已保存修改</div>
+                <div class="fl-toast fl-toast--info">正在同步 3 个文件</div>
+              </div>
+              <div class="demo-modal-host" style="margin-top: 16px">
+                <button class="fl-btn fl-btn--primary" id="open-modal" type="button">打开弹窗</button>
+                <button class="fl-btn fl-btn--secondary" id="open-confirm" type="button">打开确认框</button>
+              </div>
+              <p class="demo-note" style="margin-top: 12px">弹窗支持遮罩点击、Escape、Tab 焦点循环和关闭后焦点恢复。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section" id="icons">
+          <div class="demo-section__head">
+            <h2>图标 Icons</h2>
+            <span>107 个 Lucide 子集 · stroke 1.75</span>
+          </div>
+          <div class="demo-icons">
+            <noscript>启用 JavaScript 查看 107 个 Lucide 图标；图标源文件位于 icons/svg/。</noscript>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="fl-modal-overlay" id="demo-modal" hidden>
+      <div class="fl-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <h2 class="fl-modal__title" id="demo-modal-title">新建工作区</h2>
+        <div class="fl-modal__body">
+          <div class="fl-stack">
+            <div class="fl-field">
+              <label class="fl-field__label" for="modal-name">名称</label>
+              <input class="fl-input" id="modal-name" placeholder="例如：设计系统" />
+            </div>
+            <p class="fl-hint">按 Escape 或点击遮罩关闭此对话框。</p>
+          </div>
+        </div>
+        <div class="fl-modal__actions">
+          <button class="fl-btn fl-btn--secondary" id="close-modal" type="button">取消</button>
+          <button class="fl-btn fl-btn--primary" id="confirm-modal" type="button">创建</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="fl-confirm-overlay" id="demo-confirm" hidden>
+      <div class="fl-confirm" role="dialog" aria-modal="true" aria-labelledby="demo-confirm-title" aria-describedby="demo-confirm-message">
+        <h2 class="fl-confirm__title" id="demo-confirm-title">删除此项目？</h2>
+        <p class="fl-confirm__message" id="demo-confirm-message">此操作不可撤销，相关配置也会同时移除。</p>
+        <div class="fl-confirm__actions">
+          <button class="fl-confirm__cancel" id="cancel-confirm" type="button">取消</button>
+          <button class="fl-confirm__confirm fl-confirm__confirm--destructive" id="accept-confirm" type="button">删除</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const root = document.documentElement
+      const darkToggle = document.getElementById('dark-toggle')
+      darkToggle.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark')
+        darkToggle.setAttribute('aria-pressed', String(dark))
+        darkToggle.textContent = dark ? '切换浅色' : '切换深色'
+      })
+
+      const densityToggle = document.getElementById('density-toggle')
+      densityToggle.addEventListener('click', () => {
+        const compact = root.getAttribute('data-density') === 'compact'
+        if (compact) {
+          root.removeAttribute('data-density')
+          densityToggle.setAttribute('aria-pressed', 'false')
+          densityToggle.textContent = '切换紧凑密度'
+        } else {
+          root.setAttribute('data-density', 'compact')
+          densityToggle.setAttribute('aria-pressed', 'true')
+          densityToggle.textContent = '恢复标准密度'
+        }
+      })
+
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'))
+      const selectTab = (next) => {
+        tabs.forEach((tab) => {
+          const active = tab === next
+          tab.setAttribute('aria-selected', String(active))
+          tab.tabIndex = active ? 0 : -1
+        })
+        next.focus()
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab))
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const enabled = tabs.filter((item) => !item.disabled)
+          const current = enabled.indexOf(tab)
+          let next = current
+          if (event.key === 'Home') next = 0
+          else if (event.key === 'End') next = enabled.length - 1
+          else if (event.key === 'ArrowRight') next = (current + 1) % enabled.length
+          else next = (current - 1 + enabled.length) % enabled.length
+          if (enabled[next]) selectTab(enabled[next])
+        })
+      })
+
+      const menuTrigger = document.getElementById('menu-trigger')
+      const menu = document.getElementById('demo-menu')
+      const closeMenu = (restore = false) => {
+        menu.hidden = true
+        menuTrigger.setAttribute('aria-expanded', 'false')
+        if (restore) menuTrigger.focus()
+      }
+      const openMenu = () => {
+        menu.hidden = false
+        menuTrigger.setAttribute('aria-expanded', 'true')
+        menu.querySelector('[role="menuitem"]')?.focus()
+      }
+      menuTrigger.addEventListener('click', () => {
+        if (menu.hidden) openMenu()
+        else closeMenu()
+      })
+      menuTrigger.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault()
+          openMenu()
+        }
+      })
+      menu.addEventListener('keydown', (event) => {
+        const items = Array.from(menu.querySelectorAll('[role="menuitem"]'))
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          closeMenu(true)
+          return
+        }
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+        event.preventDefault()
+        const current = items.indexOf(document.activeElement)
+        let next = 0
+        if (event.key === 'End') next = items.length - 1
+        else if (event.key === 'ArrowDown') next = (current + 1) % items.length
+        else if (event.key === 'ArrowUp') next = (current - 1 + items.length) % items.length
+        items[next]?.focus()
+      })
+      menu.querySelectorAll('[role="menuitem"]').forEach((item) => {
+        item.addEventListener('click', () => closeMenu(true))
+      })
+      document.addEventListener('pointerdown', (event) => {
+        if (!menu.hidden && !menu.contains(event.target) && !menuTrigger.contains(event.target)) closeMenu()
+      })
+
+      const modal = document.getElementById('demo-modal')
+      const openModal = document.getElementById('open-modal')
+      const closeModal = () => {
+        modal.hidden = true
+        openModal.focus()
+      }
+      openModal.addEventListener('click', () => {
+        modal.hidden = false
+        document.getElementById('modal-name')?.focus()
+      })
+      document.getElementById('close-modal').addEventListener('click', closeModal)
+      document.getElementById('confirm-modal').addEventListener('click', closeModal)
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal()
+      })
+
+      const confirm = document.getElementById('demo-confirm')
+      const openConfirm = document.getElementById('open-confirm')
+      const closeConfirm = () => {
+        confirm.hidden = true
+        openConfirm.focus()
+      }
+      openConfirm.addEventListener('click', () => {
+        confirm.hidden = false
+        document.getElementById('cancel-confirm').focus()
+      })
+      document.getElementById('cancel-confirm').addEventListener('click', closeConfirm)
+      document.getElementById('accept-confirm').addEventListener('click', closeConfirm)
+      confirm.addEventListener('click', (event) => {
+        if (event.target === confirm) closeConfirm()
+      })
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return
+        if (!confirm.hidden) closeConfirm()
+        else if (!modal.hidden) closeModal()
+      })
+
+      const demoSwitch = document.getElementById('demo-switch')
+      demoSwitch.addEventListener('click', () => {
+        const next = demoSwitch.getAttribute('aria-checked') !== 'true'
+        demoSwitch.setAttribute('aria-checked', String(next))
+      })
+
+      const iconNames = ["house","book-open","book","library","layout-grid","compass","clock","calendar","flame","map-pin","user","users","user-plus","settings","search","bell","menu","ellipsis","plus","minus","check","x","chevron-down","chevron-up","chevron-left","chevron-right","arrow-left","arrow-right","arrow-up","arrow-down","external-link","link","share-2","copy","pencil","trash","funnel","download","upload","sliders-horizontal","refresh-cw","rotate-ccw","eye","eye-off","lock","lock-open","save","send","image","video","mic","headphones","play","pause","volume-2","highlighter","pen-line","eraser","bookmark","notebook-pen","graduation-cap","file-text","folder","info","triangle-exclamation-point","circle-question-mark","circle-check","circle-x","loader-circle","sparkles","star","heart","lightbulb","sun","moon","monitor","smartphone","panel-left","panel-right","command","keyboard","globe","code","terminal","database","credit-card","gift","mail","inbox","archive","layers","trophy","award","wifi","battery","printer","camera","wallet","shopping-cart","map","server","cloud","table","tag","shield","shield-check","message-circle"]
+      const iconGrid = document.querySelector('.demo-icons')
+      iconNames.forEach((name) => {
+        const item = document.createElement('div')
+        item.className = 'demo-icon'
+        const image = document.createElement('img')
+        image.src = '../icons/svg/' + name + '.svg'
+        image.width = 18
+        image.height = 18
+        image.alt = ''
+        image.loading = 'lazy'
+        image.setAttribute('aria-hidden', 'true')
+        const label = document.createElement('span')
+        label.textContent = name
+        item.append(image, label)
+        iconGrid.append(item)
+      })
+    </script>
+  </body>
+</html>

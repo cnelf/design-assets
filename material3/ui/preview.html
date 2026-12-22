@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Material 3 Design System — Preview</title>
+    <link rel="stylesheet" href="../tokens/tokens.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="elements.css" />
+    <style>
+      [hidden] { display: none !important; }
+      html { scroll-behavior: smooth; }
+      body { padding-bottom: 64px; }
+      .demo-shell { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; display: flex; flex-direction: column; gap: 36px; }
+      .demo-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--color-border-subtle); }
+      .demo-kicker { margin-bottom: 6px; color: var(--color-primary); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+      .demo-title { font-size: 32px; line-height: 40px; }
+      .demo-sub { max-width: 680px; margin-top: 8px; color: var(--color-text-secondary); font-size: 14px; line-height: 20px; }
+      .demo-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+      .demo-main { display: flex; flex-direction: column; gap: 40px; }
+      .demo-section { display: flex; flex-direction: column; gap: 14px; }
+      .demo-section__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .demo-section__head h2 { font-size: 16px; line-height: 24px; font-weight: 500; }
+      .demo-section__head span { color: var(--color-text-muted); font-size: 12px; line-height: 16px; }
+      .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+      .demo-stack { display: flex; flex-direction: column; gap: 16px; }
+      .demo-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+      .demo-swatch { overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-md); background: var(--color-surface); }
+      .demo-swatch__chip { height: 44px; border-bottom: 1px solid var(--color-border-subtle); }
+      .demo-swatch__meta { padding: 8px 10px; color: var(--color-text-muted); font-size: 11px; line-height: 15px; }
+      .demo-swatch__meta strong { display: block; color: var(--color-text); font-size: 12px; }
+      .demo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+      .demo-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .demo-nav-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); min-height: 360px; overflow: hidden; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-lg); background: var(--color-surface); }
+      .demo-nav-content { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 20px; background: var(--color-surface); }
+      .demo-rail-spacer { flex: 1; }
+      .demo-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; }
+      .demo-icon { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 7px 8px; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); background: var(--m3-surface-container-low); color: var(--color-text-secondary); font-size: 11px; line-height: 15px; }
+      .demo-icon img { flex: 0 0 auto; width: 18px; height: 18px; }
+      html.dark .demo-icon img { filter: invert(0.88) sepia(0.08) saturate(0.7) hue-rotate(190deg); }
+      .demo-icon span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .demo-toast-static .m3-toaster { position: static; }
+      .demo-note { color: var(--color-text-muted); font-size: 12px; line-height: 16px; }
+      .demo-code { padding: 2px 6px; border-radius: var(--radius-xs); background: var(--m3-surface-container-high); font-family: var(--font-mono); font-size: 12px; }
+      .demo-menu-host { position: relative; min-height: 190px; padding-bottom: 140px; }
+      .demo-modal-host { display: flex; gap: 8px; flex-wrap: wrap; }
+      .demo-tooltip-host { display: flex; align-items: center; padding-top: 42px; }
+      .demo-avatar-cell { display: inline-flex; align-items: center; gap: 10px; }
+      .demo-section--rail .m3-rail { border-inline-end: 1px solid var(--color-border-subtle); }
+      @media (max-width: 720px) {
+        .demo-shell { padding: 20px 16px 64px; }
+        .demo-form-grid { grid-template-columns: 1fr; }
+        .demo-nav-layout { grid-template-columns: 1fr; }
+        .demo-nav-layout .m3-rail { flex-direction: row; width: 100%; padding: 4px; overflow-x: auto; border-inline-end: 0; border-bottom: 1px solid var(--color-border-subtle); }
+        .demo-nav-layout .m3-rail__items { flex-direction: row; padding: 0; }
+        .demo-nav-layout .m3-rail__header, .demo-nav-layout .m3-rail__footer { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="demo-shell">
+      <header class="demo-header">
+        <div>
+          <div class="demo-kicker">Material 3 Design System</div>
+          <h1 class="demo-title">动态色彩、柔和层级与清晰触感</h1>
+          <p class="demo-sub">4px 间距基准、五级 surface container、40px 控件与 48px 触控目标。包含 tokens、通用元素、28 个 React 组件和 107 个图标。</p>
+        </div>
+        <div class="demo-toolbar">
+          <button class="m3-btn m3-btn--outlined m3-btn--sm" id="dark-toggle" type="button" aria-pressed="false">切换深色</button>
+        </div>
+      </header>
+
+      <main class="demo-main">
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>语义色 Color roles</h2>
+            <span>light / dark · seed #6750a4</span>
+          </div>
+          <div class="demo-swatches">
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-primary)"></div><div class="demo-swatch__meta"><strong>primary</strong>--m3-primary</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-primary-container)"></div><div class="demo-swatch__meta"><strong>primary-container</strong>--m3-primary-container</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-secondary)"></div><div class="demo-swatch__meta"><strong>secondary</strong>--m3-secondary</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-secondary-container)"></div><div class="demo-swatch__meta"><strong>secondary-container</strong>--m3-secondary-container</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-tertiary)"></div><div class="demo-swatch__meta"><strong>tertiary</strong>--m3-tertiary</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-error)"></div><div class="demo-swatch__meta"><strong>error</strong>--m3-error</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-surface)"></div><div class="demo-swatch__meta"><strong>surface</strong>--m3-surface</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-surface-container-low)"></div><div class="demo-swatch__meta"><strong>container-low</strong>--m3-surface-container-low</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-surface-container)"></div><div class="demo-swatch__meta"><strong>container</strong>--m3-surface-container</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-surface-container-high)"></div><div class="demo-swatch__meta"><strong>container-high</strong>--m3-surface-container-high</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-outline)"></div><div class="demo-swatch__meta"><strong>outline</strong>--m3-outline</div></div>
+            <div class="demo-swatch"><div class="demo-swatch__chip" style="background: var(--m3-outline-variant)"></div><div class="demo-swatch__meta"><strong>outline-variant</strong>--m3-outline-variant</div></div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>按钮、Chip 与标签 Actions</h2>
+            <span>Button · IconButton · Chip · Tag</span>
+          </div>
+          <div class="demo-row">
+            <button class="m3-btn m3-btn--filled" type="button">
+              <svg class="m3-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
+              主要操作
+            </button>
+            <button class="m3-btn m3-btn--tonal" type="button">Tonal</button>
+            <button class="m3-btn m3-btn--elevated" type="button">Elevated</button>
+            <button class="m3-btn m3-btn--outlined" type="button">Outlined</button>
+            <button class="m3-btn m3-btn--text" type="button">Text</button>
+            <button class="m3-btn m3-btn--danger" type="button">删除</button>
+            <button class="m3-btn m3-btn--filled" type="button" disabled>禁用</button>
+          </div>
+          <div class="demo-row">
+            <button class="m3-btn m3-btn--filled m3-btn--sm" type="button">小尺寸</button>
+            <button class="m3-btn m3-btn--filled m3-btn--lg" type="button">大尺寸</button>
+            <button class="m3-icon-btn" type="button" aria-label="搜索" title="搜索">
+              <svg class="m3-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+            </button>
+            <button class="m3-icon-btn m3-icon-btn--lg" type="button" aria-label="设置" title="设置" aria-expanded="true">
+              <svg class="m3-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M9.67 4.14a2.34 2.34 0 0 1 4.66 0 2.34 2.34 0 0 0 3.32 1.91 2.34 2.34 0 0 1 2.33 4.03 2.34 2.34 0 0 0 0 3.83 2.34 2.34 0 0 1-2.33 4.03 2.34 2.34 0 0 0-3.32 1.92 2.34 2.34 0 0 1-4.66 0 2.34 2.34 0 0 0-3.32-1.92 2.34 2.34 0 0 1-2.33-4.03 2.34 2.34 0 0 0 0-3.83 2.34 2.34 0 0 1 2.33-4.03 2.34 2.34 0 0 0 3.32-1.91" /></svg>
+            </button>
+          </div>
+          <div class="demo-row">
+            <button class="m3-chip" type="button" aria-pressed="true">已选择</button>
+            <button class="m3-chip" type="button" aria-pressed="false">进行中</button>
+            <button class="m3-chip" type="button" aria-pressed="false">已归档</button>
+            <button class="m3-chip" type="button" disabled>不可用</button>
+          </div>
+          <div class="demo-row">
+            <span class="m3-tag m3-tag--neutral">默认</span>
+            <span class="m3-tag m3-tag--accent">强调</span>
+            <span class="m3-tag m3-tag--success">已完成</span>
+            <span class="m3-tag m3-tag--warning">需关注</span>
+            <span class="m3-tag m3-tag--danger">失败</span>
+            <span class="m3-tag m3-tag--info">同步中</span>
+            <a class="m3-link" href="#icons">文字链接</a>
+            <span class="m3-hint">辅助说明文字</span>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>表单 Forms</h2>
+            <span>Field · Input · Select · Textarea · SearchField</span>
+          </div>
+          <div class="demo-form-grid">
+            <div class="m3-field">
+              <label class="m3-field__label" for="demo-name">项目名称 <small>可选</small></label>
+              <input class="m3-input" id="demo-name" placeholder="输入项目名称" />
+              <p class="m3-field__hint">显示在列表和搜索结果中</p>
+            </div>
+            <div class="m3-field">
+              <label class="m3-field__label" for="demo-email">通知邮箱</label>
+              <input class="m3-input" id="demo-email" value="invalid-email" aria-invalid="true" aria-describedby="demo-email-error" />
+              <p class="m3-field__error" id="demo-email-error" role="alert">请输入有效的邮箱地址</p>
+            </div>
+            <div class="m3-field">
+              <label class="m3-field__label" for="demo-role">环境角色</label>
+              <span class="m3-select-wrap">
+                <select class="m3-select" id="demo-role">
+                  <option>开发环境</option>
+                  <option>预发布环境</option>
+                  <option>生产环境</option>
+                </select>
+                <svg class="m3-icon m3-select__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </span>
+            </div>
+            <div class="m3-field">
+              <label class="m3-field__label" for="demo-note">备注</label>
+              <textarea class="m3-textarea" id="demo-note" placeholder="补充说明…"></textarea>
+            </div>
+            <div class="m3-field">
+              <label class="m3-field__label" for="demo-search">搜索</label>
+              <div class="m3-search">
+                <svg class="m3-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+                <input id="demo-search" type="search" placeholder="搜索工作区…" aria-label="搜索工作区" />
+              </div>
+            </div>
+            <div class="m3-field">
+              <span class="m3-field__label">开关与复选</span>
+              <div class="demo-row">
+                <button class="m3-switch" id="demo-switch" role="switch" aria-checked="true" aria-label="启用自动同步" type="button"></button>
+                <label class="m3-checkbox">
+                  <input class="m3-checkbox__input" type="checkbox" checked />
+                  <span class="m3-checkbox__box" aria-hidden="true">
+                    <svg class="m3-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  </span>
+                  <span class="m3-checkbox__label">记住此选择</span>
+                </label>
+              </div>
+              <p class="m3-field__hint">粗指针设备自动提升到 48px 命中目标</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section demo-section--rail">
+          <div class="demo-section__head">
+            <h2>导航、分段按钮与表格 Navigation</h2>
+            <span>NavigationRail · SegmentedButton · Tabs · Table</span>
+          </div>
+          <div class="demo-nav-layout">
+            <nav class="m3-rail" aria-label="主导航">
+              <div class="m3-rail__header">
+                <span class="m3-avatar m3-avatar--sm">M3</span>
+              </div>
+              <div class="m3-rail__items">
+                <button class="m3-rail__item" type="button" aria-current="page">
+                  <span class="m3-rail__indicator">
+                    <svg class="m3-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .7-1.52l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg>
+                  </span>
+                  <span class="m3-rail__label">概览</span>
+                </button>
+                <button class="m3-rail__item" type="button">
+                  <span class="m3-rail__indicator">
+                    <svg class="m3-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /></svg>
+                    <span class="m3-rail__badge">3</span>
+                  </span>
+                  <span class="m3-rail__label">内容</span>
+                </button>
+                <button class="m3-rail__item" type="button">
+                  <span class="m3-rail__indicator">
+                    <svg class="m3-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                  </span>
+                  <span class="m3-rail__label">消息</span>
+                </button>
+                <button class="m3-rail__item" type="button">
+                  <span class="m3-rail__indicator">
+                    <svg class="m3-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.14.6.65 1.03 1.26 1.03H21a2 2 0 1 1 0 4h-.09c-.6 0-1.12.43-1.51 1z" /></svg>
+                  </span>
+                  <span class="m3-rail__label">设置</span>
+                </button>
+              </div>
+              <div class="m3-rail__footer">
+                <button class="m3-icon-btn" type="button" aria-label="帮助" title="帮助">
+                  <svg class="m3-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><path d="M12 17h.01" /></svg>
+                </button>
+              </div>
+            </nav>
+            <div class="demo-nav-content">
+              <div class="demo-row" style="justify-content: space-between">
+                <div>
+                  <h3 style="font-size: 22px; line-height: 28px; font-weight: 400">学习空间</h3>
+                  <p class="demo-note">NavigationRail 使用 56×32px 胶囊指示器</p>
+                </div>
+                <div class="m3-segmented" role="radiogroup" aria-label="密度" id="demo-segmented">
+                  <button class="m3-segmented__item" type="button" role="radio" aria-checked="true" tabindex="0">标准</button>
+                  <button class="m3-segmented__item" type="button" role="radio" aria-checked="false" tabindex="-1">紧凑</button>
+                  <button class="m3-segmented__item" type="button" role="radio" aria-checked="false" tabindex="-1">宽松</button>
+                </div>
+              </div>
+              <div class="m3-tabs" role="tablist" aria-label="内容视图" id="demo-tabs">
+                <button class="m3-tab" type="button" role="tab" aria-selected="true" tabindex="0">概览</button>
+                <button class="m3-tab" type="button" role="tab" aria-selected="false" tabindex="-1">活动</button>
+                <button class="m3-tab" type="button" role="tab" aria-selected="false" tabindex="-1">归档</button>
+                <button class="m3-tab" type="button" role="tab" aria-selected="false" tabindex="-1" disabled>审计</button>
+              </div>
+              <div class="m3-table-wrap">
+                <table class="m3-table">
+                  <caption class="m3-table__caption">最近同步</caption>
+                  <thead>
+                    <tr><th scope="col">名称</th><th scope="col">类型</th><th scope="col">状态</th><th scope="col" class="m3-table__align--right">进度</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr aria-selected="true"><td><span class="demo-avatar-cell"><span class="m3-avatar m3-avatar--sm">DA</span>设计资产</span></td><td>文档</td><td><span class="m3-tag m3-tag--success">完成</span></td><td class="m3-table__align--right m3-num">100%</td></tr>
+                    <tr><td><span class="demo-avatar-cell"><span class="m3-avatar m3-avatar--sm">TO</span>Token 审核</span></td><td>任务</td><td><span class="m3-tag m3-tag--accent">进行中</span></td><td class="m3-table__align--right m3-num">64%</td></tr>
+                    <tr><td><span class="demo-avatar-cell"><span class="m3-avatar m3-avatar--sm">IC</span>图标迁移</span></td><td>任务</td><td><span class="m3-tag m3-tag--warning">待检查</span></td><td class="m3-table__align--right m3-num">42%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>面板、进度与空状态 Surfaces</h2>
+            <span>Panel · Progress · Skeleton · EmptyState · Banner</span>
+          </div>
+          <div class="demo-grid">
+            <section class="m3-panel">
+              <div class="m3-panel__title"><h2>同步状态</h2><span>刚刚更新</span></div>
+              <div class="demo-row" style="justify-content: space-between">
+                <div class="demo-avatar-cell">
+                  <span class="m3-avatar">M3</span>
+                  <div>
+                    <strong style="display: block; font-size: 14px">设计系统同步</strong>
+                    <span class="m3-hint">12 项资产 · 已完成 8 项</span>
+                  </div>
+                </div>
+                <span class="m3-tag m3-tag--success">运行中</span>
+              </div>
+              <div class="m3-progress" style="margin-top: 18px">
+                <div class="m3-progress__track" role="progressbar" aria-label="同步进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><div class="m3-progress__bar" style="width: 64%"></div></div>
+                <span class="m3-progress__value">64%</span>
+              </div>
+              <div class="demo-row" style="margin-top: 18px">
+                <button class="m3-btn m3-btn--filled m3-btn--sm" type="button">查看详情</button>
+                <button class="m3-btn m3-btn--text m3-btn--sm" type="button">稍后处理</button>
+                <span class="m3-spinner" role="status" aria-label="后台同步中"></span>
+              </div>
+            </section>
+            <section class="m3-panel m3-panel--quiet">
+              <div class="m3-panel__title"><h2>加载骨架</h2><span>Skeleton</span></div>
+              <div class="demo-stack">
+                <div class="m3-skel m3-skel--title"></div>
+                <div class="m3-skel"></div>
+                <div class="m3-skel" style="width: 72%"></div>
+                <div class="demo-row">
+                  <span class="m3-avatar m3-avatar--sm">AB</span>
+                  <span class="m3-avatar">CD</span>
+                  <span class="m3-avatar m3-avatar--lg">EF</span>
+                  <span class="m3-spinner m3-spinner--lg" role="status" aria-label="加载中"></span>
+                </div>
+                <div class="m3-progress m3-progress--indeterminate">
+                  <div class="m3-progress__track" role="progressbar" aria-label="不确定进度" aria-valuetext="加载中"><div class="m3-progress__bar"></div></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="demo-grid">
+            <div class="m3-panel">
+              <div class="m3-empty">
+                <span class="m3-empty__icon">
+                  <svg class="m3-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z" /><path d="M14 2v6h6" /></svg>
+                </span>
+                <h2 class="m3-empty__title">还没有内容</h2>
+                <p class="m3-empty__body">创建第一份文档，或从模板导入现有结构。</p>
+                <button class="m3-empty__cta" type="button">新建内容</button>
+              </div>
+            </div>
+            <div class="demo-stack">
+              <div class="m3-banner m3-banner--info" role="status"><div class="m3-banner__body"><strong>提示</strong>新的 surface container 层级已生效。</div></div>
+              <div class="m3-banner m3-banner--success" role="status"><div class="m3-banner__body"><strong>同步完成</strong>所有 107 个图标已写入本地资产。</div></div>
+              <div class="m3-banner m3-banner--error" role="alert"><div class="m3-banner__body"><strong>连接失败</strong>请检查网络后重试，当前内容不会被丢失。</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section">
+          <div class="demo-section__head">
+            <h2>菜单、提示与浮层 Menus &amp; overlays</h2>
+            <span>Dropdown · Tooltip · Modal · ConfirmDialog · Sheet · Toast</span>
+          </div>
+          <div class="demo-row" style="align-items: flex-start; gap: 24px">
+            <div class="demo-menu-host">
+              <div class="m3-dropdown">
+                <button class="m3-icon-btn" id="menu-trigger" type="button" aria-label="更多操作" title="更多操作" aria-haspopup="menu" aria-expanded="false" aria-controls="demo-menu">
+                  <svg class="m3-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></svg>
+                </button>
+                <div class="m3-dropdown__menu" id="demo-menu" role="menu" hidden>
+                  <button class="m3-dropdown__item" role="menuitem" type="button">重命名</button>
+                  <button class="m3-dropdown__item" role="menuitem" type="button">复制链接</button>
+                  <div class="m3-dropdown__separator" role="separator"></div>
+                  <button class="m3-dropdown__item m3-dropdown__item--danger" role="menuitem" type="button">删除</button>
+                </div>
+              </div>
+            </div>
+            <div class="demo-tooltip-host">
+              <span class="m3-tooltip m3-tooltip--bottom" data-tooltip="底部 Tooltip">
+                <button class="m3-btn m3-btn--tonal m3-btn--sm" type="button">悬停查看 Tooltip</button>
+              </span>
+            </div>
+          </div>
+          <div class="demo-grid">
+            <div class="m3-panel">
+              <div class="m3-panel__title"><h2>浮层触发</h2><span>focus trap / Escape</span></div>
+              <div class="demo-modal-host">
+                <button class="m3-btn m3-btn--filled" id="open-modal" type="button">打开 Modal</button>
+                <button class="m3-btn m3-btn--outlined" id="open-sheet" type="button">打开 Bottom Sheet</button>
+                <button class="m3-btn m3-btn--text" id="open-confirm" type="button">打开确认框</button>
+              </div>
+              <p class="demo-note" style="margin-top: 12px">浮层支持遮罩点击、Escape、Tab 焦点循环与关闭后焦点恢复。</p>
+            </div>
+            <div class="demo-toast-static">
+              <div class="m3-toaster" role="status" aria-live="polite">
+                <div class="m3-toast m3-toast--success">已保存修改</div>
+                <div class="m3-toast m3-toast--info">正在同步 3 个文件</div>
+                <div class="m3-toast m3-toast--error">上传失败，请重试</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="demo-section" id="icons">
+          <div class="demo-section__head">
+            <h2>图标 Icons</h2>
+            <span>107 个 Lucide 子集 · stroke 1.75</span>
+          </div>
+          <div class="demo-icons">
+            <noscript>启用 JavaScript 查看 107 个 Lucide 图标；图标源文件位于 icons/svg/。</noscript>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="m3-modal-overlay" id="demo-modal" hidden>
+      <div class="m3-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+        <h2 class="m3-modal__title" id="demo-modal-title">新建集合</h2>
+        <div class="m3-modal__body">
+          <div class="m3-stack">
+            <div class="m3-field">
+              <label class="m3-field__label" for="modal-name">名称</label>
+              <input class="m3-input" id="modal-name" placeholder="例如：基础组件" />
+            </div>
+            <p class="m3-hint">按 Escape 或点击遮罩关闭此对话框。</p>
+          </div>
+        </div>
+        <div class="m3-modal__actions">
+          <button class="m3-btn m3-btn--text" id="close-modal" type="button">取消</button>
+          <button class="m3-btn m3-btn--filled" id="confirm-modal" type="button">创建</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="m3-sheet-overlay" id="demo-sheet" hidden>
+      <div class="m3-sheet" role="dialog" aria-modal="true" aria-labelledby="demo-sheet-title">
+        <div class="m3-sheet__handle" aria-hidden="true"></div>
+        <div class="m3-sheet__header">
+          <h2 class="m3-sheet__title" id="demo-sheet-title">底部抽屉</h2>
+        </div>
+        <div class="m3-sheet__body">
+          <p>Bottom Sheet 使用 28px 顶部圆角、拖动手柄和清晰的关闭路径。</p>
+          <div class="m3-field" style="margin-top: 16px">
+            <label class="m3-field__label" for="sheet-note">备注</label>
+            <input class="m3-input" id="sheet-note" placeholder="补充说明" />
+          </div>
+        </div>
+        <div class="m3-sheet__actions">
+          <button class="m3-btn m3-btn--text" id="close-sheet" type="button">取消</button>
+          <button class="m3-btn m3-btn--filled" id="accept-sheet" type="button">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="m3-confirm-overlay" id="demo-confirm" hidden>
+      <div class="m3-confirm" role="dialog" aria-modal="true" aria-labelledby="demo-confirm-title" aria-describedby="demo-confirm-message">
+        <h2 class="m3-confirm__title" id="demo-confirm-title">删除此项目？</h2>
+        <p class="m3-confirm__message" id="demo-confirm-message">此操作不可撤销，相关配置也会同时移除。</p>
+        <div class="m3-confirm__actions">
+          <button class="m3-confirm__cancel" id="cancel-confirm" type="button">取消</button>
+          <button class="m3-confirm__confirm m3-confirm__confirm--destructive" id="accept-confirm" type="button">删除</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const root = document.documentElement
+      const darkToggle = document.getElementById('dark-toggle')
+      darkToggle.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark')
+        darkToggle.setAttribute('aria-pressed', String(dark))
+        darkToggle.textContent = dark ? '切换浅色' : '切换深色'
+      })
+
+      const railItems = Array.from(document.querySelectorAll('.m3-rail__item'))
+      railItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          railItems.forEach((entry) => entry.removeAttribute('aria-current'))
+          item.setAttribute('aria-current', 'page')
+        })
+      })
+
+      const tabs = Array.from(document.querySelectorAll('#demo-tabs [role="tab"]'))
+      const selectTab = (next) => {
+        tabs.forEach((tab) => {
+          const active = tab === next
+          tab.setAttribute('aria-selected', String(active))
+          tab.tabIndex = active ? 0 : -1
+        })
+        next.focus()
+      }
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => selectTab(tab))
+        tab.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const enabled = tabs.filter((item) => !item.disabled)
+          const current = enabled.indexOf(tab)
+          let next = current
+          if (event.key === 'Home') next = 0
+          else if (event.key === 'End') next = enabled.length - 1
+          else if (event.key === 'ArrowRight') next = (current + 1) % enabled.length
+          else next = (current - 1 + enabled.length) % enabled.length
+          if (enabled[next]) selectTab(enabled[next])
+        })
+      })
+
+      const segmentItems = Array.from(document.querySelectorAll('#demo-segmented [role="radio"]'))
+      const selectSegment = (next) => {
+        segmentItems.forEach((item) => {
+          const active = item === next
+          item.setAttribute('aria-checked', String(active))
+          item.tabIndex = active ? 0 : -1
+        })
+        next.focus()
+      }
+      segmentItems.forEach((item) => {
+        item.addEventListener('click', () => selectSegment(item))
+        item.addEventListener('keydown', (event) => {
+          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const current = segmentItems.indexOf(item)
+          let next = current
+          if (event.key === 'Home') next = 0
+          else if (event.key === 'End') next = segmentItems.length - 1
+          else if (event.key === 'ArrowRight') next = (current + 1) % segmentItems.length
+          else next = (current - 1 + segmentItems.length) % segmentItems.length
+          selectSegment(segmentItems[next])
+        })
+      })
+
+      const menuTrigger = document.getElementById('menu-trigger')
+      const menu = document.getElementById('demo-menu')
+      const closeMenu = (restore = false) => {
+        menu.hidden = true
+        menuTrigger.setAttribute('aria-expanded', 'false')
+        if (restore) menuTrigger.focus()
+      }
+      const openMenu = () => {
+        menu.hidden = false
+        menuTrigger.setAttribute('aria-expanded', 'true')
+        menu.querySelector('[role="menuitem"]')?.focus()
+      }
+      menuTrigger.addEventListener('click', () => {
+        if (menu.hidden) openMenu()
+        else closeMenu()
+      })
+      menuTrigger.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowDown') {
+          event.preventDefault()
+          openMenu()
+        }
+      })
+      menu.addEventListener('keydown', (event) => {
+        const items = Array.from(menu.querySelectorAll('[role="menuitem"]'))
+        if (event.key === 'Escape') {
+          event.preventDefault()
+          closeMenu(true)
+          return
+        }
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+        event.preventDefault()
+        const current = items.indexOf(document.activeElement)
+        let next = 0
+        if (event.key === 'End') next = items.length - 1
+        else if (event.key === 'ArrowDown') next = (current + 1) % items.length
+        else if (event.key === 'ArrowUp') next = (current - 1 + items.length) % items.length
+        items[next]?.focus()
+      })
+      menu.querySelectorAll('[role="menuitem"]').forEach((item) => {
+        item.addEventListener('click', () => closeMenu(true))
+      })
+      document.addEventListener('pointerdown', (event) => {
+        if (!menu.hidden && !menu.contains(event.target) && !menuTrigger.contains(event.target)) closeMenu()
+      })
+
+      const modal = document.getElementById('demo-modal')
+      const openModal = document.getElementById('open-modal')
+      const closeModal = () => {
+        modal.hidden = true
+        openModal.focus()
+      }
+      openModal.addEventListener('click', () => {
+        modal.hidden = false
+        document.getElementById('modal-name')?.focus()
+      })
+      document.getElementById('close-modal').addEventListener('click', closeModal)
+      document.getElementById('confirm-modal').addEventListener('click', closeModal)
+      modal.addEventListener('click', (event) => {
+        if (event.target === modal) closeModal()
+      })
+
+      const sheet = document.getElementById('demo-sheet')
+      const openSheet = document.getElementById('open-sheet')
+      const closeSheet = () => {
+        sheet.hidden = true
+        openSheet.focus()
+      }
+      openSheet.addEventListener('click', () => {
+        sheet.hidden = false
+        document.getElementById('close-sheet')?.focus()
+      })
+      document.getElementById('close-sheet').addEventListener('click', closeSheet)
+      document.getElementById('accept-sheet').addEventListener('click', closeSheet)
+      sheet.addEventListener('click', (event) => {
+        if (event.target === sheet) closeSheet()
+      })
+      document.querySelector('.m3-sheet__handle')?.setAttribute('aria-hidden', 'true')
+
+      const confirm = document.getElementById('demo-confirm')
+      const openConfirm = document.getElementById('open-confirm')
+      const closeConfirm = () => {
+        confirm.hidden = true
+        openConfirm.focus()
+      }
+      openConfirm.addEventListener('click', () => {
+        confirm.hidden = false
+        document.getElementById('cancel-confirm')?.focus()
+      })
+      document.getElementById('cancel-confirm').addEventListener('click', closeConfirm)
+      document.getElementById('accept-confirm').addEventListener('click', closeConfirm)
+      confirm.addEventListener('click', (event) => {
+        if (event.target === confirm) closeConfirm()
+      })
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return
+        if (!confirm.hidden) closeConfirm()
+        else if (!sheet.hidden) closeSheet()
+        else if (!modal.hidden) closeModal()
+      })
+
+      const demoSwitch = document.getElementById('demo-switch')
+      demoSwitch.addEventListener('click', () => {
+        const next = demoSwitch.getAttribute('aria-checked') !== 'true'
+        demoSwitch.setAttribute('aria-checked', String(next))
+      })
+
+      const iconNames = ["house","book-open","book","library","layout-grid","compass","clock","calendar","flame","map-pin","user","users","user-plus","settings","search","bell","menu","ellipsis","plus","minus","check","x","chevron-down","chevron-up","chevron-left","chevron-right","arrow-left","arrow-right","arrow-up","arrow-down","external-link","link","share-2","copy","pencil","trash","funnel","download","upload","sliders-horizontal","refresh-cw","rotate-ccw","eye","eye-off","lock","lock-open","save","send","image","video","mic","headphones","play","pause","volume-2","highlighter","pen-line","eraser","bookmark","notebook-pen","graduation-cap","file-text","folder","info","triangle-exclamation-point","circle-question-mark","circle-check","circle-x","loader-circle","sparkles","star","heart","lightbulb","sun","moon","monitor","smartphone","panel-left","panel-right","command","keyboard","globe","code","terminal","database","credit-card","gift","mail","inbox","archive","layers","trophy","award","wifi","battery","printer","camera","wallet","shopping-cart","map","server","cloud","table","tag","shield","shield-check","message-circle"]
+      const iconGrid = document.querySelector('.demo-icons')
+      iconNames.forEach((name) => {
+        const item = document.createElement('div')
+        item.className = 'demo-icon'
+        const image = document.createElement('img')
+        image.src = '../icons/svg/' + name + '.svg'
+        image.width = 18
+        image.height = 18
+        image.alt = ''
+        image.loading = 'lazy'
+        image.setAttribute('aria-hidden', 'true')
+        const label = document.createElement('span')
+        label.textContent = name
+        item.append(image, label)
+        iconGrid.append(item)
+      })
+    </script>
+  </body>
+</html>
